@@ -4,7 +4,7 @@ import "client-only";
 import React from "react";
 import useQuatio from "@/hooks/games/quatio/use-quatio";
 import QuatioCard from "./quatio-card";
-import ScoreCard from "./score-card";
+import ScoreCard from "../score-card";
 
 export default function Quatio() {
   const {
@@ -54,6 +54,7 @@ export default function Quatio() {
       ],
     },
   };
+
   return (
     <div className="flex flex-col md:flex-row gap-4">
       <QuatioCard
