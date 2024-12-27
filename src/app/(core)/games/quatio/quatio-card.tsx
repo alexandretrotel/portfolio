@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Difficulty } from "@/types/quatio";
+import { QuatioDifficulty } from "@/types/quatio";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -19,8 +19,8 @@ import { Input } from "@/components/ui/input";
 import { ProgressAnswer } from "@/components/ui/progress-answer";
 
 interface QuatioCardProps {
-  difficulty: Difficulty;
-  setDifficulty: (value: Difficulty) => void;
+  difficulty: QuatioDifficulty;
+  setDifficulty: (value: QuatioDifficulty) => void;
   unknowns: number;
   setUnknowns: (value: number) => void;
   equationData: {
@@ -56,10 +56,10 @@ export default function QuatioCard({
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="difficulty">Difficulty</Label>
+          <Label htmlFor="difficulty">QuatioDifficulty</Label>
           <Select
             value={difficulty}
-            onValueChange={(value: Difficulty) => setDifficulty(value)}
+            onValueChange={(value: QuatioDifficulty) => setDifficulty(value)}
           >
             <SelectTrigger id="difficulty">
               <SelectValue placeholder="Select difficulty" />
@@ -86,7 +86,7 @@ export default function QuatioCard({
             </SelectContent>
           </Select>
         </div>
-        {equationData.equation && (
+        {equationData?.equation && (
           <div className="space-y-2">
             <Label htmlFor="equation">Equation:</Label>
             <div
