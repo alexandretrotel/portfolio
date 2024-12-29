@@ -1,43 +1,12 @@
 "use client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import "client-only";
-import { ArrowUpRight } from "lucide-react";
 
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-
-const education = [
-  {
-    title: "Georgia Institute of Technology",
-    subtitle: "Electrical and Computer Engineering",
-    date: "2025 - Present",
-    url: "https://www.gatech.edu/",
-    image: "/education/georgia-tech.jpeg",
-  },
-  {
-    title: "ENSEEIHT",
-    subtitle: "Computer Science (IBDIoT)",
-    date: "2022 - 2025",
-    url: "https://www.enseeiht.fr/",
-    image: "/education/enseeiht.jpeg",
-  },
-  {
-    title: "Lycée Chateaubriand",
-    subtitle: "PCSI - PSI*",
-    date: "2020 - 2022",
-    url: "https://www.lycee-chateaubriand.fr/",
-    image: "/education/chateaubriand.jpeg",
-  },
-  {
-    title: "Lycée Saint-Joseph",
-    subtitle: "Scientific Baccalaureate",
-    date: "2016 - 2020",
-    url: "https://www.lycee-saintjoseph-lamballe.net/",
-    image: "",
-    disabled: true,
-  },
-];
+import { education } from "@/data/education";
 
 export default function Education() {
   return (
@@ -47,12 +16,12 @@ export default function Education() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5, delay: 0.25 }}
+      transition={{ duration: 0.5, delay: 0.5 }}
     >
       <h1 className="text-lg font-semibold">Education</h1>
       <div className="flex flex-col gap-4">
         {education.map((item, index) => {
-          if (item.disabled) return null;
+          if (item?.disabled) return null;
 
           return <EducationItem key={index} {...item} />;
         })}
