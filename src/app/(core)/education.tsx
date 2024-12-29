@@ -1,77 +1,68 @@
 "use client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import "client-only";
-import { ArrowUpRight } from "lucide-react";
 
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowUpRight, ChevronsUpDown } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-
-const education = [
-  {
-    title: "Georgia Institute of Technology",
-    subtitle: "Electrical and Computer Engineering",
-    date: "2025 - Present",
-    url: "https://www.gatech.edu/",
-    image: "/education/georgia-tech.jpeg",
-  },
-  {
-    title: "ENSEEIHT",
-    subtitle: "Computer Science (IBDIOT)",
-    date: "2022 - 2025",
-    url: "https://www.enseeiht.fr/",
-    image: "/education/enseeiht.jpeg",
-  },
-  {
-    title: "Lycée Chateaubriand",
-    subtitle: "PCSI - PSI*",
-    date: "2020 - 2022",
-    url: "https://www.lycee-chateaubriand.fr/",
-    image: "/education/chateaubriand.jpeg",
-  },
-  {
-    title: "Lycée Saint-Joseph",
-    subtitle: "Scientific Baccalaureate",
-    date: "2016 - 2020",
-    url: "https://www.lycee-saintjoseph-lamballe.net/",
-    image: "",
-    disabled: true,
-  },
-];
+import { education } from "@/data/education";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { Button } from "@/components/ui/button";
 
 export default function Education() {
   return (
     <motion.div
-      className="flex flex-col max-w-lg mx-auto gap-4 w-full"
+      className="mx-auto w-full"
       layoutId="about"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5, delay: 0.25 }}
+      transition={{ duration: 0.5, delay: 0.5 }}
     >
-      <h1 className="text-lg font-semibold">Education</h1>
-      <div className="flex flex-col gap-4">
-        {education.map((item, index) => {
-          if (item.disabled) return null;
+      <Collapsible className="flex flex-col gap-4">
+        <div className="flex items-center justify-between">
+          <h1 className="text-lg font-semibold text-left">Education</h1>
+          <CollapsibleTrigger asChild>
+            <Button variant="ghost" size="sm">
+              <ChevronsUpDown className="h-4 w-4" />
+              <span className="sr-only">Toggle</span>
+            </Button>
+          </CollapsibleTrigger>
+        </div>
 
-          return <EducationItem key={index} {...item} />;
-        })}
-      </div>
+        {!education?.[0]?.disabled && (
+          <EducationItem {...education[0]} key={0} />
+        )}
+        <CollapsibleContent>
+          <div className="flex flex-col gap-4">
+            {education?.slice(1)?.map((item, index) => {
+              if (item?.disabled) return null;
+
+              return <EducationItem key={index} {...item} />;
+            })}
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
     </motion.div>
   );
 }
 
 interface EducationItemProps {
-  title: string;
-  subtitle: string;
+  school: string;
+  topic: string;
   date: string;
   url?: string;
   image?: string;
 }
 
 const EducationItem = ({
-  title,
-  subtitle,
+  school,
+  topic,
   date,
   url,
   image,
@@ -90,11 +81,11 @@ const EducationItem = ({
                 src={image}
                 width={24}
                 height={24}
-                alt={title}
+                alt={school}
                 className="rounded-md"
               />
             )}
-            <CardTitle>{title}</CardTitle>
+            <CardTitle>{school}</CardTitle>
           </div>
           {url && (
             <Link
@@ -108,7 +99,7 @@ const EducationItem = ({
         </div>
       </CardHeader>
       <CardContent>
-        <p className="text-sm text-muted-foreground">{subtitle}</p>
+        <p className="text-sm text-muted-foreground">{topic}</p>
         <p className="text-xs text-muted-foreground">{date}</p>
       </CardContent>
     </Card>
