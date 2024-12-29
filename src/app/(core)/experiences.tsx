@@ -8,32 +8,50 @@ import {
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronsUpDown } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { experiences } from "@/data/experiences";
 import { Position } from "@/types/experiences";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 export default function Experiences() {
   return (
     <motion.div
-      className="flex flex-col max-w-lg mx-auto gap-4 w-full"
+      className="mx-auto w-full"
       layoutId="about"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5, delay: 0.25 }}
     >
-      <h1 className="text-lg font-semibold">Work Experience</h1>
-      <div className="flex flex-col gap-4">
-        {experiences.map((item, index) => {
-          if (item?.disabled) return null;
+      <Collapsible className="flex flex-col gap-4">
+        <CollapsibleTrigger className="flex items-center justify-between">
+          <h1 className="text-lg font-semibold text-left">Work Experience</h1>
+          <Button variant="ghost" size="sm">
+            <ChevronsUpDown className="h-4 w-4" />
+            <span className="sr-only">Toggle</span>
+          </Button>
+        </CollapsibleTrigger>
+        {!experiences?.[0]?.disabled && (
+          <ExperiencesItem {...experiences[0]} key={0} />
+        )}
+        <CollapsibleContent>
+          <div className="flex flex-col gap-4">
+            {experiences?.slice(1)?.map((item, index) => {
+              if (item?.disabled) return null;
 
-          return <ExperiencesItem key={index} {...item} />;
-        })}
-      </div>
+              return <ExperiencesItem key={index} {...item} />;
+            })}
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
     </motion.div>
   );
 }
