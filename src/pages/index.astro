@@ -2,11 +2,14 @@
 import { getCollection } from "astro:content";
 import { ArrowRight } from "lucide-svelte";
 import Button from "@/components/ui/button.astro";
+import { getTranslations } from "@/i18n/translations";
 import Layout from "@/layouts/layout.astro";
+
+const t = getTranslations("en");
 
 let showBlog = false;
 try {
-  const blogPosts = await getCollection("blog");
+  const blogPosts = await getCollection("blog-en");
   showBlog = blogPosts.length > 0;
 } catch {
   showBlog = false;
@@ -19,23 +22,26 @@ try {
       class="flex w-full max-w-xl flex-col gap-6 font-light text-muted-foreground"
     >
       <p>
-        I'm{" "}
-        <span class="font-medium text-foreground">Alexandre Trotel</span>, a
-        tech entrepreneur and full stack developer with interests in web
-        development, machine learning, and open source.
+        {t.home.intro}
+        {" "}
+        <span class="font-medium text-foreground">{t.home.name}</span>
+        {
+                    t.home.bio
+                }
       </p>
 
       <p>
-        I'm also the author of{" "}
+        {t.home.authorOf}
+        {" "}
         <a
           class="font-medium text-primary hover:underline"
           href="https://www.zapstudio.dev"
           target="_blank"
         >
-          Zap Studio
+          {t.home.zapStudio}
         </a>
-        {" "}– where we help developers and businesses create powerful
-        applications by providing high-quality templates and tools.
+        {" "}
+        {t.home.zapStudioDesc}
       </p>
 
       {
@@ -50,7 +56,7 @@ try {
                                 href="/blog"
                             >
                                 <ArrowRight size={16} />
-                                Check out my blog
+                                {t.home.checkBlog}
                             </a>
                         </Button>
                     </div>

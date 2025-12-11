@@ -1,0 +1,34 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import PageviewCounter from "@/components/page-view-counter.svelte";
+import Layout from "@/layouts/layout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog-fr");
+  return posts.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { post: entry },
+  }));
+}
+
+type Props = {
+  post: CollectionEntry<"blog-fr">;
+};
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+export const prerender = true;
+---
+
+<Layout
+  title={`${post.data.title} | Alexandre Trotel`}
+  description={post.data.description}
+>
+  <article class="mx-auto max-w-3xl">
+    <div class="prose prose-gray dark:prose-invert max-w-none">
+      <PageviewCounter slug={`fr:${post.slug}`} client:load/>
+      <Content/>
+    </div>
+  </article>
+</Layout>

@@ -4,7 +4,7 @@ import PageviewCounter from "@/components/page-view-counter.svelte";
 import Layout from "@/layouts/layout.astro";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("blog-en");
   return posts.map((entry) => ({
     params: { slug: entry.slug },
     props: { post: entry },
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 type Props = {
-  post: CollectionEntry<"blog">;
+  post: CollectionEntry<"blog-en">;
 };
 
 const { post } = Astro.props;
