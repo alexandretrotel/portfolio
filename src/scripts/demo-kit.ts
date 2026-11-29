@@ -45,7 +45,7 @@ export const flash = (node: HTMLElement | undefined, className = "is-new") => {
     return;
   }
   node.classList.remove(className);
-  void node.offsetWidth;
+  node.getBoundingClientRect();
   node.classList.add(className);
 };
 

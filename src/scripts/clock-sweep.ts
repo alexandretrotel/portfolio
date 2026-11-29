@@ -134,7 +134,7 @@ const mount = (root: HTMLElement) => {
       return;
     }
     item.classList.remove("is-evicted");
-    void item.offsetWidth;
+    item.getBoundingClientRect();
     item.classList.add("is-evicted");
   };
 
