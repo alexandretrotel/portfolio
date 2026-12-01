@@ -5,9 +5,9 @@ A small [Astro](https://astro.build) site deployed to Cloudflare Workers static 
 ## Commands
 
 ```sh
-mise install       # installs node, pnpm and hk from mise.toml
+fnm install   # installs node from .node-version (pnpm comes from packageManager)
 pnpm install
-hk install --mise  # one-time, installs the hk pre-commit hook (hk comes from mise.toml)
+hk install    # one-time, installs the hk pre-commit hook (brew install hk)
 
 pnpm run dev           # local dev server
 pnpm run build         # build to dist/
