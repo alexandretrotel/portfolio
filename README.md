@@ -6,8 +6,7 @@ A small [Astro](https://astro.build) site deployed to Cloudflare Workers static 
 
 ```sh
 fnm install   # installs node from .node-version (pnpm comes from packageManager)
-pnpm install
-hk install    # one-time, installs the hk pre-commit hook (brew install hk)
+pnpm install  # also installs the lefthook pre-commit hook
 
 pnpm run dev           # local dev server
 pnpm run build         # build to dist/
