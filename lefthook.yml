@@ -3,3 +3,6 @@ pre-commit:
     - name: ultracite
       run: pnpm exec ultracite fix {staged_files}
       stage_fixed: true
+    - name: markdown
+      glob: "*.md"
+      run: pnpm exec rumdl check {staged_files}

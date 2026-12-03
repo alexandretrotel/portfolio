@@ -11,7 +11,9 @@
     "preview": "astro preview",
     "typecheck": "astro check && tsc --noEmit",
     "check": "ultracite check",
-    "fix": "ultracite fix"
+    "fix": "ultracite fix",
+    "lint:md": "rumdl check .",
+    "verify": "pnpm run typecheck && pnpm run check && pnpm run lint:md"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -29,6 +31,7 @@
     "oxlint": "^1.95.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-external-links": "^3.0.0",
+    "rumdl": "0.3.10",
     "tsrs": "7.1.0-beta.tsrs5",
     "typescript": "^6.0.3",
     "ultracite": "^8.3.1",
