@@ -1,11 +1,6 @@
-.DS_Store
-
-.astro
-dist
-
+node_modules/
+dist/
+.astro/
+.wrangler/
 .env*
-
-
-.wrangler
-
-node_modules
+.DS_Store
