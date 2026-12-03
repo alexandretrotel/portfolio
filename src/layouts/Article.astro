@@ -86,7 +86,6 @@ const articleJsonLd = {
       }
     }
 
-    /* Focusable only so fragment navigation moves focus; not interactive, so no ring */
     article :is(h2, h3)[tabindex="-1"]:focus {
       outline: none;
     }
@@ -510,14 +509,15 @@ const articleJsonLd = {
         };
         const checked = readChecked();
 
-        const save = () => {
+        const save = (): boolean => {
             try {
                 localStorage.setItem(
                     key,
                     JSON.stringify(items.filter(({ box }) => box.checked).map(({ text }) => text)),
                 );
+                return true;
             } catch {
-                // localStorage unavailable (private mode, blocked storage)
+                return false;
             }
         };
 
