@@ -118,7 +118,7 @@ For this tree:
 
 The walk looks like this:
 
-```
+```text
 begin    App
 begin      Header
 complete   Header      no child, go to sibling

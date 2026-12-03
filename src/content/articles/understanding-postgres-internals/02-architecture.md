@@ -78,7 +78,7 @@ flowchart TB
 
 For example, an index on `users.email` keeps the emails sorted, and each one points to where its row lives in the table, as a page number and a position inside that page:
 
-```
+```text
 users_email_idx         users (table)
 ---------------         -------------
 ann@mail.com  -> (0,3)  page 0, row 3

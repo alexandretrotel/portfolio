@@ -38,7 +38,7 @@ Every file is cut into pages of 8 KB. A page is the smallest unit Postgres reads
 
 This is what a page of a table looks like.
 
-```
+```text
 +--------------------------------------------------+
 | header (24 bytes)                                |
 +--------------------------------------------------+

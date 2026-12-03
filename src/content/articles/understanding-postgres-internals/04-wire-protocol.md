@@ -16,7 +16,7 @@ Almost every message has the same shape:
 
 Here is the client sending `SELECT 1`:
 
-```
+```text
 Q            type: Query
 00 00 00 0d  length: 13 bytes
 SELECT 1\0   the SQL, ending with a zero byte

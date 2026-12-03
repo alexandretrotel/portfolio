@@ -80,7 +80,7 @@ When several transactions hold a lock on the same row at once, like two foreign 
 
 Two transactions can end up waiting for each other.
 
-```
+```text
 A: UPDATE accounts SET balance = 0 WHERE id = 1;
 B: UPDATE accounts SET balance = 0 WHERE id = 2;
 A: UPDATE accounts SET balance = 0 WHERE id = 2;  -- waits for B
@@ -89,7 +89,7 @@ B: UPDATE accounts SET balance = 0 WHERE id = 1;  -- waits for A
 
 Neither can ever finish. Postgres doesn't check for this on every wait, which would be expensive. A process that has waited for 1 second, the `deadlock_timeout`, wakes up and walks the graph of who waits for whom. If it finds a cycle, it aborts its own transaction.
 
-```
+```text
 ERROR:  deadlock detected
 DETAIL:  Process 4821 waits for ShareLock on transaction 813; blocked by process 4822.
 Process 4822 waits for ShareLock on transaction 812; blocked by process 4821.

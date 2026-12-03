@@ -102,7 +102,7 @@ Compare it with `createRoot`, the one you'd use for an app without server render
 
 So React renders your app as usual, but instead of creating DOM nodes, it walks the existing DOM in parallel and claims each node. In the reconciler, this is `tryToClaimNextHydratableInstance`:
 
-```
+```text
 DOM already on the page        What React does
 <main>                         creates a fiber for "main", claims the <main>
   <h1>My shop</h1>             creates a fiber for "h1", claims the <h1>
@@ -136,7 +136,7 @@ function AddToCart({ productId }) {
 
 On the server, `ProductPage` ran once. It queried the database and returned elements. Those elements, with the product name already filled in, are what the server sent in the RSC payload:
 
-```
+```text
 1:I["./AddToCart.js",["client-chunk"],"AddToCart"]
 0:["$","main",null,{"children":[["$","h1",null,{"children":"Blue shoes"}],["$","$L1",null,{"productId":42}]]}]
 ```

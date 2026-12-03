@@ -67,7 +67,7 @@ EXPLAIN (COSTS OFF)
 SELECT * FROM users WHERE email = 'ann@mail.com';
 ```
 
-```
+```text
 Index Scan using users_email_idx on users
   Index Cond: (email = 'ann@mail.com'::text)
 ```
@@ -84,7 +84,7 @@ SELECT u.email, o.total
 FROM users u JOIN orders o ON o.user_id = u.id;
 ```
 
-```
+```text
 Hash Join
   Hash Cond: (o.user_id = u.id)
   ->  Seq Scan on orders o

@@ -16,7 +16,7 @@ function Profile() {
 }
 ```
 
-```
+```text
 fiber.memoizedState → useState slot → useRef slot → useMemo slot → null
 ```
 

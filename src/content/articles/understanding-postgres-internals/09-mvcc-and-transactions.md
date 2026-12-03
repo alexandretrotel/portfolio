@@ -96,7 +96,7 @@ Postgres accepts read uncommitted too, but treats it as read committed. You can 
 
 The interesting case is two transactions updating the same row. The second one finds the row already updated by a transaction that's still running, so it waits for that transaction to finish. If the first one rolls back, the second goes ahead. If it commits, it depends on the level. In read committed, the second one reads the new version and applies its update to it. In repeatable read and serializable, it fails.
 
-```
+```text
 ERROR:  could not serialize access due to concurrent update
 ```
 

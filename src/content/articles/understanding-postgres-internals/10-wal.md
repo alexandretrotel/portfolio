@@ -24,7 +24,7 @@ A record starts with a small header. It has its total length, the transaction ID
 
 `pg_waldump` prints them.
 
-```
+```text
 rmgr: Heap        len (rec/tot):     59/    59, tx:        812, lsn: 0/0151D1A8, prev 0/0151D170, desc: INSERT off: 3, flags: 0x00, blkref #0: rel 1663/16384/16390 blk 0
 rmgr: Btree       len (rec/tot):     64/    64, tx:        812, lsn: 0/0151D1E8, prev 0/0151D1A8, desc: INSERT_LEAF off: 2, blkref #0: rel 1663/16384/16393 blk 1
 rmgr: Transaction len (rec/tot):     34/    34, tx:        812, lsn: 0/0151D228, prev 0/0151D1E8, desc: COMMIT 2026-11-22 10:14:03.118204 UTC

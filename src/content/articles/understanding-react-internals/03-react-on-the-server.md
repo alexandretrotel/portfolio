@@ -38,7 +38,7 @@ A Server Component is a component that runs only on the server. It can be `async
 
 But it doesn't produce HTML either. Flight produces the RSC payload, a stream of rows that looks like this:
 
-```
+```text
 1:I["./Counter.js",["client-chunk"],"Counter"]
 0:["$","main",null,{"children":[["$","h1",null,{"children":"Hello"}],["$","$L1",null,{"initial":0}]]}]
 ```
@@ -113,7 +113,7 @@ Compare with classic SSR, like [TanStack Start](https://tanstack.com/start) by d
 
 So both keep the shell alive. The difference is where the new page is rendered, and what has to ship for that.
 
-```
+```text
 Classic SSR
 First load:  request → Fizz → HTML → paint → download all JS → hydrate
 Navigation:  click → loader fetches data → render in browser → update
