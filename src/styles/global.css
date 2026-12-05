@@ -136,40 +136,108 @@ body {
 }
 
 .home-link {
-  position: fixed;
-  z-index: 20;
-  top: calc(1rem + env(safe-area-inset-top, 0px));
-  right: calc(1rem + env(safe-area-inset-right, 0px));
-  width: 2.5rem;
-  height: 2.5rem;
-  overflow: hidden;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08)),
-    0 2px 8px rgb(0 0 0 / 0.08),
-    0 4px 16px rgb(0 0 0 / 0.04);
-  transition: scale 0.15s ease;
-}
-
-.home-link img {
+  position: relative;
+  align-self: center;
   width: 100%;
-  height: 100%;
+  max-width: var(--width);
+  padding-top: 2rem;
+  color: var(--foreground);
+  text-decoration: none;
 }
 
-.home-link:active {
-  scale: 0.95;
+.home-name {
+  transition: color 0.2s ease;
+}
+
+.home-back {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -0.25rem;
+  padding: 0.5rem 0.75rem;
+  box-sizing: content-box;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.25;
+  opacity: 0;
+  visibility: hidden;
+  translate: -0.25rem 0;
 }
 
 @media (hover: hover) {
-  .home-link:hover {
-    scale: 1.05;
+  .home-link:hover .home-name {
+    color: var(--muted-foreground);
   }
+}
+
+.home-link + main {
+  padding-top: 2rem;
 }
 
 @media (min-width: 48rem) {
   .home-link {
-    top: 1.25rem;
-    right: 1.25rem;
+    padding-top: 5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-link {
+    position: fixed;
+    z-index: 20;
+    top: 5rem;
+    right: calc(50% + var(--width) / 2 + 4rem);
+    width: auto;
+    padding: 0;
+  }
+
+  .home-link + main {
+    padding-top: 5rem;
+  }
+
+  [data-scrolled] .home-link {
+    color: var(--muted-foreground);
+    pointer-events: none;
+  }
+
+  [data-scrolled] .home-name {
+    opacity: 0;
+  }
+
+  [data-scrolled] .home-back {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  @media (hover: hover) {
+    [data-scrolled] .home-link:hover {
+      color: var(--foreground);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-link {
+      transition: color 0.2s ease;
+    }
+
+    .home-name {
+      transition:
+        color 0.2s ease,
+        opacity 0.2s ease;
+    }
+
+    .home-back {
+      transition:
+        opacity 0.2s ease,
+        translate 0.3s var(--ease-out),
+        visibility 0s 0.2s;
+    }
+
+    [data-scrolled] .home-back {
+      transition-delay: 0s;
+    }
   }
 }
 

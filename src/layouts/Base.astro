@@ -102,9 +102,28 @@ const canonical = new URL(path, SITE.url).toString();
 
     <body>
         {!home && (
-            <a class="home-link" href="/" aria-label="Go to homepage">
-                <img src={logo.src} alt="" width="40" height="40" />
+            <a class="home-link" href="/">
+                <span class="home-name">{SITE.name}</span>
+                <svg
+                    class="home-back"
+                    width="7"
+                    height="12"
+                    viewBox="0 0 7 12"
+                    aria-hidden="true"
+                >
+                    <path d="M5.75 1.25 1.25 6l4.5 4.75" />
+                </svg>
             </a>
+            <script is:inline>
+                {
+                    const root = document.documentElement;
+                    const update = () => {
+                        root.toggleAttribute("data-scrolled", scrollY > 48);
+                    };
+                    update();
+                    addEventListener("scroll", update, { passive: true });
+                }
+            </script>
         )}
 
         <main class:list={{ stagger: home }}>
