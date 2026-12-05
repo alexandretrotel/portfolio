@@ -141,7 +141,7 @@ body {
   width: 100%;
   max-width: var(--width);
   padding-top: 2rem;
-  color: var(--foreground);
+  color: var(--muted-foreground);
   text-decoration: none;
 }
 
@@ -167,7 +167,7 @@ body {
 
 @media (hover: hover) {
   .home-link:hover .home-name {
-    color: var(--muted-foreground);
+    color: var(--foreground);
   }
 }
 
@@ -196,7 +196,6 @@ body {
   }
 
   [data-scrolled] .home-link {
-    color: var(--muted-foreground);
     pointer-events: none;
   }
 
