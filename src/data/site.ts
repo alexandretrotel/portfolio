@@ -3,10 +3,10 @@ export const JSON_LD_CONTEXT = "https://schema.org";
 export const SITE = {
   url: "https://www.alexandretrotel.org",
   name: "Alexandre Trotel",
-  title: "Alexandre Trotel | Founder & Full-Stack Engineer",
-  description: "Alexandre Trotel, founder and full-stack engineer.",
+  title: "Alexandre Trotel | Backend engineer at Tengo",
+  description: "Alexandre Trotel, backend engineer at Tengo (HX23).",
   twitter: "@alexandretrotel",
-  jobTitle: "Founder & Full-Stack Engineer",
+  jobTitle: "Backend engineer",
   sameAs: [
     "https://github.com/alexandretrotel",
     "https://x.com/alexandretrotel",

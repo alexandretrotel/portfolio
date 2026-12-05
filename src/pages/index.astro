@@ -13,6 +13,11 @@ const profilePageJsonLd = {
         "@type": "Person",
         name: SITE.name,
         jobTitle: SITE.jobTitle,
+        worksFor: {
+            "@type": "Organization",
+            name: "Tengo",
+            url: "https://tengo.cc",
+        },
         description: SITE.description,
         url: SITE.url,
         sameAs: SITE.sameAs,
@@ -44,17 +49,14 @@ const websiteJsonLd = {
 >
     <header class="intro">
         <h1>{SITE.name}</h1>
-        <p>I'm a founder and full-stack engineer.</p>
+        <p>
+            I'm a backend engineer at{" "}
+            <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
+                Tengo
+            </a>{" "}
+            (HX23).
+        </p>
     </header>
-
-    <h2 class="label">Work</h2>
-    <p>
-        I'm joining{" "}
-        <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
-            Tengo
-        </a>{" "}
-        in Paris as a backend engineer.
-    </p>
 
     <h2 class="label">Writing</h2>
     <ul class="posts">
