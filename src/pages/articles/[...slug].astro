@@ -33,23 +33,9 @@ const hasNext = index < total - 1;
     date={article.date}
 >
     {total > 1 && (
-        <>
-            <nav class="toc-mobile" aria-label="Contents">
-                <details>
-                    <summary>
-                        <span>Contents</span>
-                    </summary>
-                    <Contents
-                        article={article}
-                        index={index}
-                        sections={sections}
-                    />
-                </details>
-            </nav>
-            <nav class="toc" aria-label="Contents">
-                <Contents article={article} index={index} sections={sections} />
-            </nav>
-        </>
+        <nav class="toc" aria-label="Contents">
+            <Contents article={article} index={index} sections={sections} />
+        </nav>
     )}
 
     <Content />
@@ -79,19 +65,9 @@ const hasNext = index < total - 1;
 <script>
     const links = [
         ...document.querySelectorAll<HTMLAnchorElement>(
-            ":is(.toc, .toc-mobile) a[href^='#']",
+            ".toc a[href^='#']",
         ),
     ];
-
-    const details = document.querySelector<HTMLDetailsElement>(
-        ".toc-mobile details",
-    );
-
-    details?.addEventListener("click", (event) => {
-        if (event.target instanceof HTMLAnchorElement) {
-            details.open = false;
-        }
-    });
 
     const markCurrent = (isCurrent: (link: HTMLAnchorElement) => boolean) => {
         for (const link of links) {
