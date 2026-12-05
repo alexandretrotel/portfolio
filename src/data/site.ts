@@ -18,9 +18,5 @@ export const SITE = {
 
 export const FOOTER_LINKS = [
   { name: "GitHub", url: "https://github.com/alexandretrotel" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/alexandretrotel" },
   { name: "X", url: "https://x.com/alexandretrotel" },
-  { name: "Instagram", url: "https://www.instagram.com/alexandretrotel" },
 ] as const;
-
-export const RESUME_LINK = { name: "Resume", url: "/resume" } as const;
