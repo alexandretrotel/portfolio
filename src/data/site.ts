@@ -4,15 +4,12 @@ export const SITE = {
   url: "https://www.alexandretrotel.org",
   name: "Alexandre Trotel",
   title: "Alexandre Trotel | Founder & Engineer",
-  description:
-    "Alexandre Trotel, founder and engineer. Previously co-founder and CTO of Radion and Mindify.",
+  description: "Alexandre Trotel, founder and full-stack engineer.",
   twitter: "@alexandretrotel",
   jobTitle: "Founder & Engineer",
   sameAs: [
     "https://github.com/alexandretrotel",
-    "https://www.linkedin.com/in/alexandretrotel",
     "https://x.com/alexandretrotel",
-    "https://www.instagram.com/alexandretrotel",
   ],
 } as const;
 
