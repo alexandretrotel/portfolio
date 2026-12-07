@@ -13,7 +13,7 @@ pnpm run build         # build to dist/
 pnpm run preview       # serve the built site locally
 pnpm run deploy        # build and deploy with wrangler
 
-pnpm run typecheck     # astro check + tsc
+pnpm run typecheck     # astro sync + tsrs (with @astrojs/ts-content-mapper)
 pnpm run check         # lint and format check (ultracite)
 pnpm run fix           # lint and format, applying fixes
 ```

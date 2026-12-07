@@ -9,7 +9,7 @@
     "deploy": "astro build && wrangler deploy",
     "dev": "astro dev",
     "preview": "astro preview",
-    "typecheck": "astro check && tsc --noEmit",
+    "typecheck": "astro sync && tsrs -p tsconfig.check.json --noEmit --runExternalCode",
     "check": "ultracite check",
     "fix": "ultracite fix",
     "lint:md": "rumdl check .",
@@ -21,10 +21,10 @@
     "mermaid": "^12.4.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
     "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/markdown-remark": "^7.3.10",
     "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/ts-content-mapper": "0.2.0",
     "lefthook": "^2.3.1",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
@@ -32,7 +32,6 @@
     "rehype-external-links": "^3.0.0",
     "rumdl": "0.3.11",
     "tsrs": "7.1.0-rc.1",
-    "typescript": "^6.0.3",
     "ultracite": "^8.3.2",
     "wrangler": "^4.171.0"
   },

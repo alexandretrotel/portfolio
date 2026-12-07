@@ -12,7 +12,8 @@ export default defineConfig({
   site: "https://www.alexandretrotel.org",
   output: "static",
   trailingSlash: "never",
-  adapter: cloudflare(),
+  adapter: cloudflare({ imageService: "passthrough" }),
+  session: false,
   markdown: {
     syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid", "math"] },
     shikiConfig: {
