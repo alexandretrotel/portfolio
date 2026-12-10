@@ -33,7 +33,7 @@
     "rumdl": "0.4.0",
     "tsrs": "7.1.0-rc.2",
     "ultracite": "^8.3.2",
-    "wrangler": "^4.172.0"
+    "wrangler": "^4.172.1"
   },
   "engines": {
     "node": ">=26"
