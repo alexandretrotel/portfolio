@@ -1,17 +1,22 @@
 ---
-import PageLayout from "@layouts/PageLayout.astro";
+import Document from "@layouts/Document.astro";
 import { SITE } from "@data/site";
 ---
 
-<PageLayout
+<Document
     title={`Page not found | ${SITE.name}`}
     description="Page not found."
     path="/404.html"
     noindex
 >
-    <h1>Nothing here</h1>
-    <p>This page doesn't exist. It may have moved, or it never did.</p>
-    <p>
-        <a href="/">Go home</a>
-    </p>
-</PageLayout>
+    <main>
+        <header class="intro">
+            <h1>Nothing here</h1>
+            <p>This page doesn't exist. It may have moved, or it never did.</p>
+        </header>
+
+        <p>
+            <a href="/">Go home</a>
+        </p>
+    </main>
+</Document>
