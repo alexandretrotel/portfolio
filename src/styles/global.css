@@ -1,3 +1,5 @@
+@layer reset;
+
 :root {
   color-scheme: light dark;
   accent-color: var(--foreground);
@@ -28,16 +30,42 @@
   --gutter: 1.5rem;
 }
 
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body,
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  ol,
+  pre,
+  figure {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
 }
 
 html {
@@ -47,30 +75,6 @@ html {
   scrollbar-color: var(--border-strong) transparent;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
-}
-
-body,
-h1,
-h2,
-h3,
-p,
-ul,
-ol,
-pre,
-figure {
-  margin: 0;
-}
-
-ul,
-ol {
-  padding: 0;
-  list-style: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
 }
 
 ::selection {
@@ -84,7 +88,6 @@ body {
   min-height: 100dvh;
   padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px))
     max(var(--gutter), env(safe-area-inset-right, 0px));
-  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: var(--text-sm);
@@ -96,25 +99,25 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
-}
 
-@media (min-width: 48rem) {
-  body::before {
-    position: fixed;
-    z-index: 10;
-    inset: 0 0 auto;
-    height: 8rem;
-    background: linear-gradient(
-      var(--background),
-      color-mix(in oklab, var(--background) 74%, transparent) 19%,
-      color-mix(in oklab, var(--background) 54%, transparent) 34%,
-      color-mix(in oklab, var(--background) 38%, transparent) 47%,
-      color-mix(in oklab, var(--background) 19%, transparent) 65%,
-      color-mix(in oklab, var(--background) 8%, transparent) 80%,
-      transparent
-    );
-    content: "";
-    pointer-events: none;
+  @media (min-width: 48rem) {
+    &::before {
+      position: fixed;
+      z-index: 10;
+      inset: 0 0 auto;
+      height: 8rem;
+      background: linear-gradient(
+        var(--background),
+        color-mix(in oklab, var(--background) 74%, transparent) 19%,
+        color-mix(in oklab, var(--background) 54%, transparent) 34%,
+        color-mix(in oklab, var(--background) 38%, transparent) 47%,
+        color-mix(in oklab, var(--background) 19%, transparent) 65%,
+        color-mix(in oklab, var(--background) 8%, transparent) 80%,
+        transparent
+      );
+      content: "";
+      pointer-events: none;
+    }
   }
 }
 
@@ -124,17 +127,57 @@ main {
   max-width: var(--width);
   margin-inline: auto;
   padding-block: 2rem 2.5rem;
-}
 
-@media (min-width: 48rem) {
-  main {
+  @media (min-width: 48rem) {
     padding-top: 5rem;
+  }
+
+  & > ul:not([class]) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  & ::marker {
+    color: var(--muted-foreground);
   }
 }
 
 main > * + *,
 article > * + * {
   margin-top: 1rem;
+}
+
+body > footer {
+  width: 100%;
+  max-width: var(--width);
+  margin-inline: auto;
+  padding-block: 2.5rem calc(3rem + env(safe-area-inset-bottom, 0px));
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  letter-spacing: -0.0025rem;
+
+  @media (min-width: 48rem) {
+    padding-bottom: 5rem;
+  }
+
+  & ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  & a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+  }
 }
 
 h1,
@@ -163,18 +206,18 @@ a {
   text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  transition: text-decoration-color 0.2s ease;
-}
+  transition: text-decoration-color var(--duration) ease;
 
-a:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
+  &:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
 
-@media (hover: hover) {
-  a:hover {
-    text-decoration-color: var(--underline-hover);
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: var(--underline-hover);
+    }
   }
 }
 
@@ -183,54 +226,10 @@ a:focus-visible {
   flex-direction: column;
   gap: 0.25rem;
   padding-bottom: 0.5rem;
-}
 
-.intro p {
-  color: var(--muted-foreground);
-  font-variant-numeric: tabular-nums;
-}
-
-main > ul:not([class]) {
-  padding-left: 1.25rem;
-  list-style: disc;
-}
-
-main ::marker {
-  color: var(--muted-foreground);
-}
-
-body > footer {
-  width: 100%;
-  max-width: var(--width);
-  margin-inline: auto;
-  padding-block: 2.5rem calc(3rem + env(safe-area-inset-bottom, 0px));
-  color: var(--muted-foreground);
-  font-size: var(--text-xs);
-  letter-spacing: -0.0025rem;
-}
-
-@media (min-width: 48rem) {
-  body > footer {
-    padding-bottom: 5rem;
-  }
-}
-
-body > footer ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-}
-
-body > footer a {
-  display: inline-block;
-  padding-block: 0.25rem;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-@media (hover: hover) {
-  body > footer a:hover {
-    color: var(--foreground);
+  & p {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
   }
 }
 
