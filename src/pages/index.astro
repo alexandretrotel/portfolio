@@ -28,8 +28,8 @@ const articles = await getArticles();
         </p>
     </header>
 
-    <h2 class="label">Writing</h2>
-    <ul class="posts">
+    <h2>Writing</h2>
+    <ul>
         {articles.map((article) => (
             <li>
                 <a href={article.path}>{article.title}</a>
@@ -57,17 +57,15 @@ const articles = await getArticles();
 </HomeLayout>
 
 <style>
-    .label {
+    h2 {
         margin-top: 3rem;
         color: var(--muted-foreground);
         font-weight: var(--weight);
     }
 
-    .label + .posts {
+    h2 + ul {
         margin-top: 0.75rem;
-    }
 
-    .posts {
         & > li + li {
             margin-top: 0.5rem;
         }
