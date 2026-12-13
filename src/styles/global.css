@@ -232,27 +232,3 @@ a {
     font-variant-numeric: tabular-nums;
   }
 }
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    filter: blur(2px);
-    translate: 0 0.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.visited) {
-    & :is(.stagger > *, .stagger ~ footer) {
-      animation: enter 0.5s var(--ease-out) both;
-    }
-
-    & .stagger > * {
-      animation-delay: calc(min(sibling-index() - 1, 10) * 50ms);
-    }
-
-    & .stagger ~ footer {
-      animation-delay: 0.6s;
-    }
-  }
-}

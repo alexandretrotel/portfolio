@@ -1,5 +1,5 @@
 ---
-import HomeLayout from "@layouts/HomeLayout.astro";
+import Document from "@layouts/Document.astro";
 import {
     FOOTER_LINKS,
     PROFILE_PAGE_JSON_LD,
@@ -11,33 +11,35 @@ import { getArticles } from "@lib/articles";
 const articles = await getArticles();
 ---
 
-<HomeLayout
+<Document
     title={SITE.title}
     description={SITE.description}
     path="/"
     jsonLd={[PROFILE_PAGE_JSON_LD, WEBSITE_JSON_LD]}
 >
-    <header class="intro">
-        <h1>{SITE.name}</h1>
-        <p>
-            Backend engineer at{" "}
-            <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
-                Tengo
-            </a>{" "}
-            (HX23)
-        </p>
-    </header>
+    <main>
+        <header class="intro">
+            <h1>{SITE.name}</h1>
+            <p>
+                Backend engineer at{" "}
+                <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
+                    Tengo
+                </a>{" "}
+                (HX23)
+            </p>
+        </header>
 
-    <h2>Writing</h2>
-    <ul>
-        {articles.map((article) => (
-            <li>
-                <a href={article.path}>{article.title}</a>
-            </li>
-        ))}
-    </ul>
+        <h2>Writing</h2>
+        <ul>
+            {articles.map((article) => (
+                <li>
+                    <a href={article.path}>{article.title}</a>
+                </li>
+            ))}
+        </ul>
+    </main>
 
-    <footer slot="footer">
+    <footer>
         <nav aria-label="Links">
             <ul>
                 {FOOTER_LINKS.map((link) => (
@@ -54,7 +56,7 @@ const articles = await getArticles();
             </ul>
         </nav>
     </footer>
-</HomeLayout>
+</Document>
 
 <style>
     h2 {
