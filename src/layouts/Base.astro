@@ -134,3 +134,108 @@ const canonical = new URL(path, SITE.url).toString();
     </body>
 </html>
 
+
+<style>
+    .home-link {
+        position: relative;
+        align-self: center;
+        width: 100%;
+        max-width: var(--width);
+        padding-top: 2rem;
+        color: var(--muted-foreground);
+        text-decoration: none;
+
+        @media (min-width: 48rem) {
+            padding-top: 5rem;
+        }
+
+        & + main {
+            padding-top: 2rem;
+        }
+    }
+
+    .home-name {
+        transition: color var(--duration) ease;
+    }
+
+    .home-back {
+        position: absolute;
+        right: -0.75rem;
+        bottom: -0.25rem;
+        padding: 0.5rem 0.75rem;
+        box-sizing: content-box;
+        fill: none;
+        stroke: currentcolor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.25;
+        opacity: 0;
+        visibility: hidden;
+        translate: -0.25rem 0;
+    }
+
+    @media (hover: hover) {
+        .home-link:hover .home-name {
+            color: var(--foreground);
+        }
+    }
+
+    @media (min-width: 64rem) {
+        .home-link {
+            position: fixed;
+            z-index: 20;
+            top: 5rem;
+            right: calc(50% + var(--width) / 2 + 4rem);
+            width: auto;
+            padding: 0;
+
+            & + main {
+                padding-top: 5rem;
+            }
+        }
+
+        :global([data-scrolled]) .home-link {
+            pointer-events: none;
+        }
+
+        :global([data-scrolled]) .home-name {
+            opacity: 0;
+        }
+
+        :global([data-scrolled]) .home-back {
+            opacity: 1;
+            visibility: visible;
+            translate: 0 0;
+            pointer-events: auto;
+        }
+
+        @media (hover: hover) {
+            :global([data-scrolled]) .home-link:hover {
+                color: var(--foreground);
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .home-link {
+                transition: color var(--duration) ease;
+            }
+
+            .home-name {
+                transition:
+                    color var(--duration) ease,
+                    opacity var(--duration) ease;
+            }
+
+            .home-back {
+                transition:
+                    opacity var(--duration) ease,
+                    translate 0.3s var(--ease-out),
+                    visibility 0s var(--duration);
+            }
+
+            :global([data-scrolled]) .home-back {
+                transition-delay: 0s;
+            }
+        }
+    }
+</style>
