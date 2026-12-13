@@ -43,59 +43,37 @@ const { chapters, current, sections } = Astro.props;
             "nav[aria-label='Contents'] a[href^='#']",
         ),
     ];
+    const headings = links.map((link) =>
+        document.querySelector(
+            `#${CSS.escape(decodeURIComponent(link.hash.slice(1)))}`,
+        ),
+    );
 
-    const markActive = (isActive: (link: HTMLAnchorElement) => boolean) => {
-        for (const link of links) {
-            if (isActive(link)) {
-                link.setAttribute("aria-current", "location");
-            } else {
-                link.removeAttribute("aria-current");
-            }
+    let frame = 0;
+    const update = () => {
+        frame = 0;
+        const active = headings.findLastIndex(
+            (heading) =>
+                heading !== null &&
+                heading.getBoundingClientRect().top <= innerHeight / 3,
+        );
+        for (const [index, link] of links.entries()) {
+            link.ariaCurrent = index === active ? "location" : null;
         }
     };
 
-    if (CSS.supports("scroll-target-group: auto")) {
-        const sync = () =>
-            markActive((link) => link.matches(":target-current"));
-        sync();
-        addEventListener("scrollend", sync);
-    } else {
-        const targets = links.flatMap((link) => {
-            const heading = document.querySelector(
-                `#${CSS.escape(decodeURIComponent(link.hash.slice(1)))}`,
-            );
-            return heading ? [{ link, heading }] : [];
-        });
-
-        let active: HTMLAnchorElement | undefined;
-        let frame = 0;
-        const update = () => {
-            frame = 0;
-            const line = innerHeight / 3;
-            const next = targets.findLast(
-                ({ heading }) => heading.getBoundingClientRect().top <= line,
-            )?.link;
-            if (next === active) {
-                return;
-            }
-            active = next;
-            markActive((link) => link === next);
-        };
-
-        addEventListener(
-            "scroll",
-            () => (frame ||= requestAnimationFrame(update)),
-            { passive: true },
-        );
-        update();
-    }
+    addEventListener(
+        "scroll",
+        () => (frame ||= requestAnimationFrame(update)),
+        { passive: true },
+    );
+    update();
 </script>
 
 <style>
     nav {
         display: none;
         color: var(--muted-foreground);
-        scroll-target-group: auto;
 
         & a {
             color: inherit;
