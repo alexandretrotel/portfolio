@@ -204,9 +204,6 @@ importers:
       '@astrojs/ts-content-mapper':
         specifier: 0.2.1
         version: 0.2.1
-      '@cloudflare/vite-plugin':
-        specifier: ^2.0.3
-        version: 2.0.3(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(yaml@2.9.1))(workerd@1.20261208.1)
       cf:
         specifier: ^1.1.0
         version: 1.1.0(@types/node@26.6.12)
