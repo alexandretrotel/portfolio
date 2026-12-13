@@ -16,8 +16,8 @@
   --selection: light-dark(#ededed, #2a2a29);
   --focus: light-dark(rgb(0 122 255 / 0.5), rgb(100 170 255 / 0.6));
 
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
