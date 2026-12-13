@@ -6,3 +6,8 @@ node_modules/
 
 .DS_Store
 .env*
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
