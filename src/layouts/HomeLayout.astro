@@ -1,0 +1,26 @@
+---
+import type { ComponentProps } from "astro/types";
+import Document from "@layouts/Document.astro";
+
+type Props = ComponentProps<typeof Document>;
+---
+
+<Document {...Astro.props}>
+    <script is:inline slot="head">
+        try {
+            if (sessionStorage.getItem("home-visited")) {
+                document.documentElement.classList.add("visited");
+            } else {
+                sessionStorage.setItem("home-visited", "1");
+            }
+        } catch {
+            document.documentElement.classList.add("visited");
+        }
+    </script>
+
+    <main class="stagger">
+        <slot />
+    </main>
+
+    <slot name="footer" />
+</Document>

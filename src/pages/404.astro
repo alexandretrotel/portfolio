@@ -1,9 +1,9 @@
 ---
-import Base from "@layouts/Base.astro";
+import PageLayout from "@layouts/PageLayout.astro";
 import { SITE } from "@data/site";
 ---
 
-<Base
+<PageLayout
     title={`Page not found | ${SITE.name}`}
     description="Page not found."
     path="/404.html"
@@ -14,4 +14,4 @@ import { SITE } from "@data/site";
     <p>
         <a href="/">Go home</a>
     </p>
-</Base>
+</PageLayout>

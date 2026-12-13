@@ -1,5 +1,5 @@
 ---
-import Base from "./Base.astro";
+import PageLayout from "@layouts/PageLayout.astro";
 import { JSON_LD_CONTEXT, SITE } from "@data/site";
 
 interface Props {
@@ -28,7 +28,7 @@ const articleJsonLd = {
 };
 ---
 
-<Base
+<PageLayout
     title={title}
     description={description}
     path={path}
@@ -42,7 +42,7 @@ const articleJsonLd = {
 
         <slot />
     </article>
-</Base>
+</PageLayout>
 
 <style is:global>
     article {

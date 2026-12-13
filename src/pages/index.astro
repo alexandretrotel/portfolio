@@ -1,5 +1,5 @@
 ---
-import Base from "@layouts/Base.astro";
+import HomeLayout from "@layouts/HomeLayout.astro";
 import { FOOTER_LINKS, JSON_LD_CONTEXT, SITE } from "@data/site";
 import { getSortedArticles } from "@lib/articles";
 
@@ -40,12 +40,11 @@ const websiteJsonLd = {
 };
 ---
 
-<Base
+<HomeLayout
     title={SITE.title}
     description={SITE.description}
     path="/"
     jsonLd={[profilePageJsonLd, websiteJsonLd]}
-    home
 >
     <header class="intro">
         <h1>{SITE.name}</h1>
@@ -84,7 +83,7 @@ const websiteJsonLd = {
             </ul>
         </nav>
     </footer>
-</Base>
+</HomeLayout>
 
 <style>
     .label {
