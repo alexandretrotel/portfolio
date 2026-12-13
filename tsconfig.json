@@ -7,7 +7,6 @@
       "@data/*": ["./src/data/*"],
       "@layouts/*": ["./src/layouts/*"],
       "@lib/*": ["./src/lib/*"],
-      "@scripts/*": ["./src/scripts/*"],
       "@styles/*": ["./src/styles/*"]
     },
 
