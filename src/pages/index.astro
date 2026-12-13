@@ -1,7 +1,7 @@
 ---
-import Base from "../layouts/Base.astro";
-import { FOOTER_LINKS, JSON_LD_CONTEXT, SITE } from "../data/site";
-import { getSortedArticles } from "../lib/articles";
+import Base from "@layouts/Base.astro";
+import { FOOTER_LINKS, JSON_LD_CONTEXT, SITE } from "@data/site";
+import { getSortedArticles } from "@lib/articles";
 
 const articles = await getSortedArticles();
 

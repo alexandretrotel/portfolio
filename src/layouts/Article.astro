@@ -1,6 +1,6 @@
 ---
 import Base from "./Base.astro";
-import { JSON_LD_CONTEXT, SITE } from "../data/site";
+import { JSON_LD_CONTEXT, SITE } from "@data/site";
 
 interface Props {
     title: string;
@@ -342,32 +342,32 @@ const articleJsonLd = {
 
 <script>
     if (document.querySelector("article pre > code.language-mermaid")) {
-        void import("../scripts/mermaid").then(({ renderMermaid }) => renderMermaid());
+        void import("@scripts/mermaid").then(({ renderMermaid }) => renderMermaid());
     }
 
     if (document.querySelector("[data-clock-sweep]")) {
-        void import("../scripts/clock-sweep").then(({ mountClockSweeps }) => mountClockSweeps());
+        void import("@scripts/clock-sweep").then(({ mountClockSweeps }) => mountClockSweeps());
     }
 
     {
         interface Mount { default: (root: HTMLElement) => void }
         const demos: Record<string, () => Promise<Mount>> = {
-            "wire-message": () => import("../scripts/wire-message"),
-            "wire-extended": () => import("../scripts/wire-extended"),
-            "pg-connections": () => import("../scripts/pg-connections"),
-            "executor-pull": () => import("../scripts/executor-pull"),
-            "pg-page": () => import("../scripts/pg-page"),
-            "pg-row": () => import("../scripts/pg-row"),
-            "mvcc-versions": () => import("../scripts/mvcc-versions"),
-            "lock-queue": () => import("../scripts/lock-queue"),
-            "react-stream": () => import("../scripts/react-stream"),
-            "react-hydration": () => import("../scripts/react-hydration"),
-            "react-work-loop": () => import("../scripts/react-work-loop"),
-            "react-lanes": () => import("../scripts/react-lanes"),
-            "react-hooks": () => import("../scripts/react-hooks"),
-            "react-hook-slots": () => import("../scripts/react-hooks"),
-            "switch-bar": () => import("../scripts/switch-bar"),
-            "market-size": () => import("../scripts/market-size"),
+            "wire-message": () => import("@scripts/wire-message"),
+            "wire-extended": () => import("@scripts/wire-extended"),
+            "pg-connections": () => import("@scripts/pg-connections"),
+            "executor-pull": () => import("@scripts/executor-pull"),
+            "pg-page": () => import("@scripts/pg-page"),
+            "pg-row": () => import("@scripts/pg-row"),
+            "mvcc-versions": () => import("@scripts/mvcc-versions"),
+            "lock-queue": () => import("@scripts/lock-queue"),
+            "react-stream": () => import("@scripts/react-stream"),
+            "react-hydration": () => import("@scripts/react-hydration"),
+            "react-work-loop": () => import("@scripts/react-work-loop"),
+            "react-lanes": () => import("@scripts/react-lanes"),
+            "react-hooks": () => import("@scripts/react-hooks"),
+            "react-hook-slots": () => import("@scripts/react-hooks"),
+            "switch-bar": () => import("@scripts/switch-bar"),
+            "market-size": () => import("@scripts/market-size"),
         };
 
         for (const [name, load] of Object.entries(demos)) {

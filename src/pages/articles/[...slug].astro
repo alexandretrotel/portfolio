@@ -1,12 +1,12 @@
 ---
 import { render } from "astro:content";
-import Contents from "../../components/Contents.astro";
-import Article from "../../layouts/Article.astro";
+import Contents from "@components/Contents.astro";
+import Article from "@layouts/Article.astro";
 import {
     getPartSlug,
     getPartTitle,
     getSortedArticles,
-} from "../../lib/articles";
+} from "@lib/articles";
 
 export const getStaticPaths = async () => {
     const articles = await getSortedArticles();
