@@ -58,8 +58,6 @@ const canonical = new URL(path, SITE.url).toString();
             href="/rss.xml"
         />
 
-        <slot name="head" />
-
         {!noindex && (
             <>
                 <meta property="og:type" content={type} />
