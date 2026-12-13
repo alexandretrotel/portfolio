@@ -47,9 +47,7 @@ Picture the slots on a clock, with a hand pointing to one of them. To find a vic
 - If its usage count is above 0, it lowers it by one and moves on.
 - If its usage count is 0, that's the one.
 
-Move the hand one slot at a time. Between moves, let a query read a page: it bumps that page's count, which helps it survive the next turn.
-
-<div data-clock-sweep></div>
+Every time a query reads a page, it bumps that page's count, which helps it survive the next turn.
 
 A page used often keeps getting its count bumped back up, so it survives several turns of the hand. A page read once and never again drops to 0 quickly and gets reused. It's a cheap approximation of "evict the least recently used page", without keeping a sorted list that every read would have to update.
 

@@ -38,8 +38,6 @@ A lock that can't be granted waits in a queue. And a new request has to wait if 
 
 That second part is what takes down production during migrations.
 
-<div data-demo="lock-queue"></div>
-
 The `ALTER TABLE` itself would take a few milliseconds. But while it waits behind one slow query, every query on that table waits behind it, and the connection pool fills up in seconds.
 
 The fix is to give up quickly and retry.

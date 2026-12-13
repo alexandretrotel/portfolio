@@ -72,10 +72,6 @@ This one says that 820 and 822 were still running, and that everything else belo
 
 With that, Postgres checks each version, in `HeapTupleSatisfiesMVCC`. A version is visible if the transaction in its `xmin` committed before the snapshot, and the one in its `xmax`, if any, didn't. Your own changes are visible too. Any change made after the snapshot, or by a transaction still running, or by one that rolled back, is invisible.
 
-Step through an update while another transaction is reading.
-
-<div data-demo="mvcc-versions"></div>
-
 ## Did it commit?
 
 The snapshot tells Postgres whether a transaction was finished, but not how it finished. That lives in `pg_xact`, a set of files that keep 2 bits per transaction: in progress, committed, aborted, or a fourth state for subtransactions.
