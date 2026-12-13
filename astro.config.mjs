@@ -4,7 +4,6 @@ import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeExternalLinks from "rehype-external-links";
 import rehypeMermaid from "rehype-mermaid";
 
 const mermaidFont = "system-ui, sans-serif";
@@ -49,7 +48,6 @@ export default defineConfig({
             dark: { theme: "dark", fontFamily: mermaidFont },
           },
         ],
-        [rehypeExternalLinks, { rel: ["noreferrer"] }],
         rehypeHeadingIds,
         [rehypeAutolinkHeadings, { behavior: "wrap" }],
       ],
