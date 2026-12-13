@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import Contents from "@components/Contents.astro";
+import TableOfContents from "@components/TableOfContents.astro";
 import ArticleLayout from "@layouts/ArticleLayout.astro";
 import { getArticles } from "@lib/articles";
 
@@ -33,7 +33,7 @@ const hasChapters = article.chapters.length > 1;
 >
     {hasChapters && (
         <nav class="toc" aria-label="Contents">
-            <Contents chapters={article.chapters} current={chapter} sections={sections} />
+            <TableOfContents chapters={article.chapters} current={chapter} sections={sections} />
         </nav>
     )}
 
