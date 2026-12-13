@@ -32,9 +32,11 @@ const hasChapters = article.chapters.length > 1;
     date={article.date}
 >
     {hasChapters && (
-        <nav class="toc" aria-label="Contents">
-            <TableOfContents chapters={article.chapters} current={chapter} sections={sections} />
-        </nav>
+        <TableOfContents
+            chapters={article.chapters}
+            current={chapter}
+            sections={sections}
+        />
     )}
 
     <Content />
@@ -54,58 +56,3 @@ const hasChapters = article.chapters.length > 1;
         </nav>
     )}
 </ArticleLayout>
-
-<script>
-    const links = [
-        ...document.querySelectorAll<HTMLAnchorElement>(
-            ".toc a[href^='#']",
-        ),
-    ];
-
-    const markCurrent = (isCurrent: (link: HTMLAnchorElement) => boolean) => {
-        for (const link of links) {
-            const current = isCurrent(link);
-            link.classList.toggle("target-current", current);
-            if (current) {
-                link.setAttribute("aria-current", "location");
-            } else {
-                link.removeAttribute("aria-current");
-            }
-        }
-    };
-
-    if (CSS.supports("scroll-target-group: auto")) {
-        const sync = () => markCurrent((link) => link.matches(":target-current"));
-        sync();
-        addEventListener("scrollend", sync);
-    } else {
-        const targets = links.flatMap((link) => {
-            const heading = document.querySelector(
-                `#${CSS.escape(decodeURIComponent(link.hash.slice(1)))}`,
-            );
-            return heading ? [{ link, heading }] : [];
-        });
-
-        let current: Element | undefined;
-        let frame = 0;
-        const update = () => {
-            frame = 0;
-            const line = innerHeight / 3;
-            const next = targets.findLast(
-                ({ heading }) => heading.getBoundingClientRect().top <= line,
-            )?.heading;
-            if (next === current) {return;}
-            current = next;
-            markCurrent((link) =>
-                targets.some((target) => target.link === link && target.heading === next),
-            );
-        };
-
-        addEventListener(
-            "scroll",
-            () => (frame ||= requestAnimationFrame(update)),
-            { passive: true },
-        );
-        update();
-    }
-</script>
