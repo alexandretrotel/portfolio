@@ -32,7 +32,7 @@
     "rehype-autolink-headings": "^7.1.0",
     "rehype-mermaid": "^3.0.0",
     "rumdl": "0.4.1",
-    "tsrs": "7.1.0-rc.3",
+    "tsrs": "7.1.0-rc.4",
     "ultracite": "^8.3.2"
   },
   "engines": {
