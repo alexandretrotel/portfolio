@@ -190,16 +190,6 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.label {
-  margin-top: 3rem;
-  color: var(--muted-foreground);
-  font-weight: var(--weight);
-}
-
-main > .label + * {
-  margin-top: 0.75rem;
-}
-
 main > ul:not([class]) {
   padding-left: 1.25rem;
   list-style: disc;
@@ -207,20 +197,6 @@ main > ul:not([class]) {
 
 main ::marker {
   color: var(--muted-foreground);
-}
-
-.posts > li + li {
-  margin-top: 0.5rem;
-}
-
-.posts a {
-  transition: opacity 0.14s ease;
-}
-
-@media (hover: hover) {
-  .posts:has(a:hover) a:not(:hover) {
-    opacity: 0.3;
-  }
 }
 
 body > footer {

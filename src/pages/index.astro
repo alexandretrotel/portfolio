@@ -85,3 +85,31 @@ const websiteJsonLd = {
         </nav>
     </footer>
 </Base>
+
+<style>
+    .label {
+        margin-top: 3rem;
+        color: var(--muted-foreground);
+        font-weight: var(--weight);
+    }
+
+    .label + .posts {
+        margin-top: 0.75rem;
+    }
+
+    .posts {
+        & > li + li {
+            margin-top: 0.5rem;
+        }
+
+        & a {
+            transition: opacity 0.14s ease;
+        }
+
+        @media (hover: hover) {
+            &:has(a:hover) a:not(:hover) {
+                opacity: 0.3;
+            }
+        }
+    }
+</style>
