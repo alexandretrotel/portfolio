@@ -6,7 +6,7 @@
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "deploy": "cf deploy",
+    "deploy": "playwright install chromium-headless-shell && cf deploy",
     "dev": "astro dev",
     "preview": "astro preview",
     "typecheck": "astro sync && tsrs -p tsconfig.check.json --noEmit --runExternalCode",
