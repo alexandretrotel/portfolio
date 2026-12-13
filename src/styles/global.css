@@ -55,7 +55,6 @@
   }
 
   img {
-    display: block;
     max-width: 100%;
     height: auto;
   }
@@ -184,7 +183,6 @@ h2,
 h3 {
   font-size: inherit;
   font-weight: 500;
-  line-height: 1.25rem;
   text-wrap: balance;
 }
 
@@ -200,7 +198,6 @@ strong {
 
 a {
   color: inherit;
-  text-decoration-line: underline;
   text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
