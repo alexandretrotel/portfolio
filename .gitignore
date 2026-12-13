@@ -1,13 +1,19 @@
-dist/
+# dependencies
 node_modules/
 
+# build output
+dist/
 .astro/
+
+# cloudflare
 .wrangler/
+.cloudflare/
 
-.DS_Store
+# environment variables
 .env*
-
+!.env.example
 .dev.vars*
 !.dev.vars.example
-!.env.example
-.cloudflare/
+
+# os
+.DS_Store
