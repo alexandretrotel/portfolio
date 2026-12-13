@@ -19,7 +19,7 @@ const { chapters, current, sections } = Astro.props;
                     href={chapter.path}
                     aria-current={chapter.slug === current.slug ? "page" : undefined}
                 >
-                    {chapter.label}
+                    {chapter.title}
                 </a>
                 {chapter.slug === current.slug && sections.length > 0 && (
                     <ol>

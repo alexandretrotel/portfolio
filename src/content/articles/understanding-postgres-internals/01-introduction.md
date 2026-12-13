@@ -1,7 +1,5 @@
 ---
-title: Understanding Postgres internals
-description: How Postgres works underneath, from how it stores data on disk to processes, concurrency, and architecture, explained as I learned it.
-date: 2026-11-22
+title: Introduction
 ---
 
 When I first discovered Postgres, it was just a database to me.

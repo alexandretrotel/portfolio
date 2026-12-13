@@ -1,7 +1,5 @@
 ---
-title: Understanding React internals
-description: How React works underneath, from the scheduler and lanes to server serialization and hydration, based on years of using React and reading its source code.
-date: 2026-10-29
+title: Introduction
 ---
 
 Most people learn React through hooks. `useState`, `useEffect`, `useMemo`, and a list of rules to follow without really knowing why.

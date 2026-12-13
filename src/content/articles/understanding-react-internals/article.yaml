@@ -1,0 +1,3 @@
+title: Understanding React internals
+description: How React works underneath, from the scheduler and lanes to server serialization and hydration, based on years of using React and reading its source code.
+date: 2026-10-29

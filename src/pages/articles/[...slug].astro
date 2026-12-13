@@ -23,10 +23,11 @@ const { article, chapter, prev, next } = Astro.props;
 const { Content, headings } = await render(chapter.entry);
 const sections = headings.filter((heading) => heading.depth === 2);
 const hasChapters = article.chapters.length > 1;
+const title = chapter.slug === article.slug ? article.title : chapter.title;
 ---
 
 <ArticleLayout
-    title={chapter.title}
+    title={title}
     description={article.description}
     path={chapter.path}
     date={article.date}
@@ -45,12 +46,12 @@ const hasChapters = article.chapters.length > 1;
         <nav class="chapters" aria-label="Chapters">
             {prev && (
                 <a href={prev.path} rel="prev">
-                    ← {prev.label}
+                    ← {prev.title}
                 </a>
             )}
             {next && (
                 <a href={next.path} rel="next">
-                    {next.label} →
+                    {next.title} →
                 </a>
             )}
         </nav>

@@ -4,9 +4,8 @@ import { getCollection } from "astro:content";
 export interface Chapter {
   slug: string;
   path: string;
-  label: string;
   title: string;
-  entry: CollectionEntry<"articles">;
+  entry: CollectionEntry<"chapters">;
 }
 
 export interface Article {
@@ -20,46 +19,39 @@ export interface Article {
 
 const toChapter = (
   articleSlug: string,
-  articleTitle: string,
-  entry: CollectionEntry<"articles">,
+  entry: CollectionEntry<"chapters">,
   index: number
 ): Chapter => {
   const file = entry.id.split("/")[1] ?? "";
   const slug =
     index === 0 ? articleSlug : `${articleSlug}/${file.replace(/^\d+-/u, "")}`;
-  return {
-    slug,
-    path: `/articles/${slug}`,
-    label: index === 0 ? "Introduction" : entry.data.title,
-    title: index === 0 ? articleTitle : entry.data.title,
-    entry,
-  };
+  return { slug, path: `/articles/${slug}`, title: entry.data.title, entry };
 };
 
 export const getArticles = async (): Promise<Article[]> => {
-  const all = await getCollection("articles");
-  const sorted = all.toSorted((a, b) => a.id.localeCompare(b.id));
-  const groups = Map.groupBy(sorted, (entry) => entry.id.split("/")[0] ?? "");
+  const [metadata, entries] = await Promise.all([
+    getCollection("articles"),
+    getCollection("chapters"),
+  ]);
+  const sorted = entries.toSorted((a, b) => a.id.localeCompare(b.id));
+  const chaptersByArticle = Map.groupBy(
+    sorted,
+    (entry) => entry.id.split("/")[0] ?? ""
+  );
 
-  const articles = [...groups].map(([slug, entries]): Article => {
-    const { title, description, date } = entries[0]?.data ?? {};
-    if (
-      title === undefined ||
-      description === undefined ||
-      date === undefined
-    ) {
-      throw new Error(
-        `Article "${slug}" needs title, description and date on its first chapter`
-      );
+  const articles = metadata.map(({ id: slug, data }): Article => {
+    const chapterEntries = chaptersByArticle.get(slug) ?? [];
+    if (chapterEntries.length === 0) {
+      throw new Error(`Article "${slug}" has no chapters`);
     }
     return {
       slug,
       path: `/articles/${slug}`,
-      title,
-      description,
-      date,
-      chapters: entries.map((entry, index) =>
-        toChapter(slug, title, entry, index)
+      title: data.title,
+      description: data.description,
+      date: data.date,
+      chapters: chapterEntries.map((entry, index) =>
+        toChapter(slug, entry, index)
       ),
     };
   });

@@ -2,16 +2,27 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
 
-const article = z.object({
-  title: z.string(),
-  description: z.string().optional(),
-  date: z.coerce.date().optional(),
-  updated: z.boolean().default(false),
-});
+const base = "./src/content/articles";
 
 const articles = defineCollection({
-  loader: glob({ pattern: "*/*.md", base: "./src/content/articles" }),
-  schema: article,
+  loader: glob({
+    pattern: "*/article.yaml",
+    base,
+    generateId: ({ entry }) => entry.split("/")[0] ?? entry,
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.boolean().default(false),
+  }),
 });
 
-export const collections = { articles };
+const chapters = defineCollection({
+  loader: glob({ pattern: "*/*.md", base }),
+  schema: z.object({
+    title: z.string(),
+  }),
+});
+
+export const collections = { articles, chapters };

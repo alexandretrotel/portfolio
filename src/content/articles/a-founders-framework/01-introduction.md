@@ -1,8 +1,5 @@
 ---
-title: A founder's framework
-description: A framework for founders to use before starting a company, built from the mistakes I made across four ventures so you don't have to repeat them.
-date: 2026-09-30
-updated: true
+title: Introduction
 ---
 
 Most startups don't fail because the product is hard to build or because of competition. They fail because the problem they try to solve isn't painful enough.
