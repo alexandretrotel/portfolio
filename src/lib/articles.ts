@@ -9,7 +9,6 @@ export interface Chapter {
 }
 
 interface Article {
-  slug: string;
   path: string;
   title: string;
   description: string;
@@ -57,7 +56,6 @@ export const getArticles = async (): Promise<Article[]> => {
         throw new Error(`Article "${articleSlug}" has no chapters`);
       }
       return {
-        slug: articleSlug,
         path: firstChapter.path,
         title: metadata.title,
         description: metadata.description,
