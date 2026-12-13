@@ -2,13 +2,9 @@ import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
 
 export interface Chapter {
-  /** Route param, e.g. "understanding-postgres-internals/locks". */
   slug: string;
-  /** Full URL path, e.g. "/articles/understanding-postgres-internals/locks". */
   path: string;
-  /** Label in the contents and chapter navigation: "Introduction" for the first chapter. */
   label: string;
-  /** Page title: the article title for the first chapter. */
   title: string;
   entry: CollectionEntry<"articles">;
 }
@@ -40,7 +36,6 @@ const toChapter = (
   };
 };
 
-/** All articles, newest first, each with its chapters in file order. */
 export const getArticles = async (): Promise<Article[]> => {
   const all = await getCollection("articles");
   const sorted = all.toSorted((a, b) => a.id.localeCompare(b.id));
