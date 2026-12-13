@@ -1,5 +1,6 @@
 ---
-import PageLayout from "@layouts/PageLayout.astro";
+import BackLink from "@components/BackLink.astro";
+import Document from "@layouts/Document.astro";
 import { JSON_LD_CONTEXT, SITE } from "@data/site";
 
 interface Props {
@@ -28,21 +29,25 @@ const articleJsonLd = {
 };
 ---
 
-<PageLayout
+<Document
     title={title}
     description={description}
     path={path}
     type="article"
     jsonLd={[articleJsonLd]}
 >
-    <article>
-        <header class="intro">
-            <h1>{title}</h1>
-        </header>
+    <BackLink />
 
-        <slot />
-    </article>
-</PageLayout>
+    <main>
+        <article>
+            <header class="intro">
+                <h1>{title}</h1>
+            </header>
+
+            <slot />
+        </article>
+    </main>
+</Document>
 
 <style is:global>
     article {
