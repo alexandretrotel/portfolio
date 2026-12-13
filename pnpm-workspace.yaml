@@ -1,10 +1,11 @@
 allowBuilds:
   esbuild: true
   lefthook: true
-  workerd: true
 permissions:
   ultracite:
     skills: true
+  workerd:
+    build: true
 skills:
   dirs:
     - .agents/skills
