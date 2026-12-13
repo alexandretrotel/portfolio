@@ -77,13 +77,17 @@ const canonical = new URL(path, SITE.url).toString();
                 <meta property="og:url" content={canonical} />
                 <meta property="og:title" content={title} />
                 <meta property="og:description" content={description} />
-                <meta property="og:image" content={`${SITE.url}/logo.png`} />
+                <meta property="og:image" content={`${SITE.url}/og.png`} />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+                <meta property="og:image:alt" content={`${SITE.name} logo`} />
 
-                <meta name="twitter:card" content="summary" />
+                <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:creator" content={SITE.twitter} />
                 <meta name="twitter:title" content={title} />
                 <meta name="twitter:description" content={description} />
-                <meta name="twitter:image" content={`${SITE.url}/logo.png`} />
+                <meta name="twitter:image" content={`${SITE.url}/og.png`} />
+                <meta name="twitter:image:alt" content={`${SITE.name} logo`} />
             </>
         )}
 
