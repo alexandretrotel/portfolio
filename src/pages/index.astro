@@ -1,9 +1,9 @@
 ---
 import HomeLayout from "@layouts/HomeLayout.astro";
 import { FOOTER_LINKS, JSON_LD_CONTEXT, SITE } from "@data/site";
-import { getSortedArticles } from "@lib/articles";
+import { getArticles } from "@lib/articles";
 
-const articles = await getSortedArticles();
+const articles = await getArticles();
 
 const profilePageJsonLd = {
     "@context": JSON_LD_CONTEXT,
@@ -61,7 +61,7 @@ const websiteJsonLd = {
     <ul class="posts">
         {articles.map((article) => (
             <li>
-                <a href={`/articles/${article.slug}`}>{article.title}</a>
+                <a href={article.path}>{article.title}</a>
             </li>
         ))}
     </ul>

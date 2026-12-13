@@ -1,27 +1,26 @@
 ---
 import type { MarkdownHeading } from "astro";
-import type { Article } from "@lib/articles";
-import { getPartSlug, getPartTitle } from "@lib/articles";
+import type { Chapter } from "@lib/articles";
 
 interface Props {
-    article: Article;
-    index: number;
+    chapters: Chapter[];
+    current: Chapter;
     sections: MarkdownHeading[];
 }
 
-const { article, index, sections } = Astro.props;
+const { chapters, current, sections } = Astro.props;
 ---
 
 <ol>
-    {article.parts.map((_, i) => (
+    {chapters.map((chapter) => (
         <li>
             <a
-                href={`/articles/${getPartSlug(article, i)}`}
-                aria-current={i === index ? "page" : undefined}
+                href={chapter.path}
+                aria-current={chapter.slug === current.slug ? "page" : undefined}
             >
-                {getPartTitle(article, i)}
+                {chapter.label}
             </a>
-            {i === index && sections.length > 0 && (
+            {chapter.slug === current.slug && sections.length > 0 && (
                 <ol>
                     {sections.map((section) => (
                         <li>

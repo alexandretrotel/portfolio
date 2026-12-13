@@ -1,10 +1,10 @@
 import rss from "@astrojs/rss";
 import { SITE } from "@data/site";
-import { getSortedArticles } from "@lib/articles";
+import { getArticles } from "@lib/articles";
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = async (context) => {
-  const articles = await getSortedArticles();
+  const articles = await getArticles();
   return await rss({
     title: SITE.name,
     description: SITE.description,
@@ -14,7 +14,7 @@ export const GET: APIRoute = async (context) => {
       title: article.title,
       description: article.description,
       pubDate: article.date,
-      link: `/articles/${article.slug}`,
+      link: article.path,
     })),
   });
 };

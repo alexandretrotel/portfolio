@@ -2,60 +2,53 @@
 import { render } from "astro:content";
 import Contents from "@components/Contents.astro";
 import ArticleLayout from "@layouts/ArticleLayout.astro";
-import {
-    getPartSlug,
-    getPartTitle,
-    getSortedArticles,
-} from "@lib/articles";
+import { getArticles } from "@lib/articles";
 
 export const getStaticPaths = async () => {
-    const articles = await getSortedArticles();
+    const articles = await getArticles();
     return articles.flatMap((article) =>
-        article.parts.map((entry, index) => ({
-            params: { slug: getPartSlug(article, index) },
-            props: { article, entry, index },
+        article.chapters.map((chapter, index) => ({
+            params: { slug: chapter.slug },
+            props: {
+                article,
+                chapter,
+                prev: article.chapters[index - 1],
+                next: article.chapters[index + 1],
+            },
         })),
     );
 };
 
-const { article, entry, index } = Astro.props;
-const { Content, headings } = await render(entry);
+const { article, chapter, prev, next } = Astro.props;
+const { Content, headings } = await render(chapter.entry);
 const sections = headings.filter((heading) => heading.depth === 2);
-const total = article.parts.length;
-const hasPrev = index > 0;
-const hasNext = index < total - 1;
+const hasChapters = article.chapters.length > 1;
 ---
 
 <ArticleLayout
-    title={index === 0 ? article.title : getPartTitle(article, index)}
+    title={chapter.title}
     description={article.description}
-    path={`/articles/${getPartSlug(article, index)}`}
+    path={chapter.path}
     date={article.date}
 >
-    {total > 1 && (
+    {hasChapters && (
         <nav class="toc" aria-label="Contents">
-            <Contents article={article} index={index} sections={sections} />
+            <Contents chapters={article.chapters} current={chapter} sections={sections} />
         </nav>
     )}
 
     <Content />
 
-    {total > 1 && (
+    {hasChapters && (
         <nav class="chapters" aria-label="Chapters">
-            {hasPrev && (
-                <a
-                    href={`/articles/${getPartSlug(article, index - 1)}`}
-                    rel="prev"
-                >
-                    ← {getPartTitle(article, index - 1)}
+            {prev && (
+                <a href={prev.path} rel="prev">
+                    ← {prev.label}
                 </a>
             )}
-            {hasNext && (
-                <a
-                    href={`/articles/${getPartSlug(article, index + 1)}`}
-                    rel="next"
-                >
-                    {getPartTitle(article, index + 1)} →
+            {next && (
+                <a href={next.path} rel="next">
+                    {next.label} →
                 </a>
             )}
         </nav>
