@@ -14,7 +14,6 @@ const articles = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    updated: z.boolean().default(false),
   }),
 });
 
