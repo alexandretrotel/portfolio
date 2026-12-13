@@ -17,44 +17,57 @@ export interface Article {
   chapters: Chapter[];
 }
 
+const parseChapterId = (id: string) => {
+  const [articleSlug = "", fileName = ""] = id.split("/");
+  return { articleSlug, fileName };
+};
+
 const toChapter = (
-  articleSlug: string,
-  entry: CollectionEntry<"chapters">,
-  index: number
+  chapterEntry: CollectionEntry<"chapters">,
+  chapterIndex: number
 ): Chapter => {
-  const file = entry.id.split("/")[1] ?? "";
+  const { articleSlug, fileName } = parseChapterId(chapterEntry.id);
+  const chapterName = fileName.replace(/^\d+-/u, "");
   const slug =
-    index === 0 ? articleSlug : `${articleSlug}/${file.replace(/^\d+-/u, "")}`;
-  return { slug, path: `/articles/${slug}`, title: entry.data.title, entry };
+    chapterIndex === 0 ? articleSlug : `${articleSlug}/${chapterName}`;
+  return {
+    slug,
+    path: `/articles/${slug}`,
+    title: chapterEntry.data.title,
+    entry: chapterEntry,
+  };
 };
 
 export const getArticles = async (): Promise<Article[]> => {
-  const [metadata, entries] = await Promise.all([
+  const [articleEntries, chapterEntries] = await Promise.all([
     getCollection("articles"),
     getCollection("chapters"),
   ]);
-  const sorted = entries.toSorted((a, b) => a.id.localeCompare(b.id));
-  const chaptersByArticle = Map.groupBy(
-    sorted,
-    (entry) => entry.id.split("/")[0] ?? ""
+  const sortedChapterEntries = chapterEntries.toSorted((a, b) =>
+    a.id.localeCompare(b.id)
+  );
+  const chapterEntriesByArticleSlug = Map.groupBy(
+    sortedChapterEntries,
+    (chapterEntry) => parseChapterId(chapterEntry.id).articleSlug
   );
 
-  const articles = metadata.map(({ id: slug, data }): Article => {
-    const chapterEntries = chaptersByArticle.get(slug) ?? [];
-    if (chapterEntries.length === 0) {
-      throw new Error(`Article "${slug}" has no chapters`);
+  const articles = articleEntries.map(
+    ({ id: articleSlug, data: metadata }): Article => {
+      const articleChapterEntries =
+        chapterEntriesByArticleSlug.get(articleSlug) ?? [];
+      if (articleChapterEntries.length === 0) {
+        throw new Error(`Article "${articleSlug}" has no chapters`);
+      }
+      return {
+        slug: articleSlug,
+        path: `/articles/${articleSlug}`,
+        title: metadata.title,
+        description: metadata.description,
+        date: metadata.date,
+        chapters: articleChapterEntries.map(toChapter),
+      };
     }
-    return {
-      slug,
-      path: `/articles/${slug}`,
-      title: data.title,
-      description: data.description,
-      date: data.date,
-      chapters: chapterEntries.map((entry, index) =>
-        toChapter(slug, entry, index)
-      ),
-    };
-  });
+  );
 
   return articles.toSorted((a, b) => b.date.getTime() - a.date.getTime());
 };
