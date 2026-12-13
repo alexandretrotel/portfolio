@@ -1,50 +1,21 @@
 ---
 import HomeLayout from "@layouts/HomeLayout.astro";
-import { FOOTER_LINKS, JSON_LD_CONTEXT, SITE } from "@data/site";
+import {
+    FOOTER_LINKS,
+    PROFILE_PAGE_JSON_LD,
+    SITE,
+    WEBSITE_JSON_LD,
+} from "@data/site";
 import { getArticles } from "@lib/articles";
 
 const articles = await getArticles();
-
-const profilePageJsonLd = {
-    "@context": JSON_LD_CONTEXT,
-    "@type": "ProfilePage",
-    url: SITE.url,
-    mainEntity: {
-        "@type": "Person",
-        name: SITE.name,
-        jobTitle: SITE.jobTitle,
-        worksFor: {
-            "@type": "Organization",
-            name: "Tengo",
-            url: "https://tengo.cc",
-        },
-        description: SITE.description,
-        url: SITE.url,
-        sameAs: SITE.sameAs,
-        speakable: {
-            "@type": "SpeakableSpecification",
-            cssSelector: [".intro p"],
-        },
-    },
-};
-
-const websiteJsonLd = {
-    "@context": JSON_LD_CONTEXT,
-    "@type": "WebSite",
-    name: SITE.name,
-    url: SITE.url,
-    author: {
-        "@type": "Person",
-        name: SITE.name,
-    },
-};
 ---
 
 <HomeLayout
     title={SITE.title}
     description={SITE.description}
     path="/"
-    jsonLd={[profilePageJsonLd, websiteJsonLd]}
+    jsonLd={[PROFILE_PAGE_JSON_LD, WEBSITE_JSON_LD]}
 >
     <header class="intro">
         <h1>{SITE.name}</h1>
