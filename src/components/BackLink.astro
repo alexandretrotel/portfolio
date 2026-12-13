@@ -2,10 +2,9 @@
 import { SITE } from "@data/site";
 ---
 
-<a class="back-link" href="/">
-    <span class="back-name">{SITE.name}</span>
+<a href="/">
+    <span>{SITE.name}</span>
     <svg
-        class="back-icon"
         width="7"
         height="12"
         viewBox="0 0 7 12"
@@ -27,7 +26,7 @@ import { SITE } from "@data/site";
 </script>
 
 <style>
-    .back-link {
+    a {
         position: relative;
         align-self: center;
         width: 100%;
@@ -39,17 +38,13 @@ import { SITE } from "@data/site";
         @media (min-width: 48rem) {
             padding-top: 5rem;
         }
-
-        & + :global(main) {
-            padding-top: 2rem;
-        }
     }
 
-    .back-name {
+    span {
         transition: color var(--duration) ease;
     }
 
-    .back-icon {
+    svg {
         position: absolute;
         right: -0.75rem;
         bottom: -0.25rem;
@@ -66,34 +61,30 @@ import { SITE } from "@data/site";
     }
 
     @media (hover: hover) {
-        .back-link:hover .back-name {
+        a:hover span {
             color: var(--foreground);
         }
     }
 
     @media (min-width: 64rem) {
-        .back-link {
+        a {
             position: fixed;
             z-index: 20;
             top: 5rem;
             right: calc(50% + var(--width) / 2 + 4rem);
             width: auto;
             padding: 0;
-
-            & + :global(main) {
-                padding-top: 5rem;
-            }
         }
 
-        :global([data-scrolled]) .back-link {
+        :global([data-scrolled]) a {
             pointer-events: none;
         }
 
-        :global([data-scrolled]) .back-name {
+        :global([data-scrolled]) span {
             opacity: 0;
         }
 
-        :global([data-scrolled]) .back-icon {
+        :global([data-scrolled]) svg {
             opacity: 1;
             visibility: visible;
             translate: 0 0;
@@ -101,30 +92,30 @@ import { SITE } from "@data/site";
         }
 
         @media (hover: hover) {
-            :global([data-scrolled]) .back-link:hover {
+            :global([data-scrolled]) a:hover {
                 color: var(--foreground);
             }
         }
 
         @media (prefers-reduced-motion: no-preference) {
-            .back-link {
+            a {
                 transition: color var(--duration) ease;
             }
 
-            .back-name {
+            span {
                 transition:
                     color var(--duration) ease,
                     opacity var(--duration) ease;
             }
 
-            .back-icon {
+            svg {
                 transition:
                     opacity var(--duration) ease,
                     translate 0.3s var(--ease-out),
                     visibility 0s var(--duration);
             }
 
-            :global([data-scrolled]) .back-icon {
+            :global([data-scrolled]) svg {
                 transition-delay: 0s;
             }
         }
