@@ -7,8 +7,6 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeMermaid from "rehype-mermaid";
 
-import { rehypeFocusableHeadings } from "./src/lib/rehype-focusable-headings.ts";
-
 const mermaidFont = "system-ui, sans-serif";
 
 export default defineConfig({
@@ -53,7 +51,6 @@ export default defineConfig({
         ],
         [rehypeExternalLinks, { rel: ["noreferrer"] }],
         rehypeHeadingIds,
-        rehypeFocusableHeadings,
         [rehypeAutolinkHeadings, { behavior: "wrap" }],
       ],
     }),
