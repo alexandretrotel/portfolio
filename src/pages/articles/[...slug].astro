@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 import Contents from "@components/Contents.astro";
-import Article from "@layouts/Article.astro";
+import ArticleLayout from "@layouts/ArticleLayout.astro";
 import {
     getPartSlug,
     getPartTitle,
@@ -26,7 +26,7 @@ const hasPrev = index > 0;
 const hasNext = index < total - 1;
 ---
 
-<Article
+<ArticleLayout
     title={index === 0 ? article.title : getPartTitle(article, index)}
     description={article.description}
     path={`/articles/${getPartSlug(article, index)}`}
@@ -60,7 +60,7 @@ const hasNext = index < total - 1;
             )}
         </nav>
     )}
-</Article>
+</ArticleLayout>
 
 <script>
     const links = [
