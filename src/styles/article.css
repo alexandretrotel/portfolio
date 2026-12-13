@@ -135,43 +135,9 @@ pre code {
   }
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-xs);
-}
-
-th,
-td {
-  padding: 0.375rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-}
-
-:is(th, td):first-child {
-  padding-left: 0;
-}
-
-:is(th, td):last-child {
-  padding-right: 0;
-}
-
-th {
-  font-weight: 500;
-}
-
-td {
-  color: var(--soft-foreground);
-}
-
 article > picture {
   display: flex;
   justify-content: center;
   overflow-x: auto;
   margin-block: 1.25rem;
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid var(--border);
 }

@@ -44,8 +44,7 @@
   p,
   ul,
   ol,
-  pre,
-  figure {
+  pre {
     margin: 0;
   }
 
@@ -195,8 +194,7 @@ blockquote {
   text-wrap: pretty;
 }
 
-strong,
-b {
+strong {
   font-weight: 560;
 }
 
