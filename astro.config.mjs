@@ -5,8 +5,11 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeExternalLinks from "rehype-external-links";
+import rehypeMermaid from "rehype-mermaid";
 
 import { rehypeFocusableHeadings } from "./src/lib/rehype-focusable-headings.ts";
+
+const mermaidFont = "system-ui, sans-serif";
 
 export default defineConfig({
   site: "https://www.alexandretrotel.org",
@@ -40,6 +43,14 @@ export default defineConfig({
     },
     processor: unified({
       rehypePlugins: [
+        [
+          rehypeMermaid,
+          {
+            strategy: "img-svg",
+            mermaidConfig: { theme: "neutral", fontFamily: mermaidFont },
+            dark: { theme: "dark", fontFamily: mermaidFont },
+          },
+        ],
         [rehypeExternalLinks, { rel: ["noreferrer"] }],
         rehypeHeadingIds,
         rehypeFocusableHeadings,

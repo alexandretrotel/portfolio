@@ -321,6 +321,13 @@ const articleJsonLd = {
       color: var(--soft-foreground);
     }
 
+    article > picture {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+      margin-block: 1.25rem;
+    }
+
     hr {
       border: 0;
       border-top: 1px solid var(--border);
@@ -339,12 +346,6 @@ const articleJsonLd = {
     }
 
 </style>
-
-<script>
-    if (document.querySelector("article pre > code.language-mermaid")) {
-        void import("@scripts/mermaid").then(({ renderMermaid }) => renderMermaid());
-    }
-</script>
 
 <script>
     {
