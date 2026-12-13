@@ -22,14 +22,10 @@ const parseChapterId = (id: string) => {
   return { articleSlug, fileName };
 };
 
-const toChapter = (
-  chapterEntry: CollectionEntry<"chapters">,
-  chapterIndex: number
-): Chapter => {
+const toChapter = (chapterEntry: CollectionEntry<"chapters">): Chapter => {
   const { articleSlug, fileName } = parseChapterId(chapterEntry.id);
   const chapterName = fileName.replace(/^\d+-/u, "");
-  const slug =
-    chapterIndex === 0 ? articleSlug : `${articleSlug}/${chapterName}`;
+  const slug = `${articleSlug}/${chapterName}`;
   return {
     slug,
     path: `/articles/${slug}`,
@@ -53,18 +49,20 @@ export const getArticles = async (): Promise<Article[]> => {
 
   const articles = articleEntries.map(
     ({ id: articleSlug, data: metadata }): Article => {
-      const articleChapterEntries =
-        chapterEntriesByArticleSlug.get(articleSlug) ?? [];
-      if (articleChapterEntries.length === 0) {
+      const chapters = (chapterEntriesByArticleSlug.get(articleSlug) ?? []).map(
+        (chapterEntry) => toChapter(chapterEntry)
+      );
+      const [firstChapter] = chapters;
+      if (!firstChapter) {
         throw new Error(`Article "${articleSlug}" has no chapters`);
       }
       return {
         slug: articleSlug,
-        path: `/articles/${articleSlug}`,
+        path: firstChapter.path,
         title: metadata.title,
         description: metadata.description,
         date: metadata.date,
-        chapters: articleChapterEntries.map(toChapter),
+        chapters,
       };
     }
   );
