@@ -90,7 +90,7 @@ const articleJsonLd = {
         }
     }
 
-    article > ul:not(.contains-task-list) {
+    article > ul {
         padding-left: 1.25rem;
         list-style: disc;
     }
@@ -117,35 +117,6 @@ const articleJsonLd = {
         article {
             position: relative;
         }
-    }
-
-    article .contains-task-list {
-        padding-left: 0;
-    }
-
-    article .task-list-item + .task-list-item {
-        margin-top: 0.25rem;
-    }
-
-    article .task-list-item label {
-        display: flex;
-        gap: 0.75rem;
-        padding-block: 0.625rem;
-        cursor: pointer;
-    }
-
-    article .task-list-item input {
-        flex-shrink: 0;
-        width: 1rem;
-        height: 1rem;
-        margin: 0.1875rem 0 0;
-        cursor: pointer;
-    }
-
-    article .task-list-item:has(input:checked) label {
-        color: var(--muted-foreground);
-        text-decoration: line-through;
-        text-decoration-color: var(--underline);
     }
 
     blockquote {
@@ -268,74 +239,3 @@ const articleJsonLd = {
         white-space: nowrap !important;
     }
 </style>
-
-<script>
-    {
-        const key = `checklist:${location.pathname}`;
-        const boxes = [
-            ...document.querySelectorAll<HTMLInputElement>(
-                "article .task-list-item > input[type='checkbox']",
-            ),
-        ];
-
-        const items = boxes.flatMap((box) => {
-            const item = box.parentElement;
-            if (!item) {
-                return [];
-            }
-
-            const label = document.createElement("label");
-            label.append(...item.childNodes);
-            item.append(label);
-            return [{ box, text: label.textContent?.trim() ?? "" }];
-        });
-
-        const readChecked = (): Set<string> => {
-            try {
-                const saved: unknown = JSON.parse(
-                    localStorage.getItem(key) ?? "[]",
-                );
-                if (!Array.isArray(saved)) {
-                    return new Set();
-                }
-                if (saved.every((value) => typeof value === "boolean")) {
-                    return new Set(
-                        items
-                            .filter((_, index) => saved[index] === true)
-                            .map(({ text }) => text),
-                    );
-                }
-                return new Set(
-                    saved.filter(
-                        (value): value is string => typeof value === "string",
-                    ),
-                );
-            } catch {
-                return new Set();
-            }
-        };
-        const checked = readChecked();
-
-        const save = (): boolean => {
-            try {
-                localStorage.setItem(
-                    key,
-                    JSON.stringify(
-                        items
-                            .filter(({ box }) => box.checked)
-                            .map(({ text }) => text),
-                    ),
-                );
-                return true;
-            } catch {
-                return false;
-            }
-        };
-
-        for (const { box, text } of items) {
-            box.disabled = false;
-            box.checked = checked.has(text);
-            box.addEventListener("change", save);
-        }
-    }
-</script>
