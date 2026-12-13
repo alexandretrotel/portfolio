@@ -46,251 +46,250 @@ const articleJsonLd = {
 
 <style is:global>
     article {
-      overflow-wrap: break-word;
+        overflow-wrap: break-word;
     }
 
     article > :is(p, ul, ol, blockquote) {
-      line-height: 1.375rem;
+        line-height: 1.375rem;
     }
 
     article > .intro {
-      margin-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
     }
 
     .intro a {
-      color: inherit;
+        color: inherit;
     }
 
     article h2 {
-      margin-top: 2.25rem;
-      font-weight: 560;
+        margin-top: 2.25rem;
+        font-weight: 560;
     }
 
     article h3 {
-      margin-top: 1.5rem;
+        margin-top: 1.5rem;
     }
 
     article :is(h2, h3) {
-      scroll-margin-top: 4rem;
+        scroll-margin-top: 4rem;
     }
 
     @media (min-width: 48rem) {
-      article :is(h2, h3) {
-        scroll-margin-top: 6rem;
-      }
+        article :is(h2, h3) {
+            scroll-margin-top: 6rem;
+        }
     }
 
     article :is(h2, h3) > a {
-      text-decoration-color: transparent;
+        text-decoration-color: transparent;
     }
 
     @media (hover: hover) {
-      article :is(h2, h3) > a:hover {
-        text-decoration-color: var(--underline);
-      }
+        article :is(h2, h3) > a:hover {
+            text-decoration-color: var(--underline);
+        }
     }
 
     article > ul:not(.contains-task-list) {
-      padding-left: 1.25rem;
-      list-style: disc;
+        padding-left: 1.25rem;
+        list-style: disc;
     }
 
     article > ol {
-      padding-left: 1.25rem;
-      list-style: decimal;
+        padding-left: 1.25rem;
+        list-style: decimal;
     }
 
     article li + li {
-      margin-top: 0.375rem;
+        margin-top: 0.375rem;
     }
 
     article ::marker {
-      color: var(--muted-foreground);
-      font-variant-numeric: tabular-nums;
+        color: var(--muted-foreground);
+        font-variant-numeric: tabular-nums;
     }
 
     article > p + :is(ul, ol) {
-      margin-top: 0.5rem;
+        margin-top: 0.5rem;
     }
 
     @media (min-width: 75rem) {
-      article {
-        position: relative;
-      }
+        article {
+            position: relative;
+        }
     }
 
     .chapters {
-      display: flex;
-      gap: 1rem;
-      margin-top: 3rem;
+        display: flex;
+        gap: 1rem;
+        margin-top: 3rem;
     }
 
     .chapters a {
-      padding-block: 0.5rem;
-      text-decoration: none;
-      transition: opacity 0.15s ease;
+        padding-block: 0.5rem;
+        text-decoration: none;
+        transition: opacity 0.15s ease;
     }
 
     .chapters a[rel="next"] {
-      margin-left: auto;
-      text-align: right;
+        margin-left: auto;
+        text-align: right;
     }
 
     @media (hover: hover) {
-      .chapters a:hover {
-        opacity: 0.6;
-      }
+        .chapters a:hover {
+            opacity: 0.6;
+        }
     }
 
     article .contains-task-list {
-      padding-left: 0;
+        padding-left: 0;
     }
 
     article .task-list-item + .task-list-item {
-      margin-top: 0.25rem;
+        margin-top: 0.25rem;
     }
 
     article .task-list-item label {
-      display: flex;
-      gap: 0.75rem;
-      padding-block: 0.625rem;
-      cursor: pointer;
+        display: flex;
+        gap: 0.75rem;
+        padding-block: 0.625rem;
+        cursor: pointer;
     }
 
     article .task-list-item input {
-      flex-shrink: 0;
-      width: 1rem;
-      height: 1rem;
-      margin: 0.1875rem 0 0;
-      cursor: pointer;
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+        margin: 0.1875rem 0 0;
+        cursor: pointer;
     }
 
     article .task-list-item:has(input:checked) label {
-      color: var(--muted-foreground);
-      text-decoration: line-through;
-      text-decoration-color: var(--underline);
+        color: var(--muted-foreground);
+        text-decoration: line-through;
+        text-decoration-color: var(--underline);
     }
 
     blockquote {
-      position: relative;
-      margin: 1.5rem 0 0;
-      padding-left: 1rem;
-      font-weight: 500;
+        position: relative;
+        margin: 1.5rem 0 0;
+        padding-left: 1rem;
+        font-weight: 500;
     }
 
     blockquote::before {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 2px;
-      border-radius: 2px;
-      background: var(--border-strong);
-      content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 2px;
+        border-radius: 2px;
+        background: var(--border-strong);
+        content: "";
     }
 
     blockquote + * {
-      margin-top: 1.5rem;
+        margin-top: 1.5rem;
     }
 
     code {
-      padding: 0.1rem 0.3rem;
-      border-radius: 0.3125rem;
-      background: var(--muted);
-      color: var(--soft-foreground);
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-      letter-spacing: 0;
+        padding: 0.1rem 0.3rem;
+        border-radius: 0.3125rem;
+        background: var(--muted);
+        color: var(--soft-foreground);
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        letter-spacing: 0;
     }
 
     pre {
-      overflow-x: auto;
-      padding: 0.875rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      background: var(--muted);
-      font-size: var(--text-xs);
-      line-height: 1.55;
-      scrollbar-width: none;
+        overflow-x: auto;
+        padding: 0.875rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        background: var(--muted);
+        font-size: var(--text-xs);
+        line-height: 1.55;
+        scrollbar-width: none;
     }
 
     article > pre {
-      margin-block: 1.25rem;
+        margin-block: 1.25rem;
     }
 
     pre code {
-      padding: 0;
-      border-radius: 0;
-      background: none;
-      color: inherit;
-      font-size: inherit;
+        padding: 0;
+        border-radius: 0;
+        background: none;
+        color: inherit;
+        font-size: inherit;
     }
 
     .astro-code,
     .astro-code span {
-      color: light-dark(var(--shiki-light), var(--shiki-dark));
+        color: light-dark(var(--shiki-light), var(--shiki-dark));
     }
 
     @media (max-width: 32.5rem) {
-      article > pre {
-        margin-inline: calc(var(--gutter) * -1);
-        padding-inline: var(--gutter);
-        border-inline: 0;
-        border-radius: 0;
-      }
+        article > pre {
+            margin-inline: calc(var(--gutter) * -1);
+            padding-inline: var(--gutter);
+            border-inline: 0;
+            border-radius: 0;
+        }
     }
 
     table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: var(--text-xs);
+        width: 100%;
+        border-collapse: collapse;
+        font-size: var(--text-xs);
     }
 
     th,
     td {
-      padding: 0.375rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
+        padding: 0.375rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
     }
 
     :is(th, td):first-child {
-      padding-left: 0;
+        padding-left: 0;
     }
 
     :is(th, td):last-child {
-      padding-right: 0;
+        padding-right: 0;
     }
 
     th {
-      font-weight: 500;
+        font-weight: 500;
     }
 
     td {
-      color: var(--soft-foreground);
+        color: var(--soft-foreground);
     }
 
     article > picture {
-      display: flex;
-      justify-content: center;
-      overflow-x: auto;
-      margin-block: 1.25rem;
+        display: flex;
+        justify-content: center;
+        overflow-x: auto;
+        margin-block: 1.25rem;
     }
 
     hr {
-      border: 0;
-      border-top: 1px solid var(--border);
+        border: 0;
+        border-top: 1px solid var(--border);
     }
 
     .visually-hidden:where(:not(:focus-within, :active)) {
-      position: absolute !important;
-      clip-path: inset(50%) !important;
-      overflow: hidden !important;
-      width: 1px !important;
-      height: 1px !important;
-      margin: -1px !important;
-      padding: 0 !important;
-      border: 0 !important;
-      white-space: nowrap !important;
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
     }
-
 </style>
 
 <script>
@@ -304,7 +303,9 @@ const articleJsonLd = {
 
         const items = boxes.flatMap((box) => {
             const item = box.parentElement;
-            if (!item) {return [];}
+            if (!item) {
+                return [];
+            }
 
             const label = document.createElement("label");
             label.append(...item.childNodes);
@@ -314,12 +315,24 @@ const articleJsonLd = {
 
         const readChecked = (): Set<string> => {
             try {
-                const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-                if (!Array.isArray(saved)) {return new Set();}
-                if (saved.every((value) => typeof value === "boolean")) {
-                    return new Set(items.filter((_, index) => saved[index] === true).map(({ text }) => text));
+                const saved: unknown = JSON.parse(
+                    localStorage.getItem(key) ?? "[]",
+                );
+                if (!Array.isArray(saved)) {
+                    return new Set();
                 }
-                return new Set(saved.filter((value): value is string => typeof value === "string"));
+                if (saved.every((value) => typeof value === "boolean")) {
+                    return new Set(
+                        items
+                            .filter((_, index) => saved[index] === true)
+                            .map(({ text }) => text),
+                    );
+                }
+                return new Set(
+                    saved.filter(
+                        (value): value is string => typeof value === "string",
+                    ),
+                );
             } catch {
                 return new Set();
             }
@@ -330,7 +343,11 @@ const articleJsonLd = {
             try {
                 localStorage.setItem(
                     key,
-                    JSON.stringify(items.filter(({ box }) => box.checked).map(({ text }) => text)),
+                    JSON.stringify(
+                        items
+                            .filter(({ box }) => box.checked)
+                            .map(({ text }) => text),
+                    ),
                 );
                 return true;
             } catch {

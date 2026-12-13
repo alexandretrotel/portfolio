@@ -29,7 +29,10 @@ const canonical = new URL(path, SITE.url).toString();
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <meta name="color-scheme" content="light dark" />
         <meta
             name="theme-color"
@@ -51,7 +54,12 @@ const canonical = new URL(path, SITE.url).toString();
         <link rel="canonical" href={canonical} />
         <link rel="icon" type="image/png" href={logo.src} />
         <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-        <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+        <link
+            rel="alternate"
+            type="application/rss+xml"
+            title={SITE.name}
+            href="/rss.xml"
+        />
 
         <slot name="head" />
 
@@ -90,4 +98,3 @@ const canonical = new URL(path, SITE.url).toString();
         <slot />
     </body>
 </html>
-
