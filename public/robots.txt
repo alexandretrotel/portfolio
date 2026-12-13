@@ -2,10 +2,4 @@ User-agent: *
 Allow: /
 Content-Signal: search=yes, ai-train=yes
 
-User-agent: CCBot
-Disallow: /
-
-User-agent: ByteSpider
-Disallow: /
-
 Sitemap: https://www.alexandretrotel.org/sitemap-index.xml
