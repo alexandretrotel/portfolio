@@ -42,7 +42,7 @@ const hasChapters = article.chapters.length > 1;
     <Content />
 
     {hasChapters && (
-        <nav class="chapters" aria-label="Chapters">
+        <nav aria-label="Chapters">
             {prev && (
                 <a href={prev.path} rel="prev">
                     ← {prev.title}
@@ -56,3 +56,28 @@ const hasChapters = article.chapters.length > 1;
         </nav>
     )}
 </ArticleLayout>
+
+<style>
+    nav {
+        display: flex;
+        gap: 1rem;
+        margin-top: 3rem;
+
+        & a {
+            padding-block: 0.5rem;
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+
+            &[rel="next"] {
+                margin-left: auto;
+                text-align: right;
+            }
+
+            @media (hover: hover) {
+                &:hover {
+                    opacity: 0.6;
+                }
+            }
+        }
+    }
+</style>
