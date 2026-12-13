@@ -8,7 +8,7 @@ export interface Chapter {
   entry: CollectionEntry<"chapters">;
 }
 
-export interface Article {
+interface Article {
   slug: string;
   path: string;
   title: string;
