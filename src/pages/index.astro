@@ -1,85 +1,81 @@
 ---
-import Document from "@layouts/Document.astro";
 import {
-    FOOTER_LINKS,
-    PROFILE_PAGE_JSON_LD,
-    SITE,
-    WEBSITE_JSON_LD,
+  FOOTER_LINKS,
+  PROFILE_PAGE_JSON_LD,
+  SITE,
+  WEBSITE_JSON_LD,
 } from "@data/site";
+import Document from "@layouts/Document.astro";
 import { getArticles } from "@lib/articles";
 
 const articles = await getArticles();
 ---
 
 <Document
-    title={SITE.title}
-    description={SITE.description}
-    path="/"
-    jsonLd={[PROFILE_PAGE_JSON_LD, WEBSITE_JSON_LD]}
+  title={SITE.title}
+  description={SITE.description}
+  path="/"
+  jsonLd={[PROFILE_PAGE_JSON_LD, WEBSITE_JSON_LD]}
 >
-    <main>
-        <header class="intro">
-            <h1>{SITE.name}</h1>
-            <p>
-                Backend engineer at{" "}
-                <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
-                    Tengo
-                </a>{" "}
-                (HX23)
-            </p>
-        </header>
+  <main>
+    <header class="intro">
+      <h1>{SITE.name}</h1>
+      <p>
+        Backend engineer at{" "}
+        <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
+          Tengo
+        </a>{" "}
+        (HX23)
+      </p>
+    </header>
 
-        <h2>Writing</h2>
-        <ul>
-            {articles.map((article) => (
-                <li>
-                    <a href={article.path}>{article.title}</a>
-                </li>
-            ))}
-        </ul>
-    </main>
+    <h2>Writing</h2>
+    <ul>
+      {articles.map((article) => (
+        <li>
+          <a href={article.path}>{article.title}</a>
+        </li>
+      ))}
+    </ul>
+  </main>
 
-    <footer>
-        <nav aria-label="Links">
-            <ul>
-                {FOOTER_LINKS.map((link) => (
-                    <li>
-                        <a
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {link.name}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </nav>
-    </footer>
+  <footer>
+    <nav aria-label="Links">
+      <ul>
+        {FOOTER_LINKS.map((link) => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </footer>
 </Document>
 
 <style>
-    h2 {
-        margin-top: 3rem;
-        color: var(--muted-foreground);
-        font-weight: var(--weight);
+  h2 {
+    margin-top: 3rem;
+    color: var(--muted-foreground);
+    font-weight: var(--weight);
+  }
+
+  h2 + ul {
+    margin-top: 0.75rem;
+
+    & > li + li {
+      margin-top: 0.5rem;
     }
 
-    h2 + ul {
-        margin-top: 0.75rem;
-
-        & > li + li {
-            margin-top: 0.5rem;
-        }
-
-        & a {
-            transition: opacity 0.14s ease;
-        }
-
-        @media (hover: hover) {
-            &:has(a:hover) a:not(:hover) {
-                opacity: 0.3;
-            }
-        }
+    & a {
+      transition: opacity 0.14s ease;
     }
+
+    @media (hover: hover) {
+      &:has(a:hover) a:not(:hover) {
+        opacity: 0.3;
+      }
+    }
+  }
 </style>

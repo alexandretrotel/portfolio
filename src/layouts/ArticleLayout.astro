@@ -1,51 +1,52 @@
 ---
 import BackLink from "@components/BackLink.astro";
-import Document from "@layouts/Document.astro";
 import { JSON_LD_CONTEXT, SITE } from "@data/site";
+import Document from "@layouts/Document.astro";
+
 import "@styles/article.css";
 
 interface Props {
-    title: string;
-    description: string;
-    path: string;
-    date: Date;
+  title: string;
+  description: string;
+  path: string;
+  date: Date;
 }
 
 const { title, description, path, date } = Astro.props;
 const url = new URL(path, SITE.url).toString();
 
 const articleJsonLd = {
-    "@context": JSON_LD_CONTEXT,
-    "@type": "Article",
-    headline: title,
-    description,
-    url,
-    datePublished: date.toISOString().slice(0, 10),
-    author: {
-        "@type": "Person",
-        name: SITE.name,
-        url: SITE.url,
-    },
-    mainEntityOfPage: url,
+  "@context": JSON_LD_CONTEXT,
+  "@type": "Article",
+  headline: title,
+  description,
+  url,
+  datePublished: date.toISOString().slice(0, 10),
+  author: {
+    "@type": "Person",
+    name: SITE.name,
+    url: SITE.url,
+  },
+  mainEntityOfPage: url,
 };
 ---
 
 <Document
-    title={title}
-    description={description}
-    path={path}
-    type="article"
-    jsonLd={[articleJsonLd]}
+  title={title}
+  description={description}
+  path={path}
+  type="article"
+  jsonLd={[articleJsonLd]}
 >
-    <BackLink />
+  <BackLink />
 
-    <main>
-        <article>
-            <header class="intro">
-                <h1>{title}</h1>
-            </header>
+  <main>
+    <article>
+      <header class="intro">
+        <h1>{title}</h1>
+      </header>
 
-            <slot />
-        </article>
-    </main>
+      <slot />
+    </article>
+  </main>
 </Document>

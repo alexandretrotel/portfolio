@@ -1,114 +1,110 @@
 ---
-import type { MarkdownHeading } from "astro";
 import type { Chapter } from "@lib/articles";
+import type { MarkdownHeading } from "astro";
 
 interface Props {
-    chapters: Chapter[];
-    current: Chapter;
-    sections: MarkdownHeading[];
+  chapters: Chapter[];
+  current: Chapter;
+  sections: MarkdownHeading[];
 }
 
 const { chapters, current, sections } = Astro.props;
 ---
 
 <nav aria-label="Contents">
-    <ol>
-        {chapters.map((chapter) => (
-            <li>
-                <a
-                    href={chapter.path}
-                    aria-current={
-                        chapter.slug === current.slug ? "page" : undefined
-                    }
-                >
-                    {chapter.title}
-                </a>
-                {chapter.slug === current.slug && sections.length > 0 && (
-                    <ol>
-                        {sections.map((section) => (
-                            <li>
-                                <a href={`#${section.slug}`}>{section.text}</a>
-                            </li>
-                        ))}
-                    </ol>
-                )}
-            </li>
-        ))}
-    </ol>
+  <ol>
+    {chapters.map((chapter) => (
+      <li>
+        <a
+          href={chapter.path}
+          aria-current={chapter.slug === current.slug ? "page" : undefined}
+        >
+          {chapter.title}
+        </a>
+        {chapter.slug === current.slug && sections.length > 0 && (
+          <ol>
+            {sections.map((section) => (
+              <li>
+                <a href={`#${section.slug}`}>{section.text}</a>
+              </li>
+            ))}
+          </ol>
+        )}
+      </li>
+    ))}
+  </ol>
 </nav>
 
 <script>
-    const links = [
-        ...document.querySelectorAll<HTMLAnchorElement>(
-            "nav[aria-label='Contents'] a[href^='#']",
-        ),
-    ];
-    const headings = links.map((link) =>
-        document.querySelector(
-            `#${CSS.escape(decodeURIComponent(link.hash.slice(1)))}`,
-        ),
-    );
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>(
+      "nav[aria-label='Contents'] a[href^='#']"
+    ),
+  ];
+  const headings = links.map((link) =>
+    document.querySelector(
+      `#${CSS.escape(decodeURIComponent(link.hash.slice(1)))}`
+    )
+  );
 
-    let frame = 0;
-    const update = () => {
-        frame = 0;
-        const active = headings.findLastIndex(
-            (heading) =>
-                heading !== null &&
-                heading.getBoundingClientRect().top <= innerHeight / 3,
-        );
-        for (const [index, link] of links.entries()) {
-            link.ariaCurrent = index === active ? "location" : null;
-        }
-    };
-
-    addEventListener(
-        "scroll",
-        () => (frame ||= requestAnimationFrame(update)),
-        { passive: true },
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const active = headings.findLastIndex(
+      (heading) =>
+        heading !== null &&
+        heading.getBoundingClientRect().top <= innerHeight / 3
     );
-    update();
+    for (const [index, link] of links.entries()) {
+      link.ariaCurrent = index === active ? "location" : null;
+    }
+  };
+
+  addEventListener("scroll", () => (frame ||= requestAnimationFrame(update)), {
+    passive: true,
+  });
+  update();
 </script>
 
 <style>
-    nav {
-        display: none;
-        color: var(--muted-foreground);
+  nav {
+    display: none;
+    color: var(--muted-foreground);
 
-        & a {
-            text-decoration: none;
-            transition: color 0.15s ease;
+    & a {
+      text-decoration: none;
+      transition: color 0.15s ease;
 
-            &[aria-current] {
-                color: var(--foreground);
-            }
+      &[aria-current] {
+        color: var(--foreground);
+      }
 
-            @media (hover: hover) {
-                &:hover {
-                    color: var(--foreground);
-                }
-            }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--foreground);
         }
-
-        & li ol {
-            margin-block: 0.25rem 0.5rem;
-            padding-left: 0.75rem;
-        }
-
-        @media (min-width: 75rem) {
-            display: block;
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: calc(100% + 3rem);
-            width: 14rem;
-            margin-top: 0;
-            font-size: var(--text-xs);
-
-            & > ol {
-                position: sticky;
-                top: 6rem;
-            }
-        }
+      }
     }
+
+    & li ol {
+      margin-block: 0.25rem 0.5rem;
+      padding-left: 0.75rem;
+    }
+
+    @media (min-width: 75rem) {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% + 3rem);
+      width: 14rem;
+      margin-top: 0;
+      font-size: var(--text-xs);
+
+      & > ol {
+        position: sticky;
+        top: 6rem;
+      }
+    }
+  }
 </style>

@@ -1,22 +1,22 @@
 ---
-import { render } from "astro:content";
 import TableOfContents from "@components/TableOfContents.astro";
 import ArticleLayout from "@layouts/ArticleLayout.astro";
 import { getArticles } from "@lib/articles";
+import { render } from "astro:content";
 
 export const getStaticPaths = async () => {
-    const articles = await getArticles();
-    return articles.flatMap((article) =>
-        article.chapters.map((chapter, index) => ({
-            params: { slug: chapter.slug },
-            props: {
-                article,
-                chapter,
-                prev: article.chapters[index - 1],
-                next: article.chapters[index + 1],
-            },
-        })),
-    );
+  const articles = await getArticles();
+  return articles.flatMap((article) =>
+    article.chapters.map((chapter, index) => ({
+      params: { slug: chapter.slug },
+      props: {
+        article,
+        chapter,
+        prev: article.chapters[index - 1],
+        next: article.chapters[index + 1],
+      },
+    }))
+  );
 };
 
 const { article, chapter, prev, next } = Astro.props;
@@ -26,58 +26,58 @@ const hasChapters = article.chapters.length > 1;
 ---
 
 <ArticleLayout
-    title={chapter.title}
-    description={article.description}
-    path={chapter.path}
-    date={article.date}
+  title={chapter.title}
+  description={article.description}
+  path={chapter.path}
+  date={article.date}
 >
-    {hasChapters && (
-        <TableOfContents
-            chapters={article.chapters}
-            current={chapter}
-            sections={sections}
-        />
-    )}
+  {hasChapters && (
+    <TableOfContents
+      chapters={article.chapters}
+      current={chapter}
+      sections={sections}
+    />
+  )}
 
-    <Content />
+  <Content />
 
-    {hasChapters && (
-        <nav aria-label="Chapters">
-            {prev && (
-                <a href={prev.path} rel="prev">
-                    ← {prev.title}
-                </a>
-            )}
-            {next && (
-                <a href={next.path} rel="next">
-                    {next.title} →
-                </a>
-            )}
-        </nav>
-    )}
+  {hasChapters && (
+    <nav aria-label="Chapters">
+      {prev && (
+        <a href={prev.path} rel="prev">
+          ← {prev.title}
+        </a>
+      )}
+      {next && (
+        <a href={next.path} rel="next">
+          {next.title} →
+        </a>
+      )}
+    </nav>
+  )}
 </ArticleLayout>
 
 <style>
-    nav {
-        display: flex;
-        gap: 1rem;
-        margin-top: 3rem;
+  nav {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
 
-        & a {
-            padding-block: 0.5rem;
-            text-decoration: none;
-            transition: opacity 0.15s ease;
+    & a {
+      padding-block: 0.5rem;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
 
-            &[rel="next"] {
-                margin-left: auto;
-                text-align: right;
-            }
+      &[rel="next"] {
+        margin-left: auto;
+        text-align: right;
+      }
 
-            @media (hover: hover) {
-                &:hover {
-                    opacity: 0.6;
-                }
-            }
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.6;
         }
+      }
     }
+  }
 </style>

@@ -158,8 +158,8 @@ The page is static HTML, a sea, and only a few interactive parts, the islands, g
 
 ```astro
 ---
-import Header from "../components/Header.astro";
 import Counter from "../components/Counter.jsx";
+import Header from "../components/Header.astro";
 ---
 
 <Header />

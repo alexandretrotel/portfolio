@@ -3,116 +3,116 @@ import { SITE } from "@data/site";
 ---
 
 <a href="/">
-    <span>{SITE.name}</span>
-    <svg width="7" height="12" viewBox="0 0 7 12" aria-hidden="true">
-        <path d="M5.75 1.25 1.25 6l4.5 4.75" />
-    </svg>
+  <span>{SITE.name}</span>
+  <svg width="7" height="12" viewBox="0 0 7 12" aria-hidden="true">
+    <path d="M5.75 1.25 1.25 6l4.5 4.75" />
+  </svg>
 </a>
 
 <script is:inline>
-    {
-        const root = document.documentElement;
-        const update = () => {
-            root.toggleAttribute("data-scrolled", scrollY > 48);
-        };
-        update();
-        addEventListener("scroll", update, { passive: true });
-    }
+  {
+    const root = document.documentElement;
+    const update = () => {
+      root.toggleAttribute("data-scrolled", scrollY > 48);
+    };
+    update();
+    addEventListener("scroll", update, { passive: true });
+  }
 </script>
 
 <style>
+  a {
+    position: relative;
+    align-self: center;
+    width: 100%;
+    max-width: var(--width);
+    padding-top: 2rem;
+    color: var(--muted-foreground);
+    text-decoration: none;
+
+    @media (min-width: 48rem) {
+      padding-top: 5rem;
+    }
+  }
+
+  span {
+    transition: color var(--duration) ease;
+  }
+
+  svg {
+    position: absolute;
+    right: -0.75rem;
+    bottom: -0.25rem;
+    padding: 0.5rem 0.75rem;
+    box-sizing: content-box;
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.25;
+    opacity: 0;
+    visibility: hidden;
+    translate: -0.25rem 0;
+  }
+
+  @media (hover: hover) {
+    a:hover span {
+      color: var(--foreground);
+    }
+  }
+
+  @media (min-width: 64rem) {
     a {
-        position: relative;
-        align-self: center;
-        width: 100%;
-        max-width: var(--width);
-        padding-top: 2rem;
-        color: var(--muted-foreground);
-        text-decoration: none;
-
-        @media (min-width: 48rem) {
-            padding-top: 5rem;
-        }
+      position: fixed;
+      z-index: 20;
+      top: 5rem;
+      right: calc(50% + var(--width) / 2 + 4rem);
+      width: auto;
+      padding: 0;
     }
 
-    span {
-        transition: color var(--duration) ease;
+    :global([data-scrolled]) a {
+      pointer-events: none;
     }
 
-    svg {
-        position: absolute;
-        right: -0.75rem;
-        bottom: -0.25rem;
-        padding: 0.5rem 0.75rem;
-        box-sizing: content-box;
-        fill: none;
-        stroke: currentcolor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 1.25;
-        opacity: 0;
-        visibility: hidden;
-        translate: -0.25rem 0;
+    :global([data-scrolled]) span {
+      opacity: 0;
+    }
+
+    :global([data-scrolled]) svg {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+      pointer-events: auto;
     }
 
     @media (hover: hover) {
-        a:hover span {
-            color: var(--foreground);
-        }
+      :global([data-scrolled]) a:hover {
+        color: var(--foreground);
+      }
     }
 
-    @media (min-width: 64rem) {
-        a {
-            position: fixed;
-            z-index: 20;
-            top: 5rem;
-            right: calc(50% + var(--width) / 2 + 4rem);
-            width: auto;
-            padding: 0;
-        }
+    @media (prefers-reduced-motion: no-preference) {
+      a {
+        transition: color var(--duration) ease;
+      }
 
-        :global([data-scrolled]) a {
-            pointer-events: none;
-        }
+      span {
+        transition:
+          color var(--duration) ease,
+          opacity var(--duration) ease;
+      }
 
-        :global([data-scrolled]) span {
-            opacity: 0;
-        }
+      svg {
+        transition:
+          opacity var(--duration) ease,
+          translate 0.3s var(--ease-out),
+          visibility 0s var(--duration);
+      }
 
-        :global([data-scrolled]) svg {
-            opacity: 1;
-            visibility: visible;
-            translate: 0 0;
-            pointer-events: auto;
-        }
-
-        @media (hover: hover) {
-            :global([data-scrolled]) a:hover {
-                color: var(--foreground);
-            }
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            a {
-                transition: color var(--duration) ease;
-            }
-
-            span {
-                transition:
-                    color var(--duration) ease,
-                    opacity var(--duration) ease;
-            }
-
-            svg {
-                transition:
-                    opacity var(--duration) ease,
-                    translate 0.3s var(--ease-out),
-                    visibility 0s var(--duration);
-            }
-
-            :global([data-scrolled]) svg {
-                transition-delay: 0s;
-            }
-        }
+      :global([data-scrolled]) svg {
+        transition-delay: 0s;
+      }
     }
+  }
 </style>
