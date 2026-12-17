@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
-    "astro": "^7.5.1"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -25,15 +25,15 @@
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/ts-content-mapper": "0.2.1",
     "cf": "^1.1.0",
-    "fallow": "^3.57.0",
-    "lefthook": "^2.3.2",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
+    "fallow": "^3.58.0",
+    "lefthook": "^2.3.3",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "playwright": "^1.66.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-mermaid": "^3.0.0",
     "rumdl": "0.4.1",
-    "tsrs": "7.1.0-rc.4",
+    "tsrs": "7.1.0-rc.5",
     "ultracite": "^8.3.2"
   },
   "engines": {
