@@ -4,9 +4,6 @@ import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypeMermaid from "rehype-mermaid";
-
-const mermaidFont = "system-ui, sans-serif";
 
 export default defineConfig({
   site: "https://www.alexandretrotel.org",
@@ -15,21 +12,13 @@ export default defineConfig({
   adapter: cloudflare({ imageService: "passthrough" }),
   session: false,
   markdown: {
-    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid", "math"] },
+    syntaxHighlight: { type: "shiki", excludeLangs: ["math"] },
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },
       defaultColor: false,
     },
     processor: unified({
       rehypePlugins: [
-        [
-          rehypeMermaid,
-          {
-            strategy: "img-svg",
-            mermaidConfig: { theme: "neutral", fontFamily: mermaidFont },
-            dark: { theme: "dark", fontFamily: mermaidFont },
-          },
-        ],
         rehypeHeadingIds,
         [rehypeAutolinkHeadings, { behavior: "wrap" }],
       ],

@@ -6,7 +6,7 @@
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "deploy": "playwright install chromium-headless-shell && cf deploy",
+    "deploy": "cf deploy",
     "diagrams": "./scripts/render-diagrams.sh",
     "dev": "astro dev",
     "preview": "astro preview",
@@ -30,9 +30,7 @@
     "lefthook": "^2.3.3",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "playwright": "^1.66.1",
     "rehype-autolink-headings": "^7.1.0",
-    "rehype-mermaid": "^3.0.0",
     "rumdl": "0.4.1",
     "tsrs": "7.1.0-rc.5",
     "ultracite": "^8.3.2"
