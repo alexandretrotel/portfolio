@@ -65,18 +65,10 @@ const hasChapters = article.chapters.length > 1;
 
     & a {
       padding-block: 0.5rem;
-      text-decoration: none;
-      transition: opacity 0.15s ease;
 
       &[rel="next"] {
         margin-left: auto;
         text-align: right;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          opacity: 0.6;
-        }
       }
     }
   }
