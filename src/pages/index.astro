@@ -56,10 +56,26 @@ const articles = await getArticles();
 
 <style>
   h2 {
-    margin-top: 2.5rem;
+    margin-top: 3rem;
+    color: var(--muted-foreground);
+    font-weight: var(--weight);
   }
 
-  main li + li {
-    margin-top: 0.2rem;
+  h2 + ul {
+    margin-top: 0.75rem;
+
+    & > li + li {
+      margin-top: 0.5rem;
+    }
+
+    & a {
+      transition: opacity 0.14s ease;
+    }
+
+    @media (hover: hover) {
+      &:has(a:hover) a:not(:hover) {
+        opacity: 0.3;
+      }
+    }
   }
 </style>
