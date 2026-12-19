@@ -8,3 +8,6 @@ permissions:
     skills: true
   workerd:
     build: true
+skills:
+  dirs:
+    - .claude/skills
