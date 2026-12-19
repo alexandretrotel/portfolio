@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant C as client
+    participant S as server
+    C->>S: StartupMessage (user, database)
+    S->>C: AuthenticationSASL
+    C->>S: SASLInitialResponse
+    S->>C: AuthenticationSASLContinue
+    C->>S: SASLResponse
+    S->>C: AuthenticationSASLFinal
+    S->>C: AuthenticationOk
+    S->>C: ParameterStatus (many)
+    S->>C: BackendKeyData
+    S->>C: ReadyForQuery

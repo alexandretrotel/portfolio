@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant C as client
+    participant S as server
+    C->>S: Query "SELECT id, email FROM users"
+    S->>C: RowDescription (id int4, email text)
+    S->>C: DataRow (1, ann@mail.com)
+    S->>C: DataRow (2, bob@mail.com)
+    S->>C: CommandComplete "SELECT 2"
+    S->>C: ReadyForQuery

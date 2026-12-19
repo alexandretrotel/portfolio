@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant B as Backend
+    participant SB as Shared buffers
+    participant WB as WAL buffers
+    participant D as Disk
+    B->>SB: change the page, mark it dirty
+    B->>WB: insert a WAL record
+    B->>WB: insert a commit record
+    B->>D: flush the WAL up to the commit record
+    D-->>B: on disk
+    Note over B: reply to the client
+    Note over SB,D: later, the checkpointer or the background writer writes the page

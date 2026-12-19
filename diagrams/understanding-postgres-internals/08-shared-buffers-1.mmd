@@ -1,0 +1,9 @@
+flowchart TB
+    ask[need page 3 of users] --> lookup{in the hash table?}
+    lookup -- yes --> pin[pin it, bump its usage count]
+    lookup -- no --> victim[find a slot to reuse]
+    victim --> dirty{is it dirty?}
+    dirty -- yes --> write[write it to disk first]
+    dirty -- no --> read
+    write --> read[read page 3 into the slot]
+    read --> pin

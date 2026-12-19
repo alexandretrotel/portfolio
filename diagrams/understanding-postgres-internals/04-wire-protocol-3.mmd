@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant C as client
+    participant S as server
+    C->>S: Parse "SELECT * FROM users WHERE id = $1"
+    C->>S: Bind (1)
+    C->>S: Describe
+    C->>S: Execute
+    C->>S: Sync
+    S->>C: ParseComplete
+    S->>C: BindComplete
+    S->>C: RowDescription
+    S->>C: DataRow
+    S->>C: CommandComplete
+    S->>C: ReadyForQuery

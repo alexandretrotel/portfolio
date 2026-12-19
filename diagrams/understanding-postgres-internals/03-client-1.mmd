@@ -1,0 +1,8 @@
+flowchart TB
+    app[your program] --> exec[queries]
+    app --> connect[connection]
+    connect --> auth[authentication]
+    exec & auth --> proto[protocol v3]
+    proto --> io[I/O buffers]
+    io --> sec[TLS / GSSAPI]
+    sec --> sock[socket]

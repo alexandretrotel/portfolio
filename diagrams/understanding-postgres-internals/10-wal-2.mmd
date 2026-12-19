@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph primary
+        b[backends] --> w[(WAL)]
+        w --> ws[walsender]
+    end
+    subgraph standby
+        wr[walreceiver] --> w2[(WAL)]
+        w2 --> st[startup]
+        st --> d[(data files)]
+    end
+    ws --> wr

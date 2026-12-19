@@ -1,0 +1,7 @@
+flowchart TB
+    app[your app] --> driver
+    psql --> libpq
+    driver --> libpq
+    driver -. wire protocol .-> socket
+    libpq --> socket[TCP or Unix socket]
+    socket --> server[Postgres server]

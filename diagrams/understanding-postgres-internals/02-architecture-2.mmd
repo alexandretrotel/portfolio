@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph server [Postgres server]
+        pm[postmaster]
+        b1[backend]
+        b2[backend]
+        b3[backend]
+        bg[background processes]
+        mem[(shared memory)]
+        pm -. starts .-> b1 & b2 & b3
+        b1 & b2 & b3 & bg <--> mem
+    end
+
+    c1[client] --> b1
+    c2[client] --> b2
+    c3[client] --> b3
+
+    mem --> files[(data files)]
+    mem --> wal[(WAL)]

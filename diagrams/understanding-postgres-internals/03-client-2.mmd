@@ -1,0 +1,7 @@
+flowchart TB
+    app[your app] --> pool[pg-pool]
+    pool --> client[Client]
+    client --> conn[Connection]
+    conn <--> proto[pg-protocol]
+    conn --> sock[TCP or Unix socket]
+    client --> types[pg-types]

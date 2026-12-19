@@ -7,6 +7,7 @@
     "astro": "astro",
     "build": "astro build",
     "deploy": "playwright install chromium-headless-shell && cf deploy",
+    "diagrams": "./scripts/render-diagrams.sh",
     "dev": "astro dev",
     "preview": "astro preview",
     "typecheck": "astro sync && tsrs -p tsconfig.check.json --noEmit --runExternalCode",
