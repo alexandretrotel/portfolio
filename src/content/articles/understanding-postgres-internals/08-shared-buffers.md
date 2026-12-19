@@ -23,17 +23,10 @@ To find a page quickly, Postgres also keeps a hash table from tags to slots. It'
 
 When a backend needs page 3 of `users`, the buffer manager does this.
 
-```mermaid
-flowchart TB
-    ask[need page 3 of users] --> lookup{in the hash table?}
-    lookup -- yes --> pin[pin it, bump its usage count]
-    lookup -- no --> victim[find a slot to reuse]
-    victim --> dirty{is it dirty?}
-    dirty -- yes --> write[write it to disk first]
-    dirty -- no --> read
-    write --> read[read page 3 into the slot]
-    read --> pin
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/08-shared-buffers-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/08-shared-buffers-1.svg" alt="Looking up a page: if it is in the hash table, pin it; otherwise find a slot, write it out if dirty, read the page in, then pin it" />
+</picture>
 
 While a page is pinned, no one can evict it. The backend reads or changes it, holding a lock on the page content for the time it takes, then unpins it.
 

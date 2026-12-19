@@ -32,21 +32,10 @@ The server answers with an authentication request. With the default `scram-sha-2
 
 Once that's done, the server sends `AuthenticationOk`, then a list of its settings (`ParameterStatus`), a key to cancel queries later (`BackendKeyData`), and finally `ReadyForQuery`.
 
-```mermaid
-sequenceDiagram
-    participant C as client
-    participant S as server
-    C->>S: StartupMessage (user, database)
-    S->>C: AuthenticationSASL
-    C->>S: SASLInitialResponse
-    S->>C: AuthenticationSASLContinue
-    C->>S: SASLResponse
-    S->>C: AuthenticationSASLFinal
-    S->>C: AuthenticationOk
-    S->>C: ParameterStatus (many)
-    S->>C: BackendKeyData
-    S->>C: ReadyForQuery
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/04-wire-protocol-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-1.svg" alt="Startup sequence: StartupMessage, SASL authentication exchange, AuthenticationOk, ParameterStatus, BackendKeyData, ReadyForQuery" />
+</picture>
 
 If the client wants TLS, it first sends an `SSLRequest`, and the server answers with a single byte, `S` for yes or `N` for no. Everything after that is encrypted.
 
@@ -56,17 +45,10 @@ The simple query protocol is one message, `Query`, with the SQL as text.
 
 The server answers with a `RowDescription` (the name and type of each column), one `DataRow` per row, a `CommandComplete` with a tag like `SELECT 3`, and `ReadyForQuery`.
 
-```mermaid
-sequenceDiagram
-    participant C as client
-    participant S as server
-    C->>S: Query "SELECT id, email FROM users"
-    S->>C: RowDescription (id int4, email text)
-    S->>C: DataRow (1, ann@mail.com)
-    S->>C: DataRow (2, bob@mail.com)
-    S->>C: CommandComplete "SELECT 2"
-    S->>C: ReadyForQuery
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/04-wire-protocol-2-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-2.svg" alt="Simple query: Query, then RowDescription, one DataRow per row, CommandComplete, ReadyForQuery" />
+</picture>
 
 `ReadyForQuery` also carries the state of the transaction: `I` when idle, `T` inside a transaction, and `E` inside a transaction that failed.
 
@@ -80,22 +62,10 @@ When you pass parameters, drivers use the extended query protocol. It splits the
 - `Execute` runs it.
 - `Sync` closes the batch.
 
-```mermaid
-sequenceDiagram
-    participant C as client
-    participant S as server
-    C->>S: Parse "SELECT * FROM users WHERE id = $1"
-    C->>S: Bind (1)
-    C->>S: Describe
-    C->>S: Execute
-    C->>S: Sync
-    S->>C: ParseComplete
-    S->>C: BindComplete
-    S->>C: RowDescription
-    S->>C: DataRow
-    S->>C: CommandComplete
-    S->>C: ReadyForQuery
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/04-wire-protocol-3-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-3.svg" alt="Extended query: Parse, Bind, Describe, Execute, Sync, answered by ParseComplete, BindComplete, RowDescription, DataRow, CommandComplete, ReadyForQuery" />
+</picture>
 
 The client sends all five messages at once and doesn't wait between them. And since the values travel in their own message, they are never mixed with the SQL, which is why parameters protect you from SQL injection.
 

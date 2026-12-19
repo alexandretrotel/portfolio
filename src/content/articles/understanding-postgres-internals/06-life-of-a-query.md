@@ -6,10 +6,10 @@ A backend receives your SQL as plain text. Before it can return a single row, it
 
 In the source, that whole journey starts in one function, `exec_simple_query` in `src/backend/tcop/postgres.c`, and goes through five stages:
 
-```mermaid
-flowchart LR
-    sql[SQL text] --> parser --> analyzer --> rewriter --> planner --> executor --> rows[rows to the client]
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/06-life-of-a-query-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/06-life-of-a-query-1.svg" alt="SQL text goes through the parser, analyzer, rewriter, planner, and executor, which returns rows to the client" />
+</picture>
 
 ## Parser
 

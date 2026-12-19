@@ -17,16 +17,10 @@ The code is split into a few layers, one or a few files each:
 - Queries (`fe-exec.c`) sends queries and builds the results you read.
 - I/O (`fe-misc.c`) buffers bytes in and out of a non-blocking socket, so your program is never stuck waiting unless it asks to be.
 
-```mermaid
-flowchart TB
-    app[your program] --> exec[queries]
-    app --> connect[connection]
-    connect --> auth[authentication]
-    exec & auth --> proto[protocol v3]
-    proto --> io[I/O buffers]
-    io --> sec[TLS / GSSAPI]
-    sec --> sock[socket]
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/03-client-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/03-client-1.svg" alt="Layers of libpq: queries and connection with authentication, protocol v3, I/O buffers, TLS or GSSAPI, then the socket" />
+</picture>
 
 Here is the smallest useful program with libpq:
 
@@ -78,15 +72,10 @@ In Node.js, the most used driver is `pg`, also called node-postgres. In Rust, it
 - `pg-types` converts each column from the text Postgres sends into a JavaScript value, based on the column's type. That's how an `int4` becomes a `number` and a `timestamptz` becomes a `Date`.
 - `pg-pool` keeps a set of open clients and lends one to each query, up to 10 by default, so you don't pay for a new connection every time.
 
-```mermaid
-flowchart TB
-    app[your app] --> pool[pg-pool]
-    pool --> client[Client]
-    client --> conn[Connection]
-    conn <--> proto[pg-protocol]
-    conn --> sock[TCP or Unix socket]
-    client --> types[pg-types]
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/03-client-2-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/03-client-2.svg" alt="Layers of node-postgres: pg-pool, Client, Connection with pg-protocol, the socket, and pg-types" />
+</picture>
 
 A `Client` is one connection, so one backend process on the server. By default it runs one query at a time, and if you send more, it queues them and sends the next one when the previous answer comes back. That's why you use a pool as soon as your app handles more than one request at a time.
 

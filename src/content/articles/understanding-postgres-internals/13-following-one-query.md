@@ -10,21 +10,10 @@ await pool.query("UPDATE users SET name = $1 WHERE id = $2", ["Anna", 42]);
 
 The table has a primary key on `id`, and no index on `name`.
 
-```mermaid
-sequenceDiagram
-    participant App as Node.js (pg)
-    participant B as Backend
-    participant SB as Shared buffers
-    participant W as WAL
-    App->>B: Parse, Bind, Describe, Execute, Sync
-    Note over B: parse, analyze, rewrite, plan
-    B->>SB: find id 42 in users_pkey, then in users
-    B->>SB: write the new version, mark the page dirty
-    B->>W: WAL record, then commit record
-    W-->>B: flushed to disk
-    B-->>App: CommandComplete "UPDATE 1", ReadyForQuery
-    Note over SB,W: later, the checkpointer writes the page and vacuum cleans up
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/13-following-one-query-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/13-following-one-query-1.svg" alt="An UPDATE end to end: extended query messages, parse to plan, index and table lookup in shared buffers, WAL flush, CommandComplete and ReadyForQuery" />
+</picture>
 
 ## In the driver
 

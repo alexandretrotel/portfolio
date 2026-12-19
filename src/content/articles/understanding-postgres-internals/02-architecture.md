@@ -18,15 +18,10 @@ Some drivers are built on top of libpq, the C library that ships with Postgres. 
 
 `psql`, the command line tool you probably used to connect to a database for the first time, is itself a client built on libpq.
 
-```mermaid
-flowchart TB
-    app[your app] --> driver
-    psql --> libpq
-    driver --> libpq
-    driver -. wire protocol .-> socket
-    libpq --> socket[TCP or Unix socket]
-    socket --> server[Postgres server]
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/02-architecture-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/02-architecture-1.svg" alt="Your app talks to Postgres through a driver, which uses libpq or the wire protocol directly, over a TCP or Unix socket" />
+</picture>
 
 ## The server
 
@@ -40,35 +35,19 @@ All these processes share one area of memory. Most of it is a cache of pages, th
 
 Every change is also written to a log, the WAL. Postgres uses it to recover after a crash and to copy data to other servers. More on that in [WAL](/articles/understanding-postgres-internals/wal).
 
-```mermaid
-flowchart TB
-    subgraph server [Postgres server]
-        pm[postmaster]
-        b1[backend]
-        b2[backend]
-        b3[backend]
-        bg[background processes]
-        mem[(shared memory)]
-        pm -. starts .-> b1 & b2 & b3
-        b1 & b2 & b3 & bg <--> mem
-    end
-
-    c1[client] --> b1
-    c2[client] --> b2
-    c3[client] --> b3
-
-    mem --> files[(data files)]
-    mem --> wal[(WAL)]
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/02-architecture-2-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/02-architecture-2.svg" alt="The postmaster starts one backend per client; backends and background processes share memory, which is written to data files and the WAL" />
+</picture>
 
 ## Relations
 
 Postgres calls tables relations. Indexes, sequences, views, and materialized views are relations too.
 
-```mermaid
-flowchart TB
-    rel[relation] --> table & index & sequence & view & mv[materialized view]
-```
+<picture>
+  <source srcset="/diagrams/understanding-postgres-internals/02-architecture-3-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/02-architecture-3.svg" alt="A relation can be a table, an index, a sequence, a view, or a materialized view" />
+</picture>
 
 - A table stores your rows.
 - An index is a separate structure that points to rows in a table, so Postgres can find them without reading the whole table.
