@@ -18,6 +18,4 @@ for src in diagrams/*/*.mmd; do
   run mmdc -q -b transparent -c "$config" -t dark -i "$src" -o "$out-dark.svg"
 done
 
-# mmdc emits width="100%", which stretches small diagrams to the column width.
-# Use the natural width instead.
 perl -pi -e 's/width="100%"(.*?)max-width: ([\d.]+)px;/width="$2"$1max-width: $2px;/' public/diagrams/*/*.svg
