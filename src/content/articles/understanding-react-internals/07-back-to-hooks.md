@@ -107,9 +107,19 @@ Don't read or write it during render, since a render can be thrown away.
 
 ## Stable references
 
-Most people think memoization avoids expensive calculations. Sometimes it does. But its main job is keeping the same reference between renders.
+Most people think memoization avoids expensive calculations.
 
-Remember how React skips work: same props object, `memo` comparing each prop with `Object.is`, context values compared with `Object.is`. Everything is compared by reference. And every render creates new objects and functions:
+Sometimes it does.
+
+But its main job is keeping the same reference between renders.
+
+Remember how React skips work?
+
+It skips a fiber that gets the same props object, `memo` compares each prop with `Object.is`, and context values are compared with `Object.is` too.
+
+Everything is compared by reference.
+
+And every render creates new objects and functions.
 
 ```jsx
 function Page() {
@@ -119,16 +129,22 @@ function Page() {
 }
 ```
 
-Even wrapped in `memo`, `ProductList` re-renders every time. `useMemo` and `useCallback` keep the reference until a dependency changes, comparing each one with `Object.is`:
+Even wrapped in `memo`, `ProductList` re-renders every time.
+
+`useMemo` and `useCallback` keep the reference until a dependency changes, comparing each one with `Object.is`.
 
 ```jsx
 const filters = useMemo(() => ({ color: "blue" }), []);
 const onSelect = useCallback((id) => select(id), []);
 ```
 
-`useCallback(fn, deps)` is exactly `useMemo(() => fn, deps)`. In the source, it stores the function itself in the slot.
+`useCallback(fn, deps)` is exactly `useMemo(() => fn, deps)`.
 
-Context follows the same rule. When a provider renders, React compares its new `value` with `Object.is`, and every consumer renders if it changed, even through `memo`:
+In the source code, it stores the function itself in the slot.
+
+Context follows the same rule.
+
+When a provider renders, React compares its new `value` with `Object.is`, and every consumer renders if it changed, even through `memo`.
 
 ```jsx
 // Every consumer renders each time App renders
@@ -139,13 +155,23 @@ const value = useMemo(() => ({ user, logout }), [user, logout]);
 <UserContext value={value}>
 ```
 
-And split contexts that change at different speeds. A theme and a cursor position in the same context means every theme reader renders sixty times per second.
+And split contexts that change at different speeds.
 
-Memoizing has a cost too, so use it when the reference matters: a prop for a `memo` component, a dependency of an effect, a context value, or a really expensive calculation. Outside of these, it's noise.
+A theme and a cursor position in the same context means every theme reader renders sixty times per second.
 
-With the [React Compiler](https://react.dev/learn/react-compiler), you'll write less and less of this by hand. It analyzes your components at build time and adds the memoization for you.
+Memoizing has a cost too, so use it when the reference matters.
 
-Personally, I don't use the Babel plugin the React docs recommend. I use [`oxc-transform-react`](https://oxc.rs/docs/guide/usage/transformer/react-compiler.html) from [Oxc](https://oxc.rs), with `@vitejs/plugin-react`. It runs a Rust port of the same compiler, and it's [more than 10 times faster](https://oxc.rs/blog/2026-08-18-react-compiler-support) than Babel. It's still marked experimental, but I trust the [VoidZero](https://voidzero.dev) team's track record.
+A prop for a `memo` component, a dependency of an effect, a context value, or a really expensive calculation.
+
+Outside of these, it's noise.
+
+With the [React Compiler](https://react.dev/learn/react-compiler), you'll write less and less of this by hand.
+
+It analyzes your components at build time and adds the memoization for you.
+
+I recommend [`oxc-transform-react`](https://oxc.rs/docs/guide/usage/transformer/react-compiler.html) from [Oxc](https://oxc.rs), with `@vitejs/plugin-react`.
+
+It runs a Rust port of the same compiler, and it's [more than 10 times faster](https://oxc.rs/blog/2026-08-18-react-compiler-support) than Babel.
 
 ## Effects sync with the outside
 
