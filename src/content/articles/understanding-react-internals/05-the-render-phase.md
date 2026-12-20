@@ -310,7 +310,9 @@ So React can skip a whole branch of the tree with one check, if nothing in it ma
 
 The render phase can be interrupted, but not always. It depends on the lanes.
 
-React has two versions of the work loop. The synchronous one:
+React has two versions of the work loop.
+
+<The synchronous one.
 
 ```js
 function workLoopSync() {
@@ -320,7 +322,7 @@ function workLoopSync() {
 }
 ```
 
-And the concurrent one:
+And the concurrent one.
 
 ```js
 function workLoopConcurrentByScheduler() {
@@ -330,11 +332,21 @@ function workLoopConcurrentByScheduler() {
 }
 ```
 
-The only difference is `shouldYield()`. In the concurrent loop, React asks the scheduler after every fiber: "should I give control back to the browser?" The scheduler says yes after 5ms (`frameYieldMs`). React stops, the browser handles clicks, runs animations, and paints. Then the scheduler resumes the work with `MessageChannel`, exactly where it stopped.
+The only difference is `shouldYield()`.
 
-That's how React keeps the page responsive during a big render. The work is cut into 5ms slices, with the browser free in between. This is concurrent rendering.
+In the concurrent loop, React asks the scheduler after every fiber whether it should give control back to the browser.
 
-But which loop runs? The source decides it in one line:
+The scheduler says yes after 5ms (`frameYieldMs`).
+
+React stops, the browser handles clicks, runs animations, and paints.
+
+Then the scheduler resumes the work with `MessageChannel`, exactly where it stopped.
+
+That's how React keeps the page responsive during a big render.
+
+The work is cut into 5ms slices, with the browser free in between. This is concurrent rendering.
+
+But which loop runs? The source decides it in one line.
 
 ```js
 const shouldTimeSlice =
@@ -343,14 +355,24 @@ const shouldTimeSlice =
   !includesExpiredLane(root, lanes);
 ```
 
-The "blocking" lanes are `SyncLane`, `InputContinuousLane` and `DefaultLane`. So:
+The "blocking" lanes are `SyncLane`, `InputContinuousLane` and `DefaultLane`.
 
 - **A click renders synchronously.** It doesn't yield and it can't be interrupted. The user wants a response now, and pausing would only delay it.
 - **A transition renders concurrently.** It yields every 5ms, and it can be interrupted.
 
 So urgent updates never get interrupted. They do the interrupting.
 
-And what if a transition keeps getting interrupted, forever? It would never show up. To avoid that, every lane has an expiration time: 250ms for sync and input lanes, 5 seconds for transitions. Once a lane expires, `includesExpiredLane` becomes true, and React renders it synchronously, no matter what. Work that never gets to run is called starvation, and expiration prevents it.
+And what if a transition keeps getting interrupted, forever?
+
+It would never show up.
+
+To avoid that, every lane has an expiration time.
+
+250ms for sync and input lanes, 5 seconds for transitions.
+
+Once a lane expires, `includesExpiredLane` becomes true, and React renders it synchronously, no matter what.
+
+Work that never gets to run is called starvation, and expiration prevents it.
 
 ## Interruptions
 
