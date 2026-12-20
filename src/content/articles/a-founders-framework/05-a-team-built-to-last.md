@@ -86,7 +86,7 @@ A bounded schedule protects sleep and sports by default, and forces you to work 
 
 Keep learning, too. The daily rush makes it easy to forget, but learning compounds over the years. A better founder builds a better company.
 
-[Warren Buffett](https://en.wikipedia.org/wiki/Warren_Buffett) spends most of his day reading. Bill Gates disappears twice a year for Think Weeks, alone with a pile of books.
+[Warren Buffett](https://en.wikipedia.org/wiki/Warren_Buffett) spent most of his day reading. Bill Gates disappears twice a year for Think Weeks, alone with a pile of books.
 
 Finally, rest. But, do it productively. An hour of [doomscrolling](https://en.wikipedia.org/wiki/Doomscrolling) leaves you more tired than before.
 
