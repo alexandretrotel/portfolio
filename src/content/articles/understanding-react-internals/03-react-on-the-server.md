@@ -44,28 +44,34 @@ So React on the server shares the component model with the browser, but not the 
 
 ## Server Components and Flight
 
-A Server Component is a component that runs only on the server. It can be `async`, read a database, or use a 50 MB library. None of that code ships to the browser.
+A Server Component is a component that runs only on the server.
 
-But it doesn't produce HTML either. Flight produces the RSC payload, a stream of rows that looks like this:
+It can be `async`, read a database, or use a 50 MB library because no code ships to the browser.
+
+But it doesn't produce HTML either.
+
+Instead, Flight produces the RSC payload, a stream of rows that looks like this.
 
 ```text
 1:I["./Counter.js",["client-chunk"],"Counter"]
 0:["$","main",null,{"children":[["$","h1",null,{"children":"Hello"}],["$","$L1",null,{"initial":0}]]}]
 ```
 
-Each row is `id:data`, ending with a new line. Let's read it:
+Each row is `id:data`, ending with a new line. More specifically,
 
 - **`["$", type, key, props]`** is a React element. `$` stands for `REACT_ELEMENT_TYPE`.
 - **The `I` row** is an import. It tells the client which module and chunk hold a client component. The exact shape depends on your bundler.
 - **`$L1`** is a lazy reference to row `1`. The client component is not rendered here, only pointed at.
 
-This is the "slot" for client components. The server leaves a hole with an address, and the client fills it with the real component.
+This is the "slot" for client components. And by the way, async data works the same way.
 
-React's source explains why it's lazy: it "lets us suspend on this component rather than its parent until the code has loaded."
+A pending promise becomes `$@` plus an id, and its value arrives later in another row.
 
-Async data works the same way. A pending promise becomes `$@` plus an id, and its value arrives later in another row. The tree is sent first, the slow parts follow.
+The tree is sent first, the slow parts follow.
 
-This also explains a rule you've probably hit. Props passed from a Server Component to a client component must be serializable, because they literally travel as text. A function can't be written into that stream, except a Server Action, which is sent as a reference to call back the server.
+Thus, props passed from a Server Component to a client component must be serializable, because they literally travel as text.
+
+Also, a function can't be written into that stream, except a Server Action, which is sent as a reference to call back the server.
 
 ## `'use client'` is a boundary
 
