@@ -90,7 +90,7 @@ Keep learning, too. The daily rush makes it easy to forget, but learning compoun
 
 Finally, rest. But, do it productively. An hour of [doomscrolling](https://en.wikipedia.org/wiki/Doomscrolling) leaves you more tired than before.
 
-Positive entertainment is different. Books, manga, webtoons, movies, good YouTube videos, art and music leave you with something, like a story or an idea.
+Positive entertainment is different. Books, movies, sport, art and music leave you with something, like energy, a story or an idea.
 
 Even video games count, as long as they are great ones. Not the games designed to keep you hooked, but paid games made by people who care.
 
