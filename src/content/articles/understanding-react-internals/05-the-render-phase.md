@@ -147,12 +147,16 @@ This is called [double buffering](https://en.wikipedia.org/wiki/Multiple_bufferi
 
 ## The work loop
 
-So how does React walk this tree? With a loop calling `performUnitOfWork` on one fiber at a time. Each fiber goes through two steps:
+So how does React walk this tree?
+
+It uses a loop calling `performUnitOfWork` on one fiber at a time.
+
+Each fiber goes through two steps.
 
 - **`beginWork`, on the way down:** React calls your component, or reads the element's props, and compares the children it gets with the previous ones. It returns the first child, and the loop moves there.
 - **`completeWork`, on the way up:** once a fiber has no more children to visit, React prepares its DOM node in memory, and bubbles its `flags` up to the parent. Then it moves to the sibling, or back to the parent.
 
-For this tree:
+For this tree.
 
 ```jsx
 <App>
@@ -164,7 +168,7 @@ For this tree:
 </App>
 ```
 
-The walk looks like this:
+The walk looks like this.
 
 ```text
 begin    App
@@ -179,17 +183,29 @@ complete   List
 complete App           done
 ```
 
-Each line is one unit of work. Between any two lines, React can stop.
+Each line is one unit of work.
 
-The comparison happening in `beginWork` is called reconciliation, and that's where `react-reconciler` gets its name. It follows simple rules:
+Between any two lines, React can stop.
+
+The comparison happening in `beginWork` is called reconciliation, and that's where `react-reconciler` gets its name.
+
+It follows simple rules.
 
 - **Same type at the same position:** React keeps the fiber and updates its props. The DOM node and the state are preserved.
 - **Different type:** React throws away the old fiber and everything below it, state included, and creates new ones. Going from `<div>` to `<section>` resets the whole subtree.
 - **In a list:** React matches children by `key`. Without keys, it matches them by position, so inserting an item at the top makes every item look changed. That's why `key={index}` gives you weird bugs when the list is reordered.
 
-Remember, nothing touches the screen here. The DOM nodes prepared in `completeWork` are not inserted yet, and the changes are only written down as `flags`. Applying them is the commit phase's job.
+Remember, nothing touches the screen here.
 
-So what do flags look like? They're bits: each flag is one position in a binary number, set to 1 when it applies. They're defined in `ReactFiberFlags.js`:
+The DOM nodes prepared in `completeWork` are not inserted yet, and the changes are only written down as `flags`.
+
+Applying them is the commit phase's job.
+
+So what do flags look like?
+
+They're bits. Each flag is one position in a binary number, set to 1 when it applies.
+
+They're defined in `ReactFiberFlags.js`.
 
 ```js
 export const NoFlags = /*       */ 0b0000000000000000000000000000000;
@@ -200,7 +216,11 @@ export const Ref = /*           */ 0b0000000000000000000001000000000; // attach 
 export const Passive = /*       */ 0b0000000000000000000100000000000; // run a useEffect
 ```
 
-Take our `<List>` from above. Say a click adds a third item and changes the text of the first one. After the render phase, the fibers carry these flags:
+Take our `<List>` from above.
+
+Say a click adds a third item and changes the text of the first one.
+
+After the render phase, the fibers carry these flags.
 
 ```js
 item1Text.flags = Update; // the text fiber inside the first Item: new text
@@ -209,14 +229,20 @@ Item3.flags = Placement; // a new Item: its nodes must be inserted
 
 A fiber can have several flags at once. An item that changed and has a `useEffect` gets `Update | Passive`.
 
-And remember `completeWork` bubbling flags up? Each parent merges its children's flags into its `subtreeFlags`:
+And remember `completeWork` bubbling flags up?
+
+Each parent merges its children's flags into its `subtreeFlags`.
 
 ```js
 subtreeFlags |= child.subtreeFlags;
 subtreeFlags |= child.flags;
 ```
 
-So `List.subtreeFlags` contains `Update | Placement`, and so does `App.subtreeFlags`. The `Header` has none. During the commit, React will check `subtreeFlags` and skip the whole `Header` branch, because there's nothing to do in it.
+So `List.subtreeFlags` contains `Update | Placement`, and so does `App.subtreeFlags`.
+
+The `Header` has none.
+
+During the commit, React will check `subtreeFlags` and skip the whole `Header` branch, because there's nothing to do in it.
 
 ## Lanes
 
