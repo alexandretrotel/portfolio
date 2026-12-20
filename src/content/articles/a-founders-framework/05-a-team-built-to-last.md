@@ -76,13 +76,13 @@ If you can't, and find yourself working more and more, it means one of two thing
 - **You can't see the real problem.** A tired founder needs more hours to produce what a rested one would with better priorities and more focus. You are working more to make up for working worse, and you are too tired to notice.
 - **The bar is too high for you right now.** You are not yet good enough to reach it at a healthy pace. Then lower the bar.
 
-Never try to beat this by pushing harder. Accept it, and adjust.
+Never try to beat this by pushing harder. Accept it, lower your ego and adjust.
 
-Knowing this won't keep you healthy. You need a structure that does it for you.
+However, this is not sufficient, you need a structure that does it for you.
 
-One solution worth trying is an hours model close to a salaried job, with a start and an end to the day. A bounded schedule protects sleep and sports by default, and forces you to work better, not more.
+One solution worth trying is an hours model close to a salaried job, with a start and an end to the day.
 
-There is no point in being wealthy or building a great company if you lose your health, or die young, on the way.
+A bounded schedule protects sleep and sports by default, and forces you to work better, not more.
 
 Keep learning, too. It can feel like time taken away from the company, but it makes you better every day.
 
@@ -90,7 +90,7 @@ It helps you rethink your priorities in business and in life, and it compounds: 
 
 [Warren Buffett](https://en.wikipedia.org/wiki/Warren_Buffett) spends most of his day reading. Bill Gates disappears twice a year for Think Weeks, alone with a pile of books.
 
-Finally, rest. Most of what people call rest is not rest. An hour of [doomscrolling](https://en.wikipedia.org/wiki/Doomscrolling) leaves you more tired than before.
+Finally, rest. But, do it productively. An hour of [doomscrolling](https://en.wikipedia.org/wiki/Doomscrolling) leaves you more tired than before.
 
 Positive entertainment is different. Books, manga, webtoons, movies, good YouTube videos, art and music leave you with something, like a story or an idea.
 
