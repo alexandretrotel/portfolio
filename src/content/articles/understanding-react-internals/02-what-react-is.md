@@ -74,7 +74,7 @@ Each of these calls returns a plain object, a React element:
 
 So a component is just a function that returns a description of what the UI should look like.
 
-Even the `$$typeof` field has a reason. Remember, a symbol can't be written in JSON, so if someone injects JSON into your app, it can't pretend to be a React element.
+Since a symbol can't be written in JSON, if someone injects JSON into your app, it can't pretend to be a React element, this is why `$$typeof` is a `Symbol`.
 
 ## The `react` package is almost empty
 
