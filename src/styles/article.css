@@ -10,6 +10,11 @@ article > .intro {
   margin-bottom: 1.5rem;
 }
 
+article > .intro h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
 article h2 {
   margin-top: 2.25rem;
   font-weight: 560;
