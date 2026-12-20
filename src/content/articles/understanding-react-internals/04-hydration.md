@@ -204,11 +204,13 @@ The whole page is still one tree. Only the client code costs you JavaScript, but
 
 ## Islands, a different approach
 
-Not every framework works like this. Some use islands.
+Not every framework works like this. Some use [islands](https://docs.astro.build/en/concepts/islands/).
 
-The page is static HTML, a sea, and only a few interactive parts, the islands, get JavaScript. Each island hydrates on its own, and the rest of the page never does.
+The page is static HTML, a sea, and only a few interactive parts, the islands, get JavaScript.
 
-[Astro](https://astro.build) is the best known example. This portfolio is built with it, by the way. Here's what a page looks like:
+Each island hydrates on its own, and the rest of the page never does.
+
+[Astro](https://astro.build) is the best known example.
 
 ```astro
 ---
@@ -221,7 +223,11 @@ import Header from "../components/Header.astro";
 <Counter client:visible />
 ```
 
-Everything renders to HTML on the server. But only `Counter` ships JavaScript, because it has a `client:` directive. Astro wraps it in an `<astro-island>` element, which loads React and hydrates this one component when it becomes visible.
+Everything renders to HTML on the server.
+
+But only `Counter` ships JavaScript, because it has a `client:` directive.
+
+Astro wraps it in an `<astro-island>` element, which loads React and hydrates this one component when it becomes visible.
 
 You choose when each island wakes up:
 
@@ -234,7 +240,11 @@ So what's the difference with React?
 - **In Astro,** each island is its own small React root. Islands don't share a tree, so they can't share context or state without extra work. But everything outside them costs zero JavaScript and is never hydrated.
 - **In React with Server Components,** the page is one big tree. Context, state and navigation flow through everything. But React walks the whole tree during hydration, and every client component runs again.
 
-Neither is better. Islands shine for content sites, like this one. One tree shines for apps where everything talks to everything.
+Neither is better.
+
+Islands shine for content sites, like the one you're on :)
+
+One tree shines for apps where everything talks to everything.
 
 ## Events
 
