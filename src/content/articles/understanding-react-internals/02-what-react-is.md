@@ -10,7 +10,9 @@ React code is usually written in JSX, a syntax extension to JavaScript. Under th
 
 JSX is not JavaScript. Browsers can't read it. It was created by Facebook alongside React, and TypeScript added support for it later with `.tsx` files.
 
-So before your code runs, a compiler like TypeScript, Babel, esbuild or SWC rewrites it. React itself never sees JSX.
+So before your code runs, a compiler like TypeScript, Babel, esbuild or SWC rewrites it.
+
+React itself never sees JSX.
 
 When you write this:
 
