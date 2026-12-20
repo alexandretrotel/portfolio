@@ -50,9 +50,13 @@ This is one of the main reasons Server Components exist, their code never runs a
 
 ## Progressive enhancement
 
-But some things can work before hydration. This is called progressive enhancement: the page works with HTML alone, and JavaScript makes it better.
+But some things can work before hydration.
 
-Forms are the best example. Take a form with a Server Action:
+This is called [progressive enhancement](https://en.wikipedia.org/wiki/Progressive_enhancement).
+
+The page works with HTML alone, and JavaScript makes it better.
+
+Forms are the best example.
 
 ```jsx
 async function addToCart(formData) {
@@ -70,7 +74,7 @@ export function AddToCart({ productId }) {
 }
 ```
 
-Fizz renders it as a real HTML form, with a hidden field telling the server which action to run:
+Fizz renders it as a real HTML form, with a hidden field telling the server which action to run.
 
 ```html
 <form action="" method="POST" enctype="multipart/form-data">
@@ -80,11 +84,21 @@ Fizz renders it as a real HTML form, with a hidden field telling the server whic
 </form>
 ```
 
-I simplified the attributes, but you get the idea. Click the button before React has loaded, and the browser does what browsers have done since the 90s. It submits the form, the server runs the action, and sends back a new page.
+I simplified the attributes, but you get the idea.
 
-Once hydrated, React takes over the same form. No full reload anymore, and you get the pending states.
+Click the button before React has loaded, and the browser does what browsers have done since the 90s.
 
-One detail I love: what if the action is a client function, not a Server Action? A plain function can't work without JavaScript. So Fizz renders the form with this action:
+It submits the form, the server runs the action, and sends back a new page.
+
+Once hydrated, React takes over the same form.
+
+No full reload anymore, and you get the pending states.
+
+But, what if the action is a client function, not a Server Action?
+
+A plain function can't work without JavaScript.
+
+So Fizz renders the form with this action.
 
 ```html
 <form
@@ -92,7 +106,9 @@ One detail I love: what if the action is a client function, not a Server Action?
 ></form>
 ```
 
-And it inlines a small script, `listenToFormSubmissionsForReplaying()`, that listens to every submit on the page. If the user submits one of these forms before React has loaded, the script stops it, saves the form data, and pushes it into a queue:
+And it inlines a small script, `listenToFormSubmissionsForReplaying()`, that listens to every submit on the page.
+
+If the user submits one of these forms before React has loaded, the script stops it, saves the form data, and pushes it into a queue.
 
 ```js
 addEventListener("submit", (event) => {
@@ -104,7 +120,9 @@ addEventListener("submit", (event) => {
 });
 ```
 
-When React hydrates, it replays the queue in order. The user clicked too early, and nothing was lost.
+When React hydrates, it replays the queue in order.
+
+The user clicked too early, and nothing was lost.
 
 ## How hydration works
 
