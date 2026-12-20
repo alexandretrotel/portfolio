@@ -246,9 +246,15 @@ During the commit, React will check `subtreeFlags` and skip the whole `Header` b
 
 ## Lanes
 
-Now, priorities. Not every update is equally urgent. A key press must show up now, while filtering a list of 10,000 items can wait a few milliseconds.
+Now, let's talk about priorities.
 
-React represents priorities with lanes. Like flags, a lane is a single bit in a 31-bit number:
+Not every update is equally urgent.
+
+A key press must show up now, while filtering a list of 10,000 items can wait a few milliseconds.
+
+React represents priorities with lanes.
+
+Like flags, a lane is a single bit in a 31-bit number.
 
 ```js
 export const SyncLane = /*            */ 0b0000000000000000000000000000010;
@@ -259,7 +265,9 @@ export const IdleLane = /*            */ 0b0010000000000000000000000000000;
 export const OffscreenLane = /*       */ 0b0100000000000000000000000000000;
 ```
 
-The further right the bit, the more urgent the lane. Here are the main ones:
+The further right the bit, the more urgent the lane.
+
+Here are the main ones.
 
 - **`SyncLane`:** discrete events, like a `click`, a `keydown` or a `submit`.
 - **`InputContinuousLane`:** continuous events, like `mousemove` or `scroll`.
@@ -268,7 +276,9 @@ The further right the bit, the more urgent the lane. Here are the main ones:
 - **Retry lanes:** Suspense boundaries trying again after a promise resolves.
 - **`IdleLane` and `OffscreenLane`:** work nobody is waiting for, like hidden content.
 
-How does React know which lane to use? From the event that's running. `react-dom` maps each DOM event to a priority, and these priorities are literally lanes:
+React know which lane to use from the event that's running.
+
+`react-dom` maps each DOM event to a priority, and these priorities are lanes.
 
 ```js
 export const DiscreteEventPriority = SyncLane;
@@ -276,9 +286,13 @@ export const ContinuousEventPriority = InputContinuousLane;
 export const DefaultEventPriority = DefaultLane;
 ```
 
-So a `setState` in an `onClick` gets `SyncLane`. The same `setState` inside `startTransition` gets a transition lane.
+So a `setState` in an `onClick` gets `SyncLane`.
 
-Why bits? Because a set of lanes is just a number, and bit operations are extremely cheap. Merging two sets is `a | b`. Checking if a set contains a lane is `(set & lane) !== 0`. And finding the most urgent lane in a set is one line:
+The same `setState` inside `startTransition` gets a transition lane.
+
+We use bits for lanes because a set of lanes is just a number, and bit operations are extremely cheap.
+
+Merging two sets is `a | b`. Checking if a set contains a lane is `(set & lane) !== 0`. And finding the most urgent lane in a set is one line.
 
 ```js
 export function getHighestPriorityLane(lanes) {
@@ -286,7 +300,11 @@ export function getHighestPriorityLane(lanes) {
 }
 ```
 
-That trick keeps only the rightmost bit, which is the most urgent lane. Each fiber has its `lanes`, and its `childLanes` for the work below it. So React can skip a whole branch of the tree with one check, if nothing in it matches the lanes being rendered.
+That trick keeps only the rightmost bit, which is the most urgent lane.
+
+Each fiber has its `lanes`, and its `childLanes` for the work below it.
+
+So React can skip a whole branch of the tree with one check, if nothing in it matches the lanes being rendered.
 
 ## Concurrency and the scheduler
 
