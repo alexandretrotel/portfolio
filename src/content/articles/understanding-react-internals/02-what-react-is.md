@@ -55,11 +55,9 @@ Symbol.for("a") === Symbol.for("a"); // true
 
 React uses it so that two copies of React loaded on the same page, by two different bundles for example, still recognize each other's fragments and elements.
 
-Symbols have another property that will matter soon. They can't be written in JSON.
+Symbols have another property that will matter soon: they can't be written in JSON. `JSON.stringify` simply drops them.
 
-Indeed, `JSON.stringify` simply drops them.
-
-## Components are objects
+## Components return descriptions
 
 Each of these calls returns a plain object, a React element:
 
@@ -74,7 +72,7 @@ Each of these calls returns a plain object, a React element:
 
 So a component is just a function that returns a description of what the UI should look like.
 
-Since a symbol can't be written in JSON, if someone injects JSON into your app, it can't pretend to be a React element, this is why `$$typeof` is a `Symbol`.
+Even the `$$typeof` field has a reason. Remember, a symbol can't be written in JSON, so if someone injects JSON into your app, it can't pretend to be a React element.
 
 ## The `react` package is almost empty
 
