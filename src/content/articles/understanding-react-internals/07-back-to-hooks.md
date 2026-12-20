@@ -235,7 +235,9 @@ Default to `useEffect`, and reach for `useLayoutEffect` only when you need to me
 
 `useTransition` and `useDeferredValue` are lanes, exposed to you.
 
-By default, an update in an event gets an urgent lane and renders synchronously. `startTransition` gives it a transition lane instead: the render yields every 5ms, and it's thrown away when something more urgent arrives.
+By default, an update in an event gets an urgent lane and renders synchronously.
+
+`startTransition` gives it a transition lane instead, the render yields every 5ms, and it's thrown away when something more urgent arrives.
 
 ```jsx
 const [isPending, startTransition] = useTransition();
@@ -245,14 +247,18 @@ const [isPending, startTransition] = useTransition();
 </button>;
 ```
 
-While it renders, `isPending` is `true` and the old tab stays on screen. `useDeferredValue` does the same for a value you don't control, like a prop:
+While it renders, `isPending` is `true` and the old tab stays on screen.
+
+`useDeferredValue` does the same for a value you don't control, like a prop.
 
 ```jsx
 const deferredQuery = useDeferredValue(query);
 return <HugeList filter={deferredQuery} />;
 ```
 
-Use them when an update triggers an expensive render, but never for the urgent update itself. An input's own value must stay a normal update, or typing would lag.
+Use them when an update triggers an expensive render, but never for the urgent update itself.
+
+An input's own value must stay a normal update, or typing would lag.
 
 ## Async and forms
 
