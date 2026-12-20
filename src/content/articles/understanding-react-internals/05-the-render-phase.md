@@ -4,7 +4,9 @@ title: The render phase
 
 ## What triggers a render
 
-A render never starts by itself. Something has to ask for it. In practice, there are five triggers:
+A render never starts by itself. Something has to ask for it.
+
+In practice, there are five triggers.
 
 - **A state update:** you call `setState`, or `dispatch` from `useReducer`.
 - **A parent re-renders:** when a component renders, all its children render too.
@@ -12,7 +14,9 @@ A render never starts by itself. Something has to ask for it. In practice, there
 - **An external store changes:** a store you subscribed to with `useSyncExternalStore` tells React its value is different.
 - **A Suspense retry:** a promise that suspended resolves, and React tries again.
 
-The second one is where most people get it wrong, me included for a long time. A component doesn't re-render because its props changed. It re-renders because its parent re-rendered, even if the props are exactly the same.
+The second one is where most people get it wrong.
+
+A component doesn't re-render because its props changed. It re-renders because its parent re-rendered, even if the props are exactly the same.
 
 ```jsx
 function Parent() {
@@ -26,13 +30,15 @@ function Parent() {
 }
 ```
 
-So when does React skip work? In a few cases:
+So when does React skip work? In a few cases.
 
-- **Same state:** if you set the state to the value it already has, React compares them with `Object.is` and bails out early. The source even calls it the "fast path".
-- **Same props object:** when a fiber gets the exact same props object as last time, and nothing else changed, React skips it. The check in `beginWork` is literally `oldProps !== newProps`, a comparison by reference, not by content.
+- **Same state:** if you set the state to the value it already has, React compares them with `Object.is` and bails out early. The source calls it the "fast path".
+- **Same props object:** when a fiber gets the exact same props object as last time, and nothing else changed, React skips it. The check in `beginWork` is `oldProps !== newProps`, a comparison by reference, not by content.
 - **`memo`:** wraps a component so React compares each prop with `Object.is`, instead of the whole props object.
 
-The second case explains a trick you may have seen. Pass components as `children`, and they don't re-render when the wrapper's state changes:
+The second case explains a trick you may have seen.
+
+Pass components as `children`, and they don't re-render when the wrapper's state changes.
 
 ```jsx
 function Wrapper({ children }) {
@@ -45,13 +51,29 @@ function Wrapper({ children }) {
 }
 ```
 
-`children` were created by the component above `Wrapper`, which didn't re-render. So they are the same objects, and React skips them.
+`children` were created by the component above `Wrapper`, which didn't re-render.
 
-Context follows the same logic. When a provider renders with a new `value`, React compares it with the previous one using `Object.is`. A new object, even with the same content, is a new value. That's why `value={{ user }}` re-renders every consumer each time the provider renders.
+So they are the same objects, and React skips them.
 
-Note that the [React Compiler](https://react.dev/learn/react-compiler) now automates a lot of this. It adds the memoization for you at build time. But knowing why it's needed is what lets you understand what the compiler does.
+Context follows the same logic.
 
-Last thing: calling `setState` doesn't render right away. React stores the update in a queue on the fiber, and schedules one render for all the updates made in the same event. This is called batching. Three `setState` calls in a click handler give you one render, not three.
+When a provider renders with a new `value`, React compares it with the previous one using `Object.is`.
+
+A new object, even with the same content, is a new value.
+
+That's why `value={{ user }}` re-renders every consumer each time the provider renders.
+
+Note that the [React Compiler](https://react.dev/learn/react-compiler) now automates a lot of this.
+
+It adds the memoization for you at build time.
+
+But knowing why it's needed is what lets you understand what the compiler does.
+
+Last thing, calling `setState` doesn't render right away.
+
+React stores the update in a queue on the fiber, and schedules one render for all the updates made in the same event. This is called batching.
+
+Three `setState` calls in a click handler give you one render, not three.
 
 ## Fibers
 
