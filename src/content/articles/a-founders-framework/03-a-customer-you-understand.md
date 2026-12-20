@@ -44,6 +44,11 @@ If you lose access after the first round, you end up guessing, and guessing is h
 
 So before you commit, ask yourself whether you will still be able to talk to these people in six months, ideally every week.
 
-The ideal market gives an ongoing loop: problem, hypothesis, interview, new hypothesis, experiment, feedback, iteration.
+The ideal market gives an ongoing loop:
+
+<picture>
+  <source srcset="/diagrams/a-founders-framework/03-a-customer-you-understand-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/a-founders-framework/03-a-customer-you-understand-1.svg" alt="A loop from problem to hypothesis, interview, new hypothesis, experiment, feedback and iteration, then back to hypothesis" />
+</picture>
 
 The opposite is building, launching, hoping users show up, and only then trying to understand them.
