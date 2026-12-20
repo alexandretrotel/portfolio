@@ -95,9 +95,9 @@ With classic SSR, every component's JS still ships, because the browser needs it
 
 ## Streaming with Suspense
 
-Now, the part I find the most elegant. Let's follow a page step by step, from the server to the screen.
+Now, let's talk about streaming and the role of `Suspense`.
 
-Here's our example. A shop page, with reviews that take a while to load:
+I'll explain the code below.
 
 ```jsx
 export default function Page() {
@@ -125,7 +125,11 @@ async function Reviews() {
 
 ### Step 1: the shell
 
-Fizz renders `Page`. When it reaches `Reviews`, the data isn't there yet. Instead of waiting, it renders the fallback and writes this:
+Fizz renders `Page`.
+
+When it reaches `Reviews`, the data isn't there yet.
+
+So, instead of waiting, it renders the fallback and writes this.
 
 ```html
 <main>
@@ -136,20 +140,26 @@ Fizz renders `Page`. When it reaches `Reviews`, the data isn't there yet. Instea
 </main>
 ```
 
-I added line breaks for readability, the real output is one line. Let's read it piece by piece:
+I added line breaks for readability, the real output is one line.
 
 - **`<!--$?-->`:** an HTML comment marking the start of the boundary. `$?` means "pending, the content will come later."
 - **`<template id="B:0">`:** an invisible bookmark. Comments can't have an `id`, so `document.getElementById` can't find them. The template gives the spot an address, and the comment is always right before it.
 - **`<p>Loading reviews...</p>`:** the fallback, a normal piece of HTML.
 - **`<!--/$-->`:** the end of the boundary.
 
-This part of the page is called the shell, and it's sent right away. But the HTTP response is not over. The connection stays open while the server keeps working.
+This part of the page is called the shell, and it's sent right away.
 
-That's possible because browsers parse HTML as it arrives. They don't wait for the whole document. So the user already sees the title and the loading message.
+But the HTTP response is not over. The connection stays open while the server keeps working.
+
+That's possible because browsers parse HTML as it arrives.
+
+They don't wait for the whole document so the user already sees the title and the loading message.
 
 ### Step 2: the content arrives
 
-Two seconds later, the reviews are ready. Fizz renders them and writes a new chunk at the end of the same response:
+Two seconds later, the reviews are ready.
+
+Fizz renders them and writes a new chunk at the end of the same response.
 
 ```html
 <div hidden id="S:0">
@@ -165,11 +175,15 @@ Two seconds later, the reviews are ready. Fizz renders them and writes a new chu
 - **`<div hidden id="S:0">`:** the real content, rendered at the bottom of the page. `hidden` keeps it invisible, so the user doesn't see it appear in the wrong place.
 - **`$RC("B:0","S:0")`:** "complete boundary `B:0` with the content in `S:0`."
 
-The first time it's needed, the script also contains the definition of `$RC` itself. React tracks what it already sent, so the next boundaries only get the one-line call.
+The first time it's needed, the script also contains the definition of `$RC` itself.
+
+React tracks what it already sent, so the next boundaries only get the one-line call.
 
 ### Step 3: `$RC` queues the swap
 
-`$RC` doesn't swap anything right away. Simplified, here's what it does:
+`$RC` doesn't swap anything right away.
+
+Simplified, here's what it does.
 
 ```js
 function completeBoundary(boundaryId, contentId) {
@@ -185,13 +199,21 @@ function completeBoundary(boundaryId, contentId) {
 }
 ```
 
-Why wait? Imagine ten boundaries resolving 50ms apart. Swapping each one immediately would make the page jump ten times. So React groups them, and reveals them together, at most every 300ms (`FALLBACK_THROTTLE_MS`).
+Why do we wait `300ms`?
 
-There's even a funny detail in the source. If that delay would make you miss a 2.5 second [LCP](https://web.dev/articles/lcp), React shortens it. The constant is literally called `TARGET_VANITY_METRIC`.
+Imagine ten boundaries resolving 50ms apart.
+
+Swapping each one immediately would make the page jump ten times.
+
+So React groups them, and reveals them together, at most every 300ms (`FALLBACK_THROTTLE_MS`).
+
+More specifically, if that delay would make you miss a 2.5 second [LCP](https://web.dev/articles/lcp), React shortens it.
+
+By the way, I find it funny because the constant is literally called `TARGET_VANITY_METRIC`.
 
 ### Step 4: `$RV` swaps the content
 
-When the timer fires, `$RV` reveals every boundary in the batch. Simplified again:
+When the timer fires, `$RV` reveals every boundary in the batch.
 
 ```js
 function revealCompletedBoundaries(batch) {
@@ -224,7 +246,9 @@ function revealCompletedBoundaries(batch) {
 }
 ```
 
-The real version also handles boundaries nested inside the fallback, but that's the idea. After the swap, the page looks like this:
+The real version also handles boundaries nested inside the fallback.
+
+After the swap, the page looks like this.
 
 ```html
 <main>
@@ -237,31 +261,37 @@ The real version also handles boundaries nested inside the fallback, but that's 
 </main>
 ```
 
-The fallback is gone, the reviews are in place, and the comments are still there. React will need them later, as we'll see.
+The fallback is gone, the reviews are in place, and the comments are still there because React will ned them later.
 
 ### The comment protocol
 
-To sum up, the comments are a small protocol between the server and the browser:
+To sum up, the comments are a small protocol between the server and the browser.
 
 - **`<!--$?-->`:** pending, the content will stream later.
 - **`<!--$~-->`:** queued, the content arrived and is waiting to be revealed.
 - **`<!--$-->`:** completed.
 - **`<!--$!-->`:** the server failed to render it, the client will render it instead.
 
-There are a few variants I skipped. For example, when the new content needs a stylesheet, React uses `$RR` instead of `$RC`, and waits for the CSS to load before revealing it, so the user never sees unstyled content.
+There are a few variants I skipped.
+
+For example, when the new content needs a stylesheet, React uses `$RR` instead of `$RC`, and waits for the CSS to load before revealing it, so the user never sees unstyled content.
 
 ### Before React even loads
 
-Everything we just saw happens before React's JavaScript has loaded. `$RC` and `$RV` are a few lines of plain DOM code, inlined in the HTML.
+Everything we just saw happens before React's JavaScript has loaded.
+
+`$RC` and `$RV` are a few lines of plain DOM code, inlined in the HTML.
 
 So the user sees the reviews, even if your bundle is still downloading.
 
-And what if React is already hydrating, and waiting for this boundary? Then React leaves a callback on the comment node, called `_reactRetry`. When `$RV` reveals the boundary, it calls it on the next frame:
+But what if React is already hydrating, and waiting for this boundary?
+
+Then React leaves a callback on the comment node, called `_reactRetry`.
+
+When `$RV` reveals the boundary, it calls it on the next frame.
 
 ```js
 if (comment._reactRetry) {
   requestAnimationFrame(comment._reactRetry);
 }
 ```
-
-That's where the server hands over to the browser, and where the next chapter starts.
