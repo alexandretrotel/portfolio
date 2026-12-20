@@ -28,9 +28,11 @@ A small lake can still be worth fishing if it is filling up fast, flows into a m
 
 ## The market must grow
 
-Look for a market where the underlying need is becoming more important. That can come from new technology, new regulation, demographic shifts, new behaviors, or people willing to pay more for any reason.
+Look for a market where the underlying need is becoming more important.
 
-But you should be able to answer this question and justify it:
+That can come from new technology, new regulation, demographic shifts, new behaviors, or people willing to pay more for any reason.
+
+In any case, you should be able to answer this question and provide evidence.
 
 > Why is this problem going to become more important over the next 5 to 10 years?
 
