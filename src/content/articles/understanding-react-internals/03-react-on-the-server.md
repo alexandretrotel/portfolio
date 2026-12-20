@@ -4,7 +4,9 @@ title: React on the server
 
 ## A short history
 
-React has rendered on the server for a long time. `renderToString` was there in the early versions, around 2013.
+React has rendered on the server for a long time.
+
+Indeed, `renderToString` was there in the early versions, around 2013.
 
 But it was limited. It built the whole page as one string, so the slowest piece of data blocked everything. Nothing was sent until everything was ready.
 
