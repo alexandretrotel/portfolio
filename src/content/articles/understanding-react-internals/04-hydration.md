@@ -318,7 +318,9 @@ In React, these priorities are called lanes.
 
 ## Hydration mismatches
 
-Hydration only works if the client renders exactly what the server rendered. When it doesn't, you get a hydration mismatch.
+Hydration only works if the client renders exactly what the server rendered.
+
+When it doesn't, you get a [hydration mismatch](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors).
 
 React's error message is a good list of the usual causes. Straight from the source, a mismatch can happen if a client component used:
 
