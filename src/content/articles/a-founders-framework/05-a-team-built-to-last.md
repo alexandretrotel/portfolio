@@ -78,7 +78,7 @@ If you can't, and find yourself working more and more, it means one of two thing
 
 Never try to beat this by pushing harder. Accept it, lower your ego and adjust.
 
-However, this is not sufficient: you need a structure that does it for you.
+However, this is not sufficient. You need a structure that does it for you.
 
 One solution worth trying is an hours model close to a salaried job, with a start and an end to the day.
 
