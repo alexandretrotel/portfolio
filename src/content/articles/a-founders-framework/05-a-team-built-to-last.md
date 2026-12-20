@@ -84,9 +84,7 @@ One solution worth trying is an hours model close to a salaried job, with a star
 
 A bounded schedule protects sleep and sports by default, and forces you to work better, not more.
 
-Keep learning, too. It can feel like time taken away from the company, but it makes you better every day.
-
-It helps you rethink your priorities in business and in life, and it compounds: over the years, it's what lets you work less.
+Keep learning, too. The daily rush makes it easy to forget, but learning compounds over the years. A better founder builds a better company.
 
 [Warren Buffett](https://en.wikipedia.org/wiki/Warren_Buffett) spends most of his day reading. Bill Gates disappears twice a year for Think Weeks, alone with a pile of books.
 
