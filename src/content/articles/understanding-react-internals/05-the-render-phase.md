@@ -376,7 +376,9 @@ Work that never gets to run is called starvation, and expiration prevents it.
 
 ## Interruptions
 
-Let's see an interruption in action. A search input filtering a huge list:
+Let's see an interruption in action.
+
+A search input filtering a huge list.
 
 ```jsx
 function Search() {
@@ -399,7 +401,7 @@ function Search() {
 }
 ```
 
-The user types "r", then "re" quickly. Here's what happens:
+The user types "r", then "re" quickly.
 
 1. The "r" key press updates `query` with `SyncLane`. React renders it right away, synchronously, and the input shows "r".
 2. The transition for `filter = "r"` starts, in the concurrent loop. React walks `HugeList`, 5ms at a time.
@@ -410,7 +412,7 @@ The user types "r", then "re" quickly. Here's what happens:
 
 The input never lags, because the list never blocks it.
 
-`useDeferredValue` does the same for a value instead of an update:
+`useDeferredValue` does the same for a value instead of an update.
 
 ```jsx
 const deferredFilter = useDeferredValue(query);
@@ -419,15 +421,25 @@ return <HugeList filter={deferredFilter} />;
 
 React first renders with the old value, then renders again in the background, on a lower priority lane, with the new one.
 
-Now you see why chapter I said components must be pure. In step 4, React called your components for "r", then threw the result away. If those calls had side effects, like sending an analytics event or mutating a variable, they would have happened for a render that never reached the screen.
+Now you understand why components must be pure.
+
+In step 4, React called your components for "r", then threw the result away.
+
+If those calls had side effects, like sending an analytics event or mutating a variable, they would have happened for a render that never reached the screen.
 
 ## Suspense during render
 
-One last thing can stop a render: a component that isn't ready.
+One last thing can stop a render, a component that isn't ready.
 
-When a component calls `use(promise)` and the promise is still pending, `use` throws a special value, `SuspenseException`. It's not a real error. It's React's way to stop rendering that component immediately.
+When a component calls `use(promise)` and the promise is still pending, `use` throws a special value, `SuspenseException`.
 
-React catches it, goes up the tree to the nearest `<Suspense>` boundary, and renders its fallback instead. Then it attaches a listener to the promise. When it resolves, React schedules a render on a retry lane, and this time `use` returns the value.
+It's not a real error. It's React's way to stop rendering that component immediately.
+
+React catches it, goes up the tree to the nearest `<Suspense>` boundary, and renders its fallback instead.
+
+Then it attaches a listener to the promise.
+
+When it resolves, React schedules a render on a retry lane, and this time `use` returns the value.
 
 ```jsx
 function Reviews({ reviewsPromise }) {
@@ -436,4 +448,6 @@ function Reviews({ reviewsPromise }) {
 }
 ```
 
-It's the same idea as Fizz on the server in chapter II. A boundary that isn't ready shows its fallback, and the content takes its place when the data arrives.
+It's the same idea as Fizz on the server.
+
+A boundary that isn't ready shows its fallback, and the content takes its place when the data arrives.
