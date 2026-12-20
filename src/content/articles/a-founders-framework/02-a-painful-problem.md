@@ -13,7 +13,7 @@ This is called a [problem statement](https://en.wikipedia.org/wiki/Problem_state
 
 You may have seen this in your entrepreneurship courses and thought it was bullshit. But what you need is to really understand its job.
 
-The job is simple, it just forces you to name the pain before you picture the solution.
+The job is simple: it just forces you to name the pain before you picture the solution.
 
 Once you name the pain, you know who to talk to and how to tell whether you're on the right track.
 
@@ -23,7 +23,7 @@ To write a good statement, you need five answers about the problem:
 - **How often:** daily, weekly, once a year.
 - **How painful it is:** the cost in time, money or risk.
 - **How they solve it today:** the current workaround.
-- **Why existing solutions fall short:** their limitations such as poor connectivity to other services.
+- **Why existing solutions fall short:** their limitations, such as poor connectivity to other services.
 
 At this stage, your goal is to prove the problem is painful enough that people will change their behavior to solve it.
 

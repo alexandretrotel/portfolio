@@ -6,7 +6,7 @@ Most startups fail because the problem they try to solve isn't painful enough.
 
 In my experience, most founders claim to know that, but very few apply it.
 
-Worse, YOU may be lying to yourself, because you don't even know what you want from your life yet. And, that's okay.
+Worse, YOU may be lying to yourself, because you don't even know what you want from your life yet. And that's okay.
 
 So, if you are about to start a company, use this as a checklist. It can save you the months I've spent building before validating.
 
@@ -20,7 +20,7 @@ Each chapter explains one concept from this definition.
 
 A cool technology, an interesting product, a trendy market or an idea that sounds impressive is not a startup.
 
-If you don't agree with this definition, then it means you can either define it better, and your definition is worth sharing. Or you don't really want to build a startup.
+If you don't agree with this definition, then either you can define it better, and your definition is worth sharing, or you don't really want to build a startup.
 
 You may want something else, and that's fine.
 
