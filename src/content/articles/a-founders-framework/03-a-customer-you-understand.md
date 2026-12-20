@@ -44,6 +44,6 @@ If you lose access after the first round, you end up guessing, and guessing is h
 
 So before you commit, ask yourself whether you will still be able to talk to these people in six months, ideally every week.
 
-The ideal market gives an ongoing loop: hypothesis, interview, experiment and feedback.
+The ideal market gives an ongoing loop of hypothesis, interview, experiment and feedback.
 
 The opposite is building, launching, hoping users show up, and only then trying to understand them.

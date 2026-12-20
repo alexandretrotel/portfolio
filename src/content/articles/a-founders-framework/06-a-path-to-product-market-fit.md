@@ -46,7 +46,7 @@ To convince you, take a look at Tesla. Elon Musk [told employees](https://www.in
 
 At Stripe, the Collison brothers didn't wait for a sales team. When someone agreed to try Stripe, they would say "Right then, give me your laptop" and [set it up themselves](https://paulgraham.com/ds.html).
 
-Everyone should help, not only engineers. The CTO joins sales calls, the CEO answers support tickets, and nobody says "that's not my job." Put your ego aside: the company needs the problem solved, whatever your title.
+Everyone should help, not only engineers. The CTO joins sales calls, the CEO answers support tickets, and nobody says "that's not my job." Put your ego aside. The company needs the problem solved, whatever your title.
 
 So you may ask, why give titles at all? My reason is that it's mostly cultural and convenient. A title is a shortcut that tells people roughly what you do in one word.
 
