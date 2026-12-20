@@ -322,7 +322,9 @@ Hydration only works if the client renders exactly what the server rendered.
 
 When it doesn't, you get a [hydration mismatch](https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors).
 
-React's error message is a good list of the usual causes. Straight from the source, a mismatch can happen if a client component used:
+React's error message is a good list of the usual causes.
+
+Straight from the source, a mismatch can happen if a client component used.
 
 - a server/client branch like `if (typeof window !== 'undefined')`
 - variable input such as `Date.now()` or `Math.random()`
@@ -332,9 +334,13 @@ React's error message is a good list of the usual causes. Straight from the sour
 
 It can also be a browser extension that changed the HTML before React loaded.
 
-So what does React do? It throws away the server HTML up to the nearest Suspense boundary, or the whole root if there's none, and renders that part from scratch on the client. Your page still works, but you lose the benefit of server rendering there, and the user may see a flash.
+In that case, what does React do?
 
-The fixes depend on the cause:
+It throws away the server HTML up to the nearest Suspense boundary, or the whole root if there's none, and renders that part from scratch on the client.
+
+Your page still works, but you lose the benefit of server rendering there, and the user may see a flash.
+
+The fixes depend on the cause.
 
 - **Browser-only values** (`window`, `localStorage`, screen size): read them in `useEffect`, which never runs on the server. The first render matches, then the effect updates the UI.
 - **External stores:** use `useSyncExternalStore` and give it a `getServerSnapshot`, so the server and the first client render agree.
