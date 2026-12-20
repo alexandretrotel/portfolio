@@ -82,7 +82,7 @@ Choosing between the two is only about readability.
 
 ## Refs don't render
 
-Here's the whole `useRef` on the first render:
+Here's the whole `useRef` on the first render.
 
 ```js
 function mountRef(initialValue) {
@@ -93,11 +93,17 @@ function mountRef(initialValue) {
 }
 ```
 
-A plain object in a slot, returned again on every render. Changing `ref.current` adds nothing to a queue and schedules nothing. React doesn't even know it happened.
+A plain object in a slot, returned again on every render.
 
-So use it for values that don't affect the screen, like a timer id, and for DOM nodes, which React attaches during the layout step of [the commit](/articles/understanding-react-internals/the-commit-phase). Don't read or write it during render, since a render can be thrown away.
+Changing `ref.current` adds nothing to a queue and schedules nothing.
 
-`useState` against `useRef` comes down to one question: should a change update the screen?
+React doesn't even know it happened.
+
+So use it for values that don't affect the screen, like a timer id, and for DOM nodes, which React attaches during the layout step of [the commit](/articles/understanding-react-internals/the-commit-phase).
+
+Don't read or write it during render, since a render can be thrown away.
+
+`useState` against `useRef` comes down to one question. Should a change update the screen?
 
 ## Stable references
 
