@@ -206,9 +206,13 @@ Now we can understand the difference between the two effects for real.
 
 ### `useLayoutEffect` runs before paint
 
-It runs in the layout step of the commit, in the same task as the DOM changes. The browser hasn't painted yet.
+It runs in the layout step of the commit, in the same task as the DOM changes.
 
-So it's the place to measure the DOM and fix things before the user sees them. A tooltip is the classic example:
+The browser hasn't painted yet.
+
+So it's the place to measure the DOM and fix things before the user sees them.
+
+A tooltip is the classic example.
 
 ```jsx
 function Tooltip({ targetRect, children }) {
@@ -228,55 +232,48 @@ function Tooltip({ targetRect, children }) {
 }
 ```
 
-With `useEffect`, the browser could paint the tooltip at `top: 0` first, then move it. The user would see it jump. With `useLayoutEffect`, React measures, updates the state, and renders again synchronously, all before the first paint. The user only sees the final position.
+With `useEffect`, the browser could paint the tooltip at `top: 0` first, then move it. The user would see it jump.
 
-The price: everything in a layout effect delays the paint. Use it only when you need to read the layout, or when a flicker would be visible.
+With `useLayoutEffect`, React measures, updates the state, and renders again synchronously, all before the first paint. The user only sees the final position.
+
+The price is that everything in a layout effect delays the paint.
+
+Use it only when you need to read the layout, or when a flicker would be visible.
 
 ### `useEffect` runs before or after paint
 
-Many people say `useEffect` always runs after the browser paints. The source says otherwise.
+Many people say `useEffect` always runs after the browser paints but it's more nuanced.
 
-In `ReactFiberWorkLoop.js`, there's this comment:
+In `ReactFiberWorkLoop.js`, there's this comment.
 
 > If the passive effects are the result of a discrete render, flush them synchronously at the end of the current task so that the result is immediately observable. Otherwise, we assume that they are not order-dependent and do not need to be observed by external systems, so we can wait until after paint.
 
-So it depends on the lane:
+So it depends on the lane.
 
 - **After a discrete event,** like a click or a key press (`SyncLane`): effects run at the end of the same task, before the browser paints.
-- **After anything else,** like a transition, a `fetch` or a `setTimeout`: effects are scheduled with the scheduler, in a new task. The browser paints first.
+- **After anything else,** like a transition, a `fetch` or a `setTimeout`, effects are scheduled with the scheduler, in a new task. The browser paints first.
 
-Why? Imagine a click that opens a modal, and an effect that focuses its input. If the effect ran after paint, the user could type a letter in the frame between the two, and lose it. Running effects right away makes the result of a click immediately consistent.
+Imagine a click that opens a modal, and an effect that focuses its input.
 
-In practice, the rule doesn't change much for you. `useEffect` is for side effects that don't need to block the screen: fetching, subscribing, logging, syncing with something outside React. Just don't count on the browser having painted when it runs.
+If the effect ran after paint, the user could type a letter in the frame between the two, and lose it.
+
+Running effects right away makes the result of a click immediately consistent.
+
+In practice, the rule doesn't change much for you.
+
+`useEffect` is for side effects that don't need to block the screen.
+
+Just don't count on the browser having painted when it runs.
 
 ### `useInsertionEffect` is for libraries
 
 There's a third effect, and you'll probably never use it directly. `useInsertionEffect` runs during the mutation step, before React changes the DOM, and before any layout effect.
 
-It exists for CSS-in-JS libraries. They need to insert `<style>` tags before any layout effect reads the layout. Otherwise, the browser would compute layout with missing styles, then compute it again once the styles arrive.
+It exists for CSS-in-JS libraries.
 
-## A full timeline
+They need to insert `<style>` tags before any layout effect reads the layout.
 
-Let's put everything together, from a click to the pixels.
-
-### A click
-
-```jsx
-<button onClick={() => setCount(count + 1)}>{count}</button>
-```
-
-1. **The browser runs a task:** the click event. React's root listener catches it, finds the fiber, and calls your `onClick`.
-2. **`setCount` is called.** The update gets `SyncLane`, and React schedules a render in a microtask.
-3. **The event handler ends.** The microtasks run, so React renders synchronously with `workLoopSync`.
-4. **Commit, before mutation:** React reads what it needs from the old DOM.
-5. **Commit, mutation:** `textNode.nodeValue = "1"`.
-6. **The swap:** `root.current = finishedWork`.
-7. **Commit, layout:** refs are attached and `useLayoutEffect` runs.
-8. **Passive effects:** because the render came from a click, `useEffect` runs now, still in the same task.
-9. **The task ends.** The browser renders: style, layout, paint, composite.
-10. **The user sees "1".**
-
-Steps 1 to 8 are all JavaScript, in one task. The screen updates once, at step 9.
+Otherwise, the browser would compute layout with missing styles, then compute it again once the styles arrive.
 
 ### A transition
 
