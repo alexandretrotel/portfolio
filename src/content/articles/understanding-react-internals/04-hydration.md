@@ -126,7 +126,7 @@ The user clicked too early, and nothing was lost.
 
 ## How hydration works
 
-On the client, hydration starts with one call:
+On the client, hydration starts with one call.
 
 ```js
 import { hydrateRoot } from "react-dom/client";
@@ -186,7 +186,7 @@ On the server, `ProductPage` ran once.
 
 It queried the database and returned elements
 
-Those elements, with the product name already filled in, are what the server sent in the RSC payload:
+Those elements, with the product name already filled in, are what the server sent in the RSC payload.
 
 ```text
 1:I["./AddToCart.js",["client-chunk"],"AddToCart"]
@@ -229,7 +229,7 @@ But only `Counter` ships JavaScript, because it has a `client:` directive.
 
 Astro wraps it in an `<astro-island>` element, which loads React and hydrates this one component when it becomes visible.
 
-You choose when each island wakes up:
+You choose when each island wakes up.
 
 - **`client:load`:** as soon as the page loads.
 - **`client:idle`:** when the browser has nothing else to do, using `requestIdleCallback`. React's scheduler doesn't use it, as we saw, but Astro does.

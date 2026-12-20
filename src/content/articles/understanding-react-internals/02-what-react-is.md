@@ -25,13 +25,13 @@ So before your code runs, a compiler like TypeScript, Babel, esbuild or SWC rewr
 
 React itself never sees JSX.
 
-When you write this:
+When you write this.
 
 ```jsx
 <h1 className="title">Hello</h1>
 ```
 
-The compiler turns it into a function call from `react/jsx-runtime`:
+The compiler turns it into a function call from `react/jsx-runtime`.
 
 ```js
 jsx("h1", { className: "title", children: "Hello" });
@@ -48,7 +48,7 @@ There are a few variants of this function.
 
 ## Components return elements
 
-Each of these calls returns a plain object, a React element:
+Each of these calls returns a plain object, a React element.
 
 ```js
 {
@@ -91,7 +91,7 @@ This is why `$$typeof` is a symbol. If someone injects JSON into your app, it ca
 
 ## Hooks go through a dispatcher
 
-Open `useState` in the `react` package, and this is what you find:
+Open `useState` in the `react` package, and this is what you find.
 
 ```js
 export function useState(initialState) {
@@ -130,7 +130,7 @@ Depending on the moment, the dispatcher changes too.
 
 `HooksDispatcherOnUpdate` is used on the next renders, to read the state that already exists.
 
-This simple trick explains two things:
+This simple trick explains two things.
 
 - **Why hooks only work inside components.** Outside of a render, the dispatcher in place is `ContextOnlyDispatcher`, whose `useState` throws the famous "Invalid hook call" error. Call a hook in an event handler or a `setTimeout`, and you hit it.
 - **Why the same component can run in different engines.** Your component never talks to the browser or the server. It only talks to the dispatcher, and whoever is rendering decides what `useState` means.
