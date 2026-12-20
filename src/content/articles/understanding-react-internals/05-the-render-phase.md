@@ -77,9 +77,13 @@ Three `setState` calls in a click handler give you one render, not three.
 
 ## Fibers
 
-We've talked about fibers since chapter I. It's time to define them.
+We already talked about fibers. It's time to define them.
 
-A fiber is a plain JavaScript object. React creates one for each element in your tree: each component, each `<div>`, each piece of text. Here are its most important fields, straight from `FiberNode` in `ReactFiber.js`:
+A fiber is a plain JavaScript object.
+
+React creates one for each element in your tree.
+
+Here are its most important fields, straight from `FiberNode` in `ReactFiber.js`.
 
 ```js
 {
@@ -106,18 +110,40 @@ A fiber is a plain JavaScript object. React creates one for each element in your
 
 Three fields are worth a closer look.
 
-First, `memoizedState`. Your hooks are stored there, as a linked list, in the order you called them. The first `useState` is the first item, the second is the next, and so on. That's why hooks can't be called in a condition or a loop: React finds each hook by its position in the list. Skip one, and every hook after it reads the wrong state.
+1. First, `memoizedState`.
 
-Second, there's no array of children. A fiber points to its first `child`, which points to its `sibling`, and every fiber points back to its parent with `return`. The tree is a linked list.
+Your hooks are stored there, as a linked list, in the order you called them.
 
-Why? Because a linked list can be walked with a simple loop, one fiber at a time. And a loop can stop at any fiber and continue later. A recursive function can't, it has to go all the way down and back up in one go. This is the whole reason fibers exist.
+The first `useState` is the first item, the second is the next, and so on.
 
-Finally, `alternate`. React keeps two trees at the same time:
+That's why hooks can't be called in a condition or a loop.
+
+React finds each hook by its position in the list.
+
+Skip one, and every hook after it reads the wrong state.
+
+2. Second, there's no array of children.
+
+A fiber points to its first `child`, which points to its `sibling`, and every fiber points back to its parent with `return`. The tree is a linked list.
+
+Because a linked list can be walked with a simple loop, one fiber at a time.
+
+And a loop can stop at any fiber and continue later.
+
+A recursive function can't, it has to go all the way down and back up in one go. This is the whole reason fibers exist.
+
+3. Finally, `alternate`.
+
+React keeps two trees at the same time.
 
 - **`current`:** the tree that's on the screen right now.
 - **`workInProgress`:** the tree React is building for the next render.
 
-Each fiber points to its twin with `alternate`. React builds the new tree in the background, and when it's done, it swaps the two. This is called double buffering, the same trick video games use to avoid showing a half-drawn frame.
+Each fiber points to its twin with `alternate`.
+
+React builds the new tree in the background, and when it's done, it swaps the two.
+
+This is called [double buffering](https://en.wikipedia.org/wiki/Multiple_buffering), the same trick video games use to avoid showing a half-drawn frame.
 
 ## The work loop
 
