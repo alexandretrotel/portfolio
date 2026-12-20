@@ -4,9 +4,13 @@ title: Back to hooks
 
 ## Hooks are slots
 
-At the start of this article, I told you to forget about hooks. Now that you know what happens underneath, they're much easier to understand.
+At the start of this article, I told you to forget about hooks.
 
-Remember the fiber's `memoizedState` field from [the render phase](/articles/understanding-react-internals/the-render-phase)? For a function component, it holds a list of hook objects, chained with `next`, in the order you call them:
+Now that you know what happens underneath, they're much easier to understand.
+
+Remember the fiber's `memoizedState` field from [the render phase](/articles/understanding-react-internals/the-render-phase)?
+
+For a function component, it holds a list of hook objects, chained with `next`, in the order you call them.
 
 ```jsx
 function Profile() {
@@ -20,15 +24,19 @@ function Profile() {
 fiber.memoizedState → useState slot → useRef slot → useMemo slot → null
 ```
 
-On each render, React walks this list as you call your hooks. There are no names, only positions.
+On each render, React walks this list as you call your hooks.
 
-That's why the rules of hooks exist. Call a hook inside an `if`, and when the condition is false, every hook after it reads the wrong slot. Your `useRef` would get the `useMemo` value.
+There are no names, only positions.
+
+That's why the rules of hooks exist.
+
+Call a hook inside an `if`, and when the condition is false, every hook after it reads the wrong slot. Your `useRef` would get the `useMemo` value.
 
 Every hook below is just a different way to use one of these slots.
 
 ## State is a queue
 
-`useState` is `useReducer` with a reducer written for you, `basicStateReducer`:
+`useState` is `useReducer` with a reducer written for you, `basicStateReducer`.
 
 ```js
 function basicStateReducer(state, action) {
@@ -36,9 +44,13 @@ function basicStateReducer(state, action) {
 }
 ```
 
-When you call `setCount`, React doesn't change the state right away. It adds an update, with its lane, to the hook's queue, and schedules a render. During that render, it runs the queue through the reducer, in order.
+When you call `setCount`, React doesn't change the state right away.
 
-This explains the classic bug:
+It adds an update, with its lane, to the hook's queue, and schedules a render.
+
+During that render, it runs the queue through the reducer, in order.
+
+This explains the classic bug.
 
 ```jsx
 setCount(count + 1);
@@ -46,17 +58,27 @@ setCount(count + 1);
 setCount(count + 1);
 ```
 
-You get `count + 1`, not `count + 3`. `count` is a constant from the render that created this function. If it was `0`, the queue holds three updates saying "set to 1".
+You get `count + 1`, not `count + 3`.
 
-With a function, the queue holds three functions, each called with the result of the previous one, `0 → 1 → 2 → 3`:
+`count` is a constant from the render that created this function.
+
+If it was `0`, the queue holds three updates saying "set to 1".
+
+With a function, the queue holds three functions, each called with the result of the previous one, `0 → 1 → 2 → 3`.
 
 ```jsx
 setCount((c) => c + 1);
 ```
 
-So when the new state depends on the previous one, pass a function. And if the new state is the same as the current one, compared with `Object.is`, React skips the render.
+So when the new state depends on the previous one, pass a function.
 
-Choosing between the two is only about readability. `useState` for independent values. `useReducer` when several values change together, so the logic lives in one pure function, easy to test.
+And if the new state is the same as the current one, compared with `Object.is`, React skips the render.
+
+Choosing between the two is only about readability.
+
+`useState` for independent values.
+
+`useReducer` when several values change together, so the logic lives in one pure function, easy to test.
 
 ## Refs don't render
 
