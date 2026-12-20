@@ -78,7 +78,7 @@ If you can't, and find yourself working more and more, it means one of two thing
 
 Never try to beat this by pushing harder. Accept it, lower your ego and adjust.
 
-However, this is not sufficient, you need a structure that does it for you.
+However, this is not sufficient: you need a structure that does it for you.
 
 One solution worth trying is an hours model close to a salaried job, with a start and an end to the day.
 
@@ -88,7 +88,7 @@ Keep learning, too. The daily rush makes it easy to forget, but learning compoun
 
 [Warren Buffett](https://en.wikipedia.org/wiki/Warren_Buffett) spent most of his day reading. Bill Gates disappears twice a year for Think Weeks, alone with a pile of books.
 
-Finally, rest. But, do it productively. An hour of [doomscrolling](https://en.wikipedia.org/wiki/Doomscrolling) leaves you more tired than before.
+Finally, rest. But do it productively. An hour of [doomscrolling](https://en.wikipedia.org/wiki/Doomscrolling) leaves you more tired than before.
 
 Positive entertainment is different. Books, movies, sport, art and music leave you with something, like energy, a story or an idea.
 
