@@ -96,7 +96,7 @@ Index files use the same 8 KB pages, with the same header and line pointers. Onl
 
 ## An idea
 
-Postgres runs on Linux, macOS, Windows, and the BSDs, on ext4, XFS, ZFS, APFS, NTFS, and more. To work everywhere, it only uses what every filesystem offers: plain files, 1 GB at most, read and written through the operating system's cache.
+Postgres runs on Linux, macOS, Windows, and the BSDs, on ext4, XFS, ZFS, APFS, NTFS, and more. To work everywhere, it only uses what every filesystem offers. That means plain files, 1 GB at most, read and written through the operating system's cache.
 
 That portability has a cost. Some of what Postgres does only exists because it can't trust the filesystem. For example, after each checkpoint, it writes the full page to the WAL the first time it changes, in case a crash leaves a page half-written. On a copy-on-write filesystem like ZFS, that can't happen, which is why some people turn `full_page_writes` off there.
 

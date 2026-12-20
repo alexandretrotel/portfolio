@@ -4,7 +4,7 @@ title: Processes
 
 Postgres doesn't use threads. Every piece of work runs in its own operating system process, and all of them start from the same parent, the postmaster.
 
-There are two families: one process per client, and the processes that keep the server running in the background.
+There are two families. There's one process per client, and there are the processes that keep the server running in the background.
 
 ## One process per client
 
@@ -12,11 +12,11 @@ The postmaster listens on the socket. When a client connects, it forks a new pro
 
 The backend speaks the [wire protocol](/articles/understanding-postgres-internals/wire-protocol) with the client until it disconnects, and runs every query the client sends on its own.
 
-That's simple and safe. If one backend crashes, it doesn't take the memory of the others with it. But a process is not free. Each one has its own memory, and starting one takes time. That's why Postgres allows only 100 connections by default, and why poolers like PgBouncer exist: they keep a few backends open and share them between many clients.
+That's simple and safe. If one backend crashes, it doesn't take the memory of the others with it. But a process is not free. Each one has its own memory, and starting one takes time. That's why Postgres allows only 100 connections by default, and why poolers like PgBouncer exist. They keep a few backends open and share them between many clients.
 
 ## Background processes
 
-You can see every process running on your server with this query:
+You can see every process running on your server with this query.
 
 ```sql
 SELECT pid, backend_type FROM pg_stat_activity;
@@ -44,7 +44,7 @@ The startup process (on demand) replays the WAL after a crash or on a standby. A
 
 Parallel workers (on demand) split one query across several processes.
 
-That's a lot of processes. To me, this is the most interesting part of Postgres. It's where I understood it wasn't just a database, and how complex it really is: many components, each doing something very different.
+That's a lot of processes. To me, this is the most interesting part of Postgres. It's where I understood it wasn't just a database, and how complex it really is, with many components, each doing something very different.
 
 ## The ones without a part
 
@@ -58,4 +58,4 @@ The syslogger (on demand, with `logging_collector`) collects everything the proc
 
 Background workers are the generic version of all this. Postgres uses them for parallel queries and logical replication, and extensions can register their own. That's how `pg_cron` runs scheduled jobs inside the database, in a process that lives next to the others and has access to the same shared memory.
 
-The backends do the work your queries ask for. The other processes deal with what that work leaves behind: dirty pages to write, a WAL to flush and ship, old row versions to clean up. That way the backends spend their time on the queries, and the client gets its answer sooner.
+The backends do the work your queries ask for. The other processes deal with what that work leaves behind, like dirty pages to write, a WAL to flush and ship, and old row versions to clean up. That way the backends spend their time on the queries, and the client gets its answer sooner.

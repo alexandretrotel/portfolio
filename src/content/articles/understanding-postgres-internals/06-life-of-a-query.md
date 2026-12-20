@@ -4,7 +4,7 @@ title: Life of a query
 
 A backend receives your SQL as plain text. Before it can return a single row, it has to understand that text, check it against your tables, decide how to run it, and then run it.
 
-In the source, that whole journey starts in one function, `exec_simple_query` in `src/backend/tcop/postgres.c`, and goes through five stages:
+In the source, that whole journey starts in one function, `exec_simple_query` in `src/backend/tcop/postgres.c`, and goes through five stages.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/06-life-of-a-query-1-dark.svg" media="(prefers-color-scheme: dark)" />
@@ -13,11 +13,11 @@ In the source, that whole journey starts in one function, `exec_simple_query` in
 
 ## Parser
 
-The parser turns the text into a tree. It only checks the grammar: is this valid SQL? It doesn't know yet whether your tables exist.
+The parser turns the text into a tree. It only checks the grammar. Is this valid SQL? It doesn't know yet whether your tables exist.
 
 It's generated from two files, `scan.l`, which splits the text into tokens like keywords, names, and numbers, and `gram.y`, the grammar of Postgres SQL. Tools called Flex and Bison turn these files into C code when Postgres is built.
 
-So `SELECT email FROM users WHERE id = 1` becomes a tree that says: a select, with one column called `email`, from something called `users`, with a condition comparing `id` to the number `1`.
+So `SELECT email FROM users WHERE id = 1` becomes a tree describing a select, with one column called `email`, from something called `users`, with a condition comparing `id` to the number `1`.
 
 ## Analyzer
 
@@ -54,13 +54,13 @@ After this step, views don't exist anymore. The planner only sees tables and con
 
 ## Planner
 
-The planner decides how to run the query. There are usually many ways to get the same result: read the whole table or use an index, join `users` to `orders` or `orders` to `users`, join them with a hash table, a sort, or a loop.
+The planner decides how to run the query. There are usually many ways to get the same result. It can read the whole table or use an index, join `users` to `orders` or `orders` to `users`, and join them with a hash table, a sort, or a loop.
 
 For each option, it estimates a cost, mostly the number of pages to read. Reading pages in order is cheap, and jumping around is more expensive, four times by default. To guess how many rows each step returns, it uses statistics about every column, which `ANALYZE` and autovacuum collect.
 
 It then keeps the cheapest plan. With many tables to join, there are too many orders to try them all, so from 12 tables onwards it switches to a [genetic algorithm](https://en.wikipedia.org/wiki/Genetic_algorithm) that looks for a good order instead of the best one. We won't go into how it works here.
 
-You can see the plan it picked with `EXPLAIN`:
+You can see the plan it picked with `EXPLAIN`.
 
 ```sql
 EXPLAIN (COSTS OFF)
@@ -76,7 +76,7 @@ Planning takes time, so for a prepared statement, Postgres keeps the plan in a c
 
 ## Executor
 
-The executor runs the plan. A plan is a tree of nodes: scans at the bottom read the tables, and nodes above them join, filter, sort, or count.
+The executor runs the plan. A plan is a tree of nodes. Scans at the bottom read the tables, and nodes above them join, filter, sort, or count.
 
 ```sql
 EXPLAIN (COSTS OFF)
@@ -104,4 +104,4 @@ When a table is big, the planner can add a `Gather` node to the plan. The execut
 
 Once the executor is done, the backend sends `CommandComplete` and `ReadyForQuery`, and waits for the next message.
 
-Every step we've skipped so far happens inside the executor: reading pages from shared memory or from disk, deciding which version of a row you can see, and writing the change to the WAL. That's what the next parts are about.
+Every step we've skipped so far happens inside the executor. It reads pages from shared memory or from disk, decides which version of a row you can see, and writes the change to the WAL. That's what the next parts are about.

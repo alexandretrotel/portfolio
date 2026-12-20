@@ -74,7 +74,7 @@ With that, Postgres checks each version, in `HeapTupleSatisfiesMVCC`. A version 
 
 ## Did it commit?
 
-The snapshot tells Postgres whether a transaction was finished, but not how it finished. That lives in `pg_xact`, a set of files that keep 2 bits per transaction: in progress, committed, aborted, or a fourth state for subtransactions.
+The snapshot tells Postgres whether a transaction was finished, but not how it finished. That lives in `pg_xact`, a set of files that keep 2 bits per transaction, enough for in progress, committed, aborted, or a fourth state for subtransactions.
 
 Checking it for every row would be slow, so the first reader to look it up writes the answer back into the row, as hint bits in the tuple header. Every later reader finds it there.
 

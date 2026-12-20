@@ -55,7 +55,7 @@ Postgres calls tables relations. Indexes, sequences, views, and materialized vie
 - A view is a saved query. It stores no data and runs the query every time you read from it.
 - A materialized view is a saved query whose result is stored on disk. It only changes when you refresh it.
 
-For example, an index on `users.email` keeps the emails sorted, and each one points to where its row lives in the table, as a page number and a position inside that page:
+For example, an index on `users.email` keeps the emails sorted, and each one points to where its row lives in the table, as a page number and a position inside that page.
 
 ```text
 users_email_idx         users (table)

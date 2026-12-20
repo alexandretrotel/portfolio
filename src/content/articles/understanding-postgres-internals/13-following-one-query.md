@@ -19,7 +19,7 @@ The table has a primary key on `id`, and no index on `name`.
 
 `pool.query` takes an idle client from the pool, or opens a new connection if there are fewer than 10. A new connection means a TCP connection, a startup message, SCRAM authentication, and a new backend process forked by the postmaster. A pooled one skips all that, which is the point of the pool.
 
-Since the query has parameters, `pg` uses the extended protocol. It sends five messages in one go: `Parse` with the SQL text, `Bind` with `'Anna'` and `42`, `Describe`, `Execute`, and `Sync`. The values travel separately from the SQL, so they can never be read as SQL.
+Since the query has parameters, `pg` uses the extended protocol. It sends five messages in one go. They are `Parse` with the SQL text, `Bind` with `'Anna'` and `42`, `Describe`, `Execute`, and `Sync`. The values travel separately from the SQL, so they can never be read as SQL.
 
 ## In the backend
 
