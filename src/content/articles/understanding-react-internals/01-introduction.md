@@ -8,9 +8,9 @@ You may have started to learn hooks such as `useState`, `useEffect`, `useMemo`, 
 
 Hooks are only the surface of React, the part you touch. So, forget about them for now.
 
-Underneath, React is a scheduler.
+Underneath, React is a **_scheduler_** and a **_reconciler_**.
 
-It just decides **_what_** to render and **_when_**.
+It just decides **_when_** to render and **_what_**.
 
 React internals are hard to understand, so I'll explain everything as simply as I can.
 
