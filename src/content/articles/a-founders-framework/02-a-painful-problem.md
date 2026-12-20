@@ -11,9 +11,9 @@ You should be able to describe the problem without mentioning the solution.
 
 This is called a [problem statement](https://en.wikipedia.org/wiki/Problem_statement).
 
-You may have seen this in your entrepreneurship courses and thought it was bullshit. But what you need is to really understand its job.
+You may have seen this in your entrepreneurship courses and thought it was bullshit.
 
-The job is simple. It just forces you to name the pain before you picture the solution.
+In practice, it just forces you to name the pain before you picture the solution.
 
 Once you name the pain, you know who to talk to and how to tell whether you're on the right track.
 
