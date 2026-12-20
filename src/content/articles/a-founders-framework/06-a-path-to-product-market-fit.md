@@ -40,22 +40,26 @@ In that case, stop and [ask yourself why it exists](https://en.wikipedia.org/wik
 
 ## Roles should come late
 
-Titles like CEO, CTO or CMO mean little at the beginning. Most early teams don't have the experience to fill them yet, and that's normal.
+Titles like CEO, CTO or CMO mean nothing at the beginning.
 
-The needs also change constantly. In the first month, the company needs interviews, the next month a prototype, and the month after that its first sales.
+Most early teams don't have the experience to fill them yet, and that's normal.
 
-A role fixed on day one describes a company that doesn't exist yet. Titles only start to mean something once the company grows and the work becomes stable enough to divide.
+The needs also change constantly.
 
-So, instead of handing out titles, focus on solving the problem. Let roles emerge from what the company actually needs, and from what each of you turns out to be good at.
+In the first month, the company needs interviews, the next month a prototype, and the month after that its first sales.
 
-The best startup cultures work this way. A problem belongs to whoever can solve it, not to whoever holds the title.
+A role fixed on day one describes a company that doesn't exist yet.
 
-To convince you, take a look at Tesla. Elon Musk [told employees](https://www.inc.com/justin-bariso/this-email-from-elon-musk-to-tesla-employees-descr.html) that anyone can and should talk to anyone else, skipping the chain of command, if that is the fastest way to solve a problem.
+Titles only start to mean something once the company grows and the work becomes stable enough to divide.
 
-At Stripe, the Collison brothers didn't wait for a sales team. When someone agreed to try Stripe, they would say "Right then, give me your laptop" and [set it up themselves](https://paulgraham.com/ds.html).
+So, instead of handing out titles, focus on solving the problem.
 
-Everyone should help, not only engineers. The CTO joins sales calls, the CEO answers support tickets, and nobody says "that's not my job." Put your ego aside. The company needs the problem solved, whatever your title.
+Let roles emerge from what the company actually needs, and from what each of you turns out to be good at.
 
-So you may ask, why give titles at all? My reason is that it's mostly cultural and convenient. A title is a shortcut that tells people roughly what you do in one word.
+Put your ego aside. The company needs the problem solved, whatever your title.
+
+So you may ask, why give titles at all?
+
+My reason is that it's mostly cultural and convenient. A title is a shortcut that tells people roughly what you do in one word.
 
 Explaining your actual week to your friends would take ten minutes. Saying "I'm a full-stack developer" takes two seconds.
