@@ -22,13 +22,17 @@ Take the example of Friendster. As the site grew, pages became painfully slow, b
 
 For deeply technical products, like an API or infrastructure, this is even more non-negotiable since the product is mostly the technology.
 
-If that's not enough, look at who runs the biggest tech companies. Many of their CEOs are technical experts too: [Patrick Collison](https://en.wikipedia.org/wiki/Patrick_Collison) (Stripe), [Tobi Lütke](https://en.wikipedia.org/wiki/Tobias_L%C3%BCtke) (Shopify) and [Drew Houston](https://en.wikipedia.org/wiki/Drew_Houston) (Dropbox) all started as programmers.
+Look at who runs the biggest tech companies. Many of their CEOs are technical experts.
 
-So if you are not technical, start learning now. It matters even more now that we have AI tools. When anyone can generate a product in a weekend, the edge goes to people who master complex things others don't understand.
+[Patrick Collison](https://en.wikipedia.org/wiki/Patrick_Collison) (Stripe), [Tobi Lütke](https://en.wikipedia.org/wiki/Tobias_L%C3%BCtke) (Shopify) and [Drew Houston](https://en.wikipedia.org/wiki/Drew_Houston) (Dropbox) all started as programmers.
 
-I think the best CEOs will be the ones who see what others can't, and being technical is part of that.
+So if you are not technical, start learning now.
 
-## Agree before starting
+When anyone can generate a product in a weekend, the edge goes to people who master complex things others don't understand.
+
+I think the best CEOs are the ones who see what others can't, and being technical is part of that.
+
+## Make sure to reach an agreement
 
 Before starting, you and your co-founders should explicitly agree on:
 
@@ -39,19 +43,25 @@ Before starting, you and your co-founders should explicitly agree on:
 - ownership, responsibilities and decision-making
 - what happens if someone wants to leave
 
-Have the difficult conversations now. "We'll figure it out later" usually means fighting about it later, under pressure.
+You should have difficult conversations now.
 
-Any AI can turn this list into a checklist in one try. The hard part is sitting down together to answer it.
+"We'll figure it out later" usually means fighting about it later, under pressure.
 
-## Different skills, shared work
+## Different skills but shared work
 
 A good founding team covers different ground.
 
-One of you is strong in product, another in engineering, another in sales or in the domain itself. The worst case is two engineers who build a great product nobody hears about, or two salespeople who sell something they can't build.
+One of you is strong in product, another in engineering, another in sales or in the domain itself.
 
-But different strengths should not become separate worlds. In a siloed team, the engineer never hears a customer, the salesperson promises features without knowing what they cost, and each side blames the other when things slip.
+The worst case is two engineers who build a great product nobody hears about, or two salespeople who sell something they can't build.
 
-To avoid it, share the work that matters. Join customer calls together, review the product together, and explain your decisions to each other until everyone could defend them.
+But different strengths should not become separate worlds.
+
+In a siloed team, the engineer never hears a customer, the salesperson promises features without knowing what they cost, and each side blames the other when things slip.
+
+To avoid it, share the work.
+
+Join customer calls together, review the product together, and explain your decisions to each other until everyone could defend them.
 
 ## Protect health and learning
 
@@ -59,9 +69,9 @@ Keep a sane baseline of sleep, physical activity, nutrition, relationships and t
 
 Don't fall for the FOMO of founders bragging about 100-hour weeks. The pragmatic choice is to stay healthy to perform better.
 
-Fewer hours often means spending them on the tasks that matter.
+Fewer hours often means spending them on what really matters.
 
-If you can't and find yourself working more and more, it means one of two things:
+If you can't, and find yourself working more and more, it means one of two things:
 
 - **You can't see the real problem.** A tired founder needs more hours to produce what a rested one would with better priorities and more focus. You are working more to make up for working worse, and you are too tired to notice.
 - **The bar is too high for you right now.** You are not yet good enough to reach it at a healthy pace. Then lower the bar.
