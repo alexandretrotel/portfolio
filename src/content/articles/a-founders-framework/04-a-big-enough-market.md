@@ -37,9 +37,3 @@ But you should be able to answer this question and justify it:
 Investors will ask it too, so a good answer makes raising money easier.
 
 And remember what path you chose. A stagnant market requires stealing customers. A growing market creates new ones.
-
-## Never depend on one platform
-
-If the business depends on a single platform, or the market carries too much regulatory uncertainty, don't go.
-
-I learned this the hard way: a single clause in a platform's terms of service killed one of my startups.
