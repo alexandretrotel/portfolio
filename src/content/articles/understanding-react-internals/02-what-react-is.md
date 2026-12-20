@@ -55,7 +55,9 @@ Symbol.for("a") === Symbol.for("a"); // true
 
 React uses it so that two copies of React loaded on the same page, by two different bundles for example, still recognize each other's fragments and elements.
 
-Symbols have another property that will matter soon: they can't be written in JSON. `JSON.stringify` simply drops them.
+Symbols have another property that will matter soon. They can't be written in JSON.
+
+Indeed, `JSON.stringify` simply drops them.
 
 ## Components return descriptions
 
