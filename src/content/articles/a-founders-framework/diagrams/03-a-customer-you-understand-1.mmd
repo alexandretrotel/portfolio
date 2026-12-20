@@ -1,3 +1,5 @@
-flowchart LR
-    problem --> hypothesis --> interview --> new[new hypothesis] --> experiment --> feedback --> iteration
-    iteration --> hypothesis
+%%{init: {"flowchart": {"curve": "basis"}}}%%
+flowchart TB
+    hypothesis ~~~ feedback ~~~ experiment
+    hypothesis ~~~ interview ~~~ experiment
+    hypothesis --> interview --> experiment --> feedback --> hypothesis
