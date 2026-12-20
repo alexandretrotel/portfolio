@@ -262,21 +262,27 @@ An input's own value must stay a normal update, or typing would lag.
 
 ## Async and forms
 
-`use` reads a promise during render. If it's pending, it throws `SuspenseException`, and React shows the nearest Suspense fallback until it resolves:
+`use` reads a promise during render.
+
+If it's pending, it throws `SuspenseException`, and React shows the nearest Suspense fallback until it resolves.
 
 ```jsx
 const reviews = use(reviewsPromise);
 ```
 
-The promise must come from outside the render, like a Server Component prop or a cache. A promise created during render is new every time, so React would suspend forever.
+The promise must come from outside the render, like a Server Component prop or a cache.
 
-The form hooks build on the progressive enhancement we saw in [hydration](/articles/understanding-react-internals/hydration). The form works before React loads, and these hooks add the good UX once it's hydrated:
+A promise created during render is new every time, so React would suspend forever.
+
+The form hooks build on the progressive enhancement we saw in [hydration](/articles/understanding-react-internals/hydration).
+
+The form works before React loads, and these hooks add the good UX once it's hydrated.
 
 - **`useActionState`:** wraps an action, and gives you its result and a pending flag.
 - **`useFormStatus`:** reads the parent form's status from any component inside it, perfect for a reusable submit button.
 - **`useOptimistic`:** shows the result before the server confirms it, and goes back by itself if it fails.
 
-The first two together, in a newsletter form:
+The first two together, in a newsletter form.
 
 ```jsx
 function SubmitButton() {
@@ -296,7 +302,7 @@ function Newsletter() {
 }
 ```
 
-And `useOptimistic`, for a counter that updates before the server answers:
+And `useOptimistic`, for a counter that updates before the server answers.
 
 ```jsx
 const [optimisticCount, addOptimistic] = useOptimistic(
@@ -305,7 +311,9 @@ const [optimisticCount, addOptimistic] = useOptimistic(
 );
 ```
 
-All of them rely on actions running in transitions. That's where the pending states come from, and why `addOptimistic` must be called inside a transition or an action.
+All of them rely on actions running in transitions.
+
+That's where the pending states come from, and why `addOptimistic` must be called inside a transition or an action.
 
 ## A cheat sheet
 
