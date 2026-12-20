@@ -1,5 +1,3 @@
-export const JSON_LD_CONTEXT = "https://schema.org";
-
 export const SITE = {
   url: "https://www.alexandretrotel.org",
   name: "Alexandre Trotel",
@@ -17,6 +15,8 @@ export const FOOTER_LINKS = [
   { name: "GitHub", url: "https://github.com/alexandretrotel" },
   { name: "X", url: "https://x.com/alexandretrotel" },
 ] as const;
+
+export const JSON_LD_CONTEXT = "https://schema.org";
 
 export const PROFILE_PAGE_JSON_LD = {
   "@context": JSON_LD_CONTEXT,
