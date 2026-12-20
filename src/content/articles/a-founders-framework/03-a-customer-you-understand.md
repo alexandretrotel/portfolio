@@ -8,13 +8,15 @@ title: A customer you understand
 
 I can think of three levels for a good fit:
 
-- **Experience:** you have lived the problem. For example, you managed a restaurant for years and reordered supplies every morning at 7am.
-- **Knowledge:** you know the users, workflows, jargon and existing tools. For example, you know which suppliers only take orders by phone.
-- **Access:** you can reach users, experts and distribution channels without cold outreach. For example, you can call ten restaurant owners tomorrow.
+- **Experience:** you have lived the problem.
+- **Knowledge:** you know the users, workflows, jargon and existing tools.
+- **Access:** you can reach users, experts and distribution channels without cold outreach.
 
 Always prefer markets you are part of. You're credible from day one and skip months of research, so you move faster.
 
-For me, the strongest signal is having lived the problem many times and already built your own workaround. That beats anyone saying "I think this would be useful" or people pretending to know everything, which is just Dunning-Kruger doing its job.
+For me, the strongest signal is having lived the problem many times and already built your own workaround.
+
+That beats anyone saying "I think this would be useful" or people pretending to know everything, which is just [Dunning-Kruger](https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect) doing its job.
 
 ## Find 20 users in two weeks
 
@@ -26,9 +28,9 @@ Prefer markets where users are reachable through professional networks, events, 
 
 Be cautious about markets where reaching users first requires building a community, an audience, or a new ecosystem. I've made that mistake multiple times.
 
-So why shouldn't you build an audience at first? Because building the audience becomes the job, and the REAL job, which is understanding and solving a painful problem, [waits](https://en.wikipedia.org/wiki/Lean_software_development#Eliminate_waste).
+So why shouldn't you build an audience at first? Because building the audience becomes the job, and the REAL job, which is understanding and solving a painful problem, waits.
 
-And most people it attracts come for the content, the community or the hype. Their feedback looks like validation, but it isn't.
+Worse, most people it attracts come for the content, the community or the hype. Their feedback looks like validation, but it's not.
 
 ## Keep access to users
 
@@ -36,7 +38,9 @@ Finding users once isn't enough either. Ten great interviews at the start get yo
 
 You will want to test your first draft with them, watch them use it, and ask why they stopped using it after a week.
 
-Every step of building raises a new question, and only those users can answer it. If you lose access after the first round, you end up guessing, and guessing is how you build something nobody asked for.
+Every step of building raises a new question, and only those users can answer it.
+
+If you lose access after the first round, you end up guessing, and guessing is how you build something nobody asked for.
 
 So before you commit, ask yourself whether you will still be able to talk to these people in six months, ideally every week.
 
