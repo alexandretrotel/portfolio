@@ -59,7 +59,7 @@ Symbols have another property that will matter soon. They can't be written in JS
 
 Indeed, `JSON.stringify` simply drops them.
 
-## Components return descriptions
+## Components are objects
 
 Each of these calls returns a plain object, a React element:
 
