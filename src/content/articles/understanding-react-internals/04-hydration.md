@@ -134,9 +134,15 @@ import { hydrateRoot } from "react-dom/client";
 hydrateRoot(document.getElementById("root"), <App />);
 ```
 
-Compare it with `createRoot`, the one you'd use for an app without server rendering. `createRoot` starts from an empty container and creates every DOM node itself. `hydrateRoot` assumes the nodes are already there.
+Compare it with `createRoot`, the one you'd use for an app without server rendering.
 
-So React renders your app as usual, but instead of creating DOM nodes, it walks the existing DOM in parallel and claims each node. In the reconciler, this is `tryToClaimNextHydratableInstance`:
+`createRoot` starts from an empty container and creates every DOM node itself.
+
+`hydrateRoot` assumes the nodes are already there.
+
+So React renders your app as usual, but instead of creating DOM nodes, it walks the existing DOM in parallel and claims each node.
+
+In the reconciler, this is `tryToClaimNextHydratableInstance`.
 
 ```text
 DOM already on the page        What React does
@@ -145,11 +151,17 @@ DOM already on the page        What React does
   <button>Add</button>         runs Counter(), then claims the <button>
 ```
 
-For each node, React checks that it matches what the component just returned. Same tag, same text. If it does, React keeps the node and links it to its fiber. You can even see that link in your browser's console, every hydrated node has a property like `__reactFiber$x7k2p`.
+For each node, React checks that it matches what the component just returned.
+
+If it does, React keeps the node and links it to its fiber.
+
+You can even see that link in your browser's console, every hydrated node has a property like `__reactFiber$x7k2p`.
 
 React hydrates the whole tree under the root, not only your client components.
 
-Server Components are part of the walk too. React claims their HTML like any other node, but it never calls them. Let's take an example:
+Server Components are part of the walk too.
+
+React claims their HTML like any other node, but it never calls them.
 
 ```jsx
 // Server Component
@@ -170,19 +182,25 @@ function AddToCart({ productId }) {
 }
 ```
 
-On the server, `ProductPage` ran once. It queried the database and returned elements. Those elements, with the product name already filled in, are what the server sent in the RSC payload:
+On the server, `ProductPage` ran once.
+
+It queried the database and returned elements
+
+Those elements, with the product name already filled in, are what the server sent in the RSC payload:
 
 ```text
 1:I["./AddToCart.js",["client-chunk"],"AddToCart"]
 0:["$","main",null,{"children":[["$","h1",null,{"children":"Blue shoes"}],["$","$L1",null,{"productId":42}]]}]
 ```
 
-In the browser, React hydrates from that payload. Here's what happens to each part:
+In the browser, React hydrates from that payload.
 
-- **`<main>` and `<h1>`:** React reads them from the payload and claims the matching DOM nodes. It doesn't call `ProductPage`, and it can't anyway: its code is not in the bundle. No database query, no `await`, nothing.
+- **`<main>` and `<h1>`:** React reads them from the payload and claims the matching DOM nodes. It doesn't call `ProductPage`, and it can't anyway since its code is not in the bundle. No database query, no `await`, nothing.
 - **`AddToCart`:** the payload only has a reference (`$L1`). So React loads its code and calls `AddToCart({ productId: 42 })` to know what it renders, sets up its state, and claims the `<button>`.
 
-So the server sends the finished elements of Server Components, and only client components run again in the browser. The whole page is still one tree: only the client code costs you JavaScript, but React knows about every node.
+So the server sends the finished elements of Server Components, and only client components run again in the browser.
+
+The whole page is still one tree. Only the client code costs you JavaScript, but React knows about every node.
 
 ## Islands, a different approach
 
