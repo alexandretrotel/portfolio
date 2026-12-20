@@ -28,7 +28,11 @@ jsx("h1", { className: "title", children: "Hello" });
 
 Fragments are no exception. `<>...</>` becomes `jsx(Fragment, { children })`, where `Fragment` is just `Symbol.for("react.fragment")`.
 
-Wait, what's a `Symbol`? It's a primitive type of JavaScript, like a string or a number, but with one special property: every symbol is unique.
+## Why React uses Symbols
+
+A `Symbol` is a primitive type of JavaScript, like a string or a number, but with one special property.
+
+Every symbol is unique.
 
 ```js
 Symbol("a") === Symbol("a"); // false, two different symbols
