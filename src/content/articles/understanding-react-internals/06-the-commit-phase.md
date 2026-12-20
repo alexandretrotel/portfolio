@@ -91,32 +91,50 @@ But when they run depends on what caused the render.
 
 ## The DOM APIs React calls
 
-Remember the host config from [chapter I](/articles/understanding-react-internals/what-react-is)? This is where it's used. The reconciler doesn't touch the DOM itself, it calls functions from `ReactFiberConfigDOM.js`. And those functions are thin wrappers around DOM APIs you can use yourself.
+Remember the host config concept? This is where it's used.
 
-Here's how flags turn into DOM calls:
+The reconciler doesn't touch the DOM itself, it calls functions from `ReactFiberConfigDOM.js`.
+
+And those functions are thin wrappers around DOM APIs you can use yourself.
+
+Here's how flags turn into DOM calls.
 
 - **`Placement`:** `appendChild` or `insertBefore`, which call `parent.appendChild(node)` and `parent.insertBefore(node, before)`.
 - **`ChildDeletion`:** `removeChild`, which calls `parent.removeChild(node)`.
 - **`Update` on an element:** `commitUpdate`, which sets attributes, styles and properties, like `node.setAttribute("class", ...)` or `node.style.color = ...`.
 - **`Update` on a text:** `commitTextUpdate`, which sets `textNode.nodeValue`.
 
-Let's take back our `<List>` from the render phase. A click added a third item and changed the text of the first one. The flags were:
+Let's take back our `<List>` from the render phase.
+
+A click added a third item and changed the text of the first one.
+
+The flags were.
 
 ```js
 item1Text.flags = Update; // new text
 Item3.flags = Placement; // new Item to insert
 ```
 
-During the mutation step, React walks down from the root. `Header` has no `subtreeFlags`, so its whole branch is skipped. In `List`, it finds the two flags and makes exactly two DOM calls:
+During the mutation step, React walks down from the root.
+
+`Header` has no `subtreeFlags`, so its whole branch is skipped.
+
+In `List`, it finds the two flags and makes exactly two DOM calls.
 
 ```js
 item1TextNode.nodeValue = "Blue shoes (2)"; // commitTextUpdate
 listNode.appendChild(item3Node); // appendChild
 ```
 
-React doesn't rebuild the list or touch the second item. It doesn't even create `item3Node` here: that node was already built in memory by `completeWork` during render, with its children inside. The commit only plugs it into the page.
+React doesn't rebuild the list or touch the second item.
 
-This is what people mean when they talk about the "virtual DOM". It was never about being faster than the DOM. It's about computing the smallest list of DOM calls, then making them all at once.
+It doesn't even create `item3Node` here. That node was already built in memory by `completeWork` during render, with its children inside. The commit only plugs it into the page.
+
+This is what people mean when they talk about the ["virtual DOM"](https://legacy.reactjs.org/docs/faq-internals.html).
+
+It was never about being faster than the DOM.
+
+It's about computing the smallest list of DOM calls, then making them all at once.
 
 ## How the browser turns the DOM into pixels
 
