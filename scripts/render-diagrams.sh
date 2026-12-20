@@ -11,8 +11,9 @@ config=$(mktemp)
 echo '{"fontFamily":"system-ui, sans-serif"}' > "$config"
 trap 'rm -f "$config"' EXIT
 
-for src in diagrams/*/*.mmd; do
-  out="public/${src%.mmd}"
+for src in src/content/articles/*/diagrams/*.mmd; do
+  article=$(basename "$(dirname "$(dirname "$src")")")
+  out="public/diagrams/$article/$(basename "$src" .mmd)"
   mkdir -p "$(dirname "$out")"
   run mmdc -q -b transparent -c "$config" -t neutral -i "$src" -o "$out.svg"
   run mmdc -q -b transparent -c "$config" -t dark -i "$src" -o "$out-dark.svg"
