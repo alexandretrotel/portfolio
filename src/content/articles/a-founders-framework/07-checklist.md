@@ -20,7 +20,7 @@ Do it with your co-founders before starting. Tick a box only if you all honestly
 
 - Does a bottom-up count give a credible path to $100M+ in annual revenue?
 - Is the need growing, and can we explain why?
-- Would the business survive if one platform changed its rules?
+- Can we actually reach these customers today with our language, channels and product?
 
 ## A team built to last
 
@@ -34,6 +34,6 @@ Do it with your co-founders before starting. Tick a box only if you all honestly
 - Are we validating before building, even though we can build fast?
 - Are we solving problems together instead of hiding behind titles?
 
-For every box you can't tick, find out why and fix it before you start.
+This checklist can't tell you whether a company will succeed.
 
-This checklist can't tell you whether a company will succeed. It helps you avoid the traps that can cost you years of your life and the goals you set for yourself.
+It just helps you avoid the traps that can cost you years of your life.
