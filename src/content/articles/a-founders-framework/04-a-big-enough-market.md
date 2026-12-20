@@ -6,17 +6,17 @@ title: A big enough market
 
 The market sets the ceiling on what great execution can reach. For example, the best fisherman in the world still can't catch more fish than the lake holds.
 
-A "big market" doesn't mean a big [TAM](https://en.wikipedia.org/wiki/Total_addressable_market) slide. The real test is this:
+A "big market" doesn't mean a big [TAM](https://en.wikipedia.org/wiki/Total_addressable_market) slide. The real test is:
 
 > If you execute extremely well, can this become a very large company without changing markets completely?
 
 For a venture-scale company, the minimum bar is a credible $1B+ TAM with a realistic path toward $100M+ in annual revenue.
 
-Don't trust big claims like "the restaurant industry is worth hundreds of billions."
+But you have to do some maths.
 
-Count it yourself, customer by customer: **number of customers × what each one pays per year**
+So count it yourself, customer by customer. The formula is simple: **number of customers × what each one pays per year**
 
-Take the restaurant example:
+Take this example about restaurant:
 
 - **Everyone who could buy (TAM):** 500,000 independent restaurants × $2,000/year = $1B. Looks great.
 - **Everyone you can actually reach (SAM):** your app only works in French, so you can only sell in France. 50,000 restaurants × $2,000/year = $100M.
@@ -25,8 +25,6 @@ Take the restaurant example:
 The $1B goes on the pitch deck. The $100M is the real size of your lake.
 
 A small lake can still be worth fishing if it is filling up fast, flows into a much bigger one, or holds more fish than everyone thinks. If you make that bet, write down why you believe it.
-
-(The lake is the market. "Filling up fast" means the market is growing.)
 
 ## The market must grow
 
