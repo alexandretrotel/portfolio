@@ -2,6 +2,10 @@
 title: What React is
 ---
 
+To understand React, let's start with how we usually write it.
+
+React code is usually written in JSX, a syntax extension to JavaScript. Under the hood, it compiles down to plain JavaScript.
+
 ## JSX is just function calls
 
 JSX is not JavaScript. Browsers can't read it. It was created by Facebook alongside React, and TypeScript added support for it later with `.tsx` files.
