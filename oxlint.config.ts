@@ -6,7 +6,6 @@ export default defineConfig({
   env: core.env,
   extends: [core, astro],
   ignorePatterns: core.ignorePatterns,
-  rules: { "sort-keys": "off" },
   overrides: [
     { files: ["**/*.astro"], rules: { "unicorn/filename-case": "off" } },
   ],
