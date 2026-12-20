@@ -138,22 +138,30 @@ It's about computing the smallest list of DOM calls, then making them all at onc
 
 ## How the browser turns the DOM into pixels
 
-Now, the browser side. Changing the DOM doesn't change the screen right away.
+Now, the browser side.
+
+Changing the DOM doesn't change the screen right away.
 
 ### The event loop
 
-A browser tab runs your JavaScript on a single thread, the main thread. It works through a loop:
+A browser tab runs your JavaScript on a single thread, the main thread.
+
+It works through a loop.
 
 1. **Run one task.** A click handler, a `setTimeout` callback, a script, a `MessageChannel` message.
 2. **Run all the microtasks.** Promise callbacks, `queueMicrotask`. Every one of them, until the queue is empty.
 3. **Render, if it's time.** Usually once per screen refresh, around every 16ms on a 60Hz screen.
 4. Go back to step 1.
 
-The important part is step 3. The browser can only render between tasks. While JavaScript is running, the screen is frozen.
+The important part is step 3.
+
+The browser can only render between tasks.
+
+While JavaScript is running, the screen is frozen.
 
 ### The rendering steps
 
-When the browser decides to render, it goes through a pipeline:
+When the browser decides to render, it goes through a pipeline.
 
 1. **`requestAnimationFrame` callbacks:** your last chance to change things before this frame.
 2. **Style:** compute the CSS of each element.
@@ -161,20 +169,34 @@ When the browser decides to render, it goes through a pipeline:
 4. **Paint:** draw the pixels of each layer, text, colors, borders, images.
 5. **Composite:** stack the layers together and send the result to the screen.
 
-So when React calls `appendChild`, the node is only added to the DOM tree in memory. The style, layout and paint happen later, when the browser reaches step 3 of the event loop.
+So when React calls `appendChild`, the node is only added to the DOM tree in memory.
 
-That's why a synchronous commit is invisible to the user. React makes all its DOM changes in one task. The browser can't render in between. So every change shows up in the same frame, and the user never sees half an update.
+The style, layout and paint happen later, when the browser reaches step 3 of the event loop.
+
+That's why a synchronous commit is invisible to the user.
+
+React makes all its DOM changes in one task.
+
+The browser can't render in between.
+
+So every change shows up in the same frame, and the user never sees half an update.
 
 ### Forced layout
 
-There's one exception. If your code reads a layout value right after changing the DOM, the browser can't wait anymore:
+There's one exception.
+
+If your code reads a layout value right after changing the DOM, the browser can't wait anymore.
 
 ```js
 node.style.width = "300px";
 const height = node.offsetHeight; // the browser must compute layout now
 ```
 
-To give you the correct `offsetHeight`, the browser runs style and layout immediately, in the middle of your JavaScript. This is called a forced synchronous layout. Done once, it's fine. Done in a loop, alternating writes and reads, it's called layout thrashing, and it can kill performance.
+To give you the correct `offsetHeight`, the browser runs style and layout immediately, in the middle of your JavaScript.
+
+This is called a forced synchronous layout.
+
+Done once, it's fine. Done in a loop, alternating writes and reads, it's called layout thrashing, and it can kill performance.
 
 Keep it in mind, because it's exactly what `useLayoutEffect` is often used for.
 
