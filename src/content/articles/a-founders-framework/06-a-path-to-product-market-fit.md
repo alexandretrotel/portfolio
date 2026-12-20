@@ -6,7 +6,9 @@ title: A path to product-market fit
 
 Think of the old master in martial arts films who makes his student repeat boring chores for days.
 
-The student wants to learn the flashy moves right away. Only later does he realize every chore was building the skills he needed to fight.
+The student wants to learn the best moves right away.
+
+But it's only later that he realizes every chore was building the skills he needed to fight.
 
 A startup works the same way. Each stage builds what the next one depends on. And skipping one leaves a gap you pay for later, like a debt.
 
@@ -14,21 +16,27 @@ In the early stages, your job is to learn whether the problem is real and find t
 
 That is the core idea of the [Lean Startup](https://en.wikipedia.org/wiki/Lean_startup) philosophy. Everything you believe about your business is a guess until the market proves it.
 
-So you build the smallest thing that can test a guess, measure how users react, and learn whether to keep going or change course. Then you repeat that loop, and you only invest more once the evidence says yes.
+So you build the smallest thing that can test a guess, measure how users react, and learn whether to keep going or change course.
 
-Skipping a stage almost always means investing money and time in something you haven't validated. Six months of development on a problem nobody confirmed is six months you don't get back. Competitors may take the market before you within that time.
+Then you repeat that loop, and you only invest more once the evidence says yes.
 
-There are rare exceptions, sometimes called "fat startups". They raise big money early and build heavily before validating, like hardware or deep tech companies that can't test cheaply. If you are reading this, you are most likely not one of them.
+Skipping a stage mostly always means investing money and time in something you haven't validated.
 
-At any moment, you should know which stage you are in and what must be proven before moving on. The Lean Startup path has three:
+Six months of development on a problem nobody confirmed is what competitors may need to take the market before you.
 
-1. **Problem-solution fit.** Pick a specific customer segment, validate the problem through interviews, understand the existing alternatives, and test whether people would pay for your idea. You are done when customers describe the problem without prompting and commit to trying your solution, with a preorder, a pilot or a letter of intent.
-2. **Product-market fit.** Build the [smallest possible solution](https://en.wikipedia.org/wiki/Minimum_viable_product) and put it in real hands. You are done when users come back on their own, pay, and would be upset if it disappeared.
-3. **Scale.** Build a repeatable sales and acquisition process, then grow. You are done when each new customer brings in more than they cost, and growth becomes predictable.
+At any moment, you should know which stage you are in and what must be proven before moving on.
+
+The Lean Startup path has three:
+
+1. **Problem-solution fit.** Pick a specific customer segment, validate the problem through interviews, understand the existing alternatives, and test whether people would pay for your idea.
+2. **Product-market fit.** Build the [smallest possible solution](https://en.wikipedia.org/wiki/Minimum_viable_product) and put it in real hands.
+3. **Scale.** Build a repeatable sales and acquisition process, then grow.
 
 Each stage is a [learning process](https://en.wikipedia.org/wiki/Validated_learning). Don't treat it as a box to tick.
 
-Finally, if you feel like skipping a stage, it usually means you don't see its purpose yet. Stop and [ask yourself why it exists](https://en.wikipedia.org/wiki/Double-loop_learning) before moving on.
+Finally, if you want to skip a stage, it usually means you don't see its purpose yet.
+
+In that case, stop and [ask yourself why it exists](https://en.wikipedia.org/wiki/Double-loop_learning) before moving on.
 
 ## Roles should come late
 
