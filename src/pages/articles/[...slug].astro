@@ -20,8 +20,7 @@ export const getStaticPaths = async () => {
 };
 
 const { article, chapter, prev, next } = Astro.props;
-const { Content, headings } = await render(chapter.entry);
-const sections = headings.filter((heading) => heading.depth === 2);
+const { Content } = await render(chapter.entry);
 const hasChapters = article.chapters.length > 1;
 ---
 
@@ -32,11 +31,7 @@ const hasChapters = article.chapters.length > 1;
   date={article.date}
 >
   {hasChapters && (
-    <TableOfContents
-      chapters={article.chapters}
-      current={chapter}
-      sections={sections}
-    />
+    <TableOfContents chapters={article.chapters} current={chapter} />
   )}
 
   <Content />

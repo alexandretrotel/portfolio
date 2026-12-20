@@ -1,14 +1,12 @@
 ---
 import type { Chapter } from "@lib/articles";
-import type { MarkdownHeading } from "astro";
 
 interface Props {
   chapters: Chapter[];
   current: Chapter;
-  sections: MarkdownHeading[];
 }
 
-const { chapters, current, sections } = Astro.props;
+const { chapters, current } = Astro.props;
 ---
 
 <nav aria-label="Contents">
@@ -21,50 +19,10 @@ const { chapters, current, sections } = Astro.props;
         >
           {chapter.title}
         </a>
-        {chapter.slug === current.slug && sections.length > 0 && (
-          <ol>
-            {sections.map((section) => (
-              <li>
-                <a href={`#${section.slug}`}>{section.text}</a>
-              </li>
-            ))}
-          </ol>
-        )}
       </li>
     ))}
   </ol>
 </nav>
-
-<script>
-  const links = [
-    ...document.querySelectorAll<HTMLAnchorElement>(
-      "nav[aria-label='Contents'] a[href^='#']"
-    ),
-  ];
-  const headings = links.map((link) =>
-    document.querySelector(
-      `#${CSS.escape(decodeURIComponent(link.hash.slice(1)))}`
-    )
-  );
-
-  let frame = 0;
-  const update = () => {
-    frame = 0;
-    const active = headings.findLastIndex(
-      (heading) =>
-        heading !== null &&
-        heading.getBoundingClientRect().top <= innerHeight / 3
-    );
-    for (const [index, link] of links.entries()) {
-      link.ariaCurrent = index === active ? "location" : null;
-    }
-  };
-
-  addEventListener("scroll", () => (frame ||= requestAnimationFrame(update)), {
-    passive: true,
-  });
-  update();
-</script>
 
 <style>
   nav {
@@ -84,11 +42,6 @@ const { chapters, current, sections } = Astro.props;
           color: var(--foreground);
         }
       }
-    }
-
-    & li ol {
-      margin-block: 0.25rem 0.5rem;
-      padding-left: 0.75rem;
     }
 
     @media (min-width: 75rem) {
