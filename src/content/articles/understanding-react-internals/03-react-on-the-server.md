@@ -21,16 +21,24 @@ Server rendering isn't new, but much more of React runs there now.
 
 Many people assume React on the server uses the same engine as in the browser. It doesn't.
 
-In the browser, React uses `react-reconciler`, the engine built around fibers that we'll see later. On the server, the `react-server` package has two renderers of its own:
+In the browser, React uses `react-reconciler`, the engine built around fibers.
+
+On the server, the `react-server` package has two renderers of its own.
 
 - **Fizz** (`ReactFizzServer.js`) turns components into HTML.
 - **Flight** (`ReactFlightServer.js`) turns Server Components into a stream called the RSC payload.
 
-Neither of them imports the reconciler. Go check, there's no fiber in there.
+Neither of them imports the reconciler.
 
-Why not reuse it? Because the reconciler exists to handle updates over time: state changes, priorities, interruptions. On the server, a request renders once and is done, so nothing ever updates.
+The reconciler exists to handle updates over time like state changes, priorities, interruptions.
 
-You can see this in the hooks. In Fizz, `useEffect` and `useLayoutEffect` are a `noop`, and `useState` only returns the initial value. In Flight, `useState` and `useEffect` throw "This Hook is not supported in Server Components."
+On the server, a request renders once and is done, so nothing ever updates.
+
+You can see this in the hooks.
+
+In Fizz, `useEffect` and `useLayoutEffect` are a `noop`, and `useState` only returns the initial value.
+
+In Flight, `useState` and `useEffect` throw "This Hook is not supported in Server Components."
 
 So React on the server shares the component model with the browser, but not the engine.
 
