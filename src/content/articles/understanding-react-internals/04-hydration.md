@@ -248,11 +248,17 @@ One tree shines for apps where everything talks to everything.
 
 ## Events
 
-Back to React. Once a node is claimed, React needs to listen to its events. You'd think it calls `addEventListener` on every button. It doesn't.
+Back to React.
 
-Instead, React attaches one listener per event type, once, on the root container. `hydrateRoot` and `createRoot` both call `listenToAllSupportedEvents(container)`. This is called event delegation.
+Once a node is claimed, React needs to listen to its events.
 
-Simplified, here's what happens when you click:
+You'd think it calls `addEventListener` on every button but it doesn't.
+
+Instead, React attaches one listener per event type, once, on the root container.
+
+`hydrateRoot` and `createRoot` both call `listenToAllSupportedEvents(container)`.
+
+This is called [event delegation](https://learn.jquery.com/events/event-delegation/).
 
 ```js
 // what you write
@@ -266,17 +272,33 @@ container.addEventListener("click", (event) => {
 });
 ```
 
-That's why your `onClick` is not on the DOM node. It lives in the fiber's props, and React calls it itself.
+That's why your `onClick` is not on the DOM node.
+
+It lives in the fiber's props, and React calls it itself.
 
 ## Selective hydration and event replay
 
-Hydrating a big page takes time. So React doesn't do it in one block.
+Hydrating a big page takes time.
 
-Each Suspense boundary hydrates on its own. React can hydrate the header, give control back to the browser, then hydrate the sidebar, and so on. A slow boundary doesn't block the rest.
+Thus, React doesn't do it in one block.
 
-Remember `_reactRetry` from chapter II? This is where it pays off. If React reaches a boundary whose content hasn't streamed yet, it skips it, leaves the retry callback on the comment, and moves on. When `$RV` reveals the content, the callback tells React to come back.
+Each Suspense boundary hydrates on its own.
 
-But what about clicks that happen too early? Imagine the user clicks a button in a boundary that isn't hydrated yet. React's root listener still catches the click, because `hydrateRoot` attached it before hydrating anything. Then:
+React can hydrate the header, give control back to the browser, then hydrate the sidebar, and so on.
+
+A slow boundary doesn't block the rest.
+
+Remember `_reactRetry`? This is where it pays off.
+
+If React reaches a boundary whose content hasn't streamed yet, it skips it, leaves the retry callback on the comment, and moves on.
+
+When `$RV` reveals the content, the callback tells React to come back.
+
+But what about clicks that happen too early?
+
+Imagine the user clicks a button in a boundary that isn't hydrated yet.
+
+React's root listener still catches the click, because `hydrateRoot` attached it before hydrating anything.
 
 1. React sees that the target is inside a boundary that is still dehydrated.
 2. It hydrates that boundary right away, before anything else, with `attemptSynchronousHydration`.
@@ -284,9 +306,15 @@ But what about clicks that happen too early? Imagine the user clicks a button in
 
 What the user touches gets hydrated first.
 
-Continuous events, like `mouseover`, work a bit differently. React queues them with `queueIfContinuousEvent`, and replays them once the boundary is ready.
+Continuous events, like `mouseover`, work a bit differently tho.
 
-All of this relies on priorities. A click is more urgent than hydrating a footer nobody looks at. In React, these priorities are called lanes, and they're the subject of the next chapter.
+React queues them with `queueIfContinuousEvent`, and replays them once the boundary is ready.
+
+All of this relies on priorities.
+
+A click is more urgent than hydrating a footer nobody looks at.
+
+In React, these priorities are called lanes.
 
 ## Hydration mismatches
 
