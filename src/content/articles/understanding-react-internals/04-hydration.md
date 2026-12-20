@@ -4,17 +4,27 @@ title: Hydration
 
 ## What a web page is
 
-Let's step back for a second. A web page is made of three things:
+Let's step back for a second and go back to basics.
+
+A web page is made of three things.
 
 - **HTML:** the structure. Titles, paragraphs, buttons, forms.
 - **CSS:** the style. Colors, sizes, layout.
 - **JavaScript:** the behavior. What happens when you click, type, or scroll.
 
-After chapter II, the first two are already on the screen. The server sent the HTML, the browser loaded the CSS, and the user can read the page.
+After React rendered on the server, HTML and CSS are already on the screen.
 
-But nothing reacts yet. Click a button with an `onClick`, and nothing happens. The HTML has no idea that a function was attached to it, because functions can't travel in HTML.
+The server sent the HTML, the browser loaded the CSS, and the user can read the page.
 
-Hydration is the step that brings that JavaScript back. React takes the HTML that's already on the screen and makes it alive.
+But nothing reacts yet.
+
+Click a button with an `onClick`, and nothing happens.
+
+The HTML has no idea that a function was attached to it, because functions can't travel in HTML.
+
+Hydration is the step that brings that JavaScript back.
+
+React takes the HTML that's already on the screen and makes it alive.
 
 ## What hydration adds
 
@@ -26,9 +36,17 @@ Once a page is hydrated, you get everything we expect from a modern app:
 
 These come after hydration. Hydration only makes them possible.
 
-And between the moment the HTML shows up and the moment hydration ends, there's a gap. The page looks ready, but it doesn't respond. Some people call it the uncanny valley.
+And between the moment the HTML shows up and the moment hydration ends, there's a gap.
 
-The gap comes from how hydration works: it runs every client component again, in the browser. So even with super fast HTML, a big client tree means a page that stays frozen for a while. This is one of the main reasons Server Components exist: their code never runs again in the browser.
+The page looks ready, but it doesn't respond.
+
+The gap comes from how hydration works.
+
+It runs every client component again, in the browser.
+
+So even with super fast HTML, a big client tree means a page that stays frozen for a while.
+
+This is one of the main reasons Server Components exist, their code never runs again in the browser.
 
 ## Progressive enhancement
 
