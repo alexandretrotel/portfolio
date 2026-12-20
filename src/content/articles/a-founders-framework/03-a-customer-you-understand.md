@@ -6,7 +6,7 @@ title: A customer you understand
 
 [Founder-market fit](https://cdixon.org/2011/06/19/foundermarket-fit/) means you are the right person for a specific market you chose.
 
-I can think of three levels for a good fit:
+I can think of three levels for a good fit.
 
 - **Experience:** you have lived the problem.
 - **Knowledge:** you know the users, workflows, jargon and existing tools.

@@ -12,7 +12,7 @@ So, if you are about to start a company, use this as a checklist. It can save yo
 
 ## The ultimate definition
 
-This framework starts from one definition of what building a startup really is:
+This framework starts from one definition of what building a startup really is.
 
 > Solving a painful problem, experienced by people you understand deeply, in a big enough market, where your team has an unusually strong founder-market fit and a credible path to [product-market fit](https://en.wikipedia.org/wiki/Product/market_fit).
 

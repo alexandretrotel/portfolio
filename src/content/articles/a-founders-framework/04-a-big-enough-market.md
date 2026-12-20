@@ -14,9 +14,9 @@ For a venture-scale company, the minimum bar is a credible $1B+ TAM with a reali
 
 But you have to do some maths.
 
-So count it yourself, customer by customer. The formula is simple: **number of customers × what each one pays per year**
+So count it yourself, customer by customer. The formula is simple, it's **number of customers × what each one pays per year**
 
-Take this example about restaurants:
+Take this example about restaurants.
 
 - **Everyone who could buy (TAM):** 500,000 independent restaurants × $2,000/year = $1B. Looks great.
 - **Everyone you can actually reach (SAM):** your app only works in French, so you can only sell in France. 50,000 restaurants × $2,000/year = $100M.
@@ -32,7 +32,7 @@ Look for a market where the underlying need is becoming more important.
 
 That can come from new technology, new regulation, demographic shifts, new behaviors, or people willing to pay more for any reason.
 
-In any case, you should be able to answer this question and provide evidence:
+In any case, you should be able to answer this question and provide evidence.
 
 > Why is this problem going to become more important over the next 5 to 10 years?
 

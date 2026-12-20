@@ -34,7 +34,7 @@ I think the best CEOs are the ones who see what others can't, and being technica
 
 ## Make sure to reach an agreement
 
-Before starting, you and your co-founders should explicitly agree on:
+Before starting, you and your co-founders should explicitly agree on.
 
 - ambition and expected commitment
 - working hours and availability
@@ -71,7 +71,7 @@ Don't fall for the FOMO of founders bragging about 100-hour weeks. The pragmatic
 
 Fewer hours often means spending them on what really matters.
 
-If you can't, and find yourself working more and more, it means one of two things:
+If you can't, and find yourself working more and more, it means one of two things.
 
 - **You can't see the real problem.** A tired founder needs more hours to produce what a rested one would with better priorities and more focus. You are working more to make up for working worse, and you are too tired to notice.
 - **The bar is too high for you right now.** You are not yet good enough to reach it at a healthy pace. Then lower the bar.

@@ -26,7 +26,7 @@ Six months of development on a problem nobody confirmed is what competitors may 
 
 At any moment, you should know which stage you are in and what must be proven before moving on.
 
-The Lean Startup path has three:
+The Lean Startup path has three.
 
 1. **Problem-solution fit.** Pick a specific customer segment, validate the problem through interviews, understand the existing alternatives, and test whether people would pay for your idea.
 2. **Product-market fit.** Build the [smallest possible solution](https://en.wikipedia.org/wiki/Minimum_viable_product) and put it in real hands.
