@@ -75,27 +75,23 @@ Also, a function can't be written into that stream, except a Server Action, whic
 
 ## `'use client'` is a boundary
 
-Before we dig in, a personal note. I don't really like this directive.
+`'use client'` doesn't mean "this component only runs in the browser." It rather marks a module boundary for the bundler.
 
-Like Tanner Linsley, the creator of [TanStack](https://tanstack.com), I prefer explicitness. A string at the top of a file hides what the bundler is really doing, and that makes it harder to see what runs where.
+On the server, the bundler replaces that module's exports with client references. That's what Flight writes as an `I` row.
 
-Sure, it's sometimes less code. But when I compared Next.js with [TanStack Start](https://tanstack.com/start), I found the second much easier to reason about. You write more code, but every boundary is a function you can read: `createServerFn` for server code, `createIsomorphicFn` for logic that runs on both sides. You see how React behaves, and where the client ends and the server begins.
+Client components still render on the server, but with Fizz, not Flight.
 
-That said, `'use client'` is what React ships, so let's understand what it really does.
+They become HTML on the first load, then hydrate in the browser.
 
-`'use client'` doesn't mean "this component only runs in the browser." It marks a module boundary for the bundler.
-
-On the server, the bundler replaces that module's exports with client references, using functions like `registerClientReference`. That's what Flight writes as an `I` row.
-
-Client components still render on the server, but with Fizz, not Flight. They become HTML on the first load, then hydrate in the browser.
-
-So in a framework like Next.js, one request goes through both renderers:
+So in a framework like Next.js, one request goes through both renderers.
 
 1. Flight runs the Server Components and produces the RSC payload.
 2. Fizz renders that payload, with the client components, into HTML.
 3. The browser gets the HTML, plus the payload inlined in `<script>` tags so it doesn't fetch it twice.
 
-This is also why Server Components shrink your bundle. With them, only HTML and the payload reach the browser, so heavy server code is free. With classic SSR, every component's JS still ships, because the browser needs it to hydrate.
+This is also why Server Components shrink your bundle. With them, only HTML and the payload reach the browser.
+
+With classic SSR, every component's JS still ships, because the browser needs it to hydrate.
 
 ## Fizz or Flight?
 
