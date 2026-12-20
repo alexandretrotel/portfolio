@@ -2,22 +2,26 @@
 title: Introduction
 ---
 
-Most people learn React through hooks. `useState`, `useEffect`, `useMemo`, and a list of rules to follow without really knowing why.
+Most people use React daily but don't even know how it _really_ works.
 
-Hooks are only the surface of React, the part you touch. Forget about them for now.
+You may have started to learn hooks such as `useState`, `useEffect`, `useMemo`, and a list of rules to follow without really knowing why.
 
-Underneath, React is a scheduler. It decides what to render and when, splits the work into small pieces, and pauses when something more important comes in.
+Hooks are only the surface of React, the part you touch. So, forget about them for now.
 
-This article covers that part: async React, lanes, how React serializes components between the server and the client, and hydration.
+Underneath, React is a scheduler.
 
-Some of it is hard to understand, so I'll explain everything as simply as I can.
+It just decides **_what_** to render and **_when_**.
 
-And it's okay not to understand it all at once. I didn't either. Read it, come back later, and read it again.
+React internals are hard to understand, so I'll explain everything as simply as I can.
 
-It sums up what I've learned over the last few years, using React every day and reading the source code of the [React repository](https://github.com/react/react).
+And it's okay not to understand it all at once. I didn't either.
 
-If at any point you need to look at the source code, I really, REALLY encourage you to do it. It's the best way to understand how React works. Everything else, including this article, is someone's interpretation of it.
+Thus, read it, come back later, and read it again.
 
-After reading this, you'll know when to use each hook, and more importantly, why. Or, as [@infinterenders](https://x.com/infinterenders) would say, you'll become elite.
+This article sums up what I've learned over the last few years, using React every day and reading its [source code](https://github.com/react/react).
 
-Reading the source changed the way I use React, especially how I think about the server and the client, and how React works with the browser.
+After reading this, you'll know when to use each hook, and more importantly, why (as [@infinterenders](https://x.com/infinterenders) would say, you'll become elite).
+
+Reading the source code and understanding internals changed the way I use React.
+
+Mostly how I think about the server and the client, and how React works with the browser.
