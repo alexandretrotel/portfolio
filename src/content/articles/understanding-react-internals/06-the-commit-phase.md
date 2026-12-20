@@ -4,21 +4,37 @@ title: The commit phase
 
 ## Why the commit is synchronous
 
-At the end of the render phase, React has a finished `workInProgress` tree. Every change is written down as flags, but nothing has touched the screen yet.
+At the end of the render phase, React has a finished `workInProgress` tree.
 
-The commit phase applies those changes. And unlike rendering, it never stops in the middle.
+Every change is written down as flags, but nothing has touched the screen yet.
 
-Why? Because the render phase works on a draft. Nobody sees it, so React can pause it, restart it or throw it away. The commit works on the real DOM. Every change is visible as soon as the browser paints.
+The commit phase applies those changes.
 
-Imagine React could pause in the middle of a commit. The browser would paint a page where the new item is inserted, but the counter above it still shows the old number. The synchronous commit exists to prevent that half update.
+And unlike rendering, it never stops in the middle.
 
-So the commit runs in one go, from start to finish, in a single JavaScript task. In [the render phase](/articles/understanding-react-internals/the-render-phase), only some lanes were synchronous. Here, everything is.
+In the render phase, the work is a draft. Nobody sees it, so React can pause it, restart it or throw it away.
 
-The good news is that it's usually fast. All the expensive work, calling your components and comparing trees, was done during render. The commit only applies a list of small, precise changes.
+On the other side, the commit works on the real DOM. Every change is visible as soon as the browser paints.
+
+Imagine React could pause in the middle of a commit.
+
+The browser would paint a page where the new item is inserted, but the counter above it still shows the old number.
+
+The synchronous commit exists to prevent that half update.
+
+So the commit runs in one go, from start to finish, in a single JavaScript task.
+
+The good news is that it's usually fast.
+
+All the expensive work, calling your components and comparing trees, was done during render.
+
+The commit only applies a list of small, precise changes.
 
 ## The commit steps, in order
 
-`commitRoot` in `ReactFiberWorkLoop.js` runs the commit in a few steps. Each one walks the tree, but only where `subtreeFlags` says there's something to do.
+`commitRoot` in `ReactFiberWorkLoop.js` runs the commit in a few steps.
+
+Each one walks the tree, but only where `subtreeFlags` says there's something to do.
 
 ### 1. Before mutation
 
@@ -28,7 +44,11 @@ Nothing is written yet. It's the last chance to see the old DOM.
 
 ### 2. Mutation
 
-Now React changes the DOM. Inserting, updating and removing nodes, following the flags. A few other things happen in this step too:
+Now React changes the DOM.
+
+Inserting, updating and removing nodes, following the flags.
+
+A few other things happen in this step too.
 
 - **`useInsertionEffect`** runs, right before the DOM changes. We'll see why it exists below.
 - **Old refs are detached.** A `ref` pointing to a node that is about to change or disappear is set back to `null`.
@@ -36,28 +56,38 @@ Now React changes the DOM. Inserting, updating and removing nodes, following the
 
 ### 3. The swap
 
-Then comes one line, at the end of `flushMutationEffects`:
+Then comes one line, at the end of `flushMutationEffects`.
 
 ```js
 root.current = finishedWork;
 ```
 
-This is the double buffering swap from the render phase. The `workInProgress` tree becomes the `current` tree. The old `current` becomes the `alternate`, and React will reuse it as the draft for the next render.
+This is the double buffering swap from the render phase.
+
+The `workInProgress` tree becomes the `current` tree.
+
+The old `current` becomes the `alternate`, and React will reuse it as the draft for the next render.
 
 ### 4. Layout
 
-The DOM is up to date, so React can now run code that needs it:
+The DOM is up to date, so React can now run code that needs it.
 
 - **New refs are attached.** Your `ref.current` now points to the real node.
 - **`useLayoutEffect`** runs, along with `componentDidMount` and `componentDidUpdate` for class components.
 
-The browser hasn't painted yet. We're still in the same JavaScript task.
+The browser hasn't painted yet.
+
+We're still in the same JavaScript task.
 
 ### 5. Passive effects
 
-Finally, the `useEffect` callbacks. First the cleanups from the previous render, then the new effects. In the source, `commitPassiveUnmountEffects` then `commitPassiveMountEffects`.
+Finally, the `useEffect` callbacks.
 
-But when they run depends on what caused the render. We'll come back to this, because it's not what most people think.
+First the cleanups from the previous render, then the new effects.
+
+In the source, `commitPassiveUnmountEffects` then `commitPassiveMountEffects`.
+
+But when they run depends on what caused the render.
 
 ## The DOM APIs React calls
 
