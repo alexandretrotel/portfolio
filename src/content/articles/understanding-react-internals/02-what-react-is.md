@@ -28,6 +28,13 @@ jsx("h1", { className: "title", children: "Hello" });
 
 Fragments are no exception. `<>...</>` becomes `jsx(Fragment, { children })`, where `Fragment` is just `Symbol.for("react.fragment")`.
 
+Before introducing `Symbol`, here are a few variants of this function.
+
+- **`jsx`:** one child or none.
+- **`jsxs`:** several static children, written side by side in the JSX.
+- **`jsxDEV`:** the development version, with extra checks and warnings.
+- **`createElement`:** the old one. Before React 17, every JSX tag became `React.createElement(...)`, which is why you had to import `React` in every file.
+
 ## Why React uses Symbols
 
 A `Symbol` is a primitive type of JavaScript, like a string or a number, but with one special property.
@@ -49,13 +56,6 @@ Symbol.for("a") === Symbol.for("a"); // true
 React uses it so that two copies of React loaded on the same page, by two different bundles for example, still recognize each other's fragments and elements.
 
 Symbols have another property that will matter soon: they can't be written in JSON. `JSON.stringify` simply drops them.
-
-There are a few variants of this function:
-
-- **`jsx`:** one child or none.
-- **`jsxs`:** several static children, written side by side in the JSX.
-- **`jsxDEV`:** the development version, with extra checks and warnings.
-- **`createElement`:** the old one. Before React 17, every JSX tag became `React.createElement(...)`, which is why you had to import `React` in every file.
 
 ## Components return descriptions
 
