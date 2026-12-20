@@ -175,9 +175,17 @@ It runs a Rust port of the same compiler, and it's [more than 10 times faster](h
 
 ## Effects sync with the outside
 
-Effects are for one thing: synchronizing your component with something outside React. A connection, a subscription, a timer, a third-party library. That's why they run in the commit, and never on the server.
+Effects are for one thing only !
 
-Many effects shouldn't exist. If a value can be computed from props or state, compute it during render:
+Synchronizing your component with something outside React.
+
+A connection, a subscription, a timer, a third-party library.
+
+That's why they run in the commit, and never on the server.
+
+Many effects shouldn't exist.
+
+If a value can be computed from props or state, compute it during render.
 
 ```jsx
 // Bad: renders twice, with one frame showing the wrong value
@@ -188,9 +196,11 @@ useEffect(() => setFullName(`${first} ${last}`), [first, last]);
 const fullName = `${first} ${last}`;
 ```
 
-And if something happens because the user did something, it goes in the event handler. The question to ask: is this code running because the component is on the screen, or because the user clicked?
+And if something happens because the user did something, it goes in the event handler.
 
-An effect can return a cleanup. React calls it before running the effect again, and when the component is removed:
+An effect can return a cleanup.
+
+React calls it before running the effect again, and when the component is removed.
 
 ```jsx
 useEffect(() => {
@@ -202,7 +212,9 @@ useEffect(() => {
 
 In development, `StrictMode` mounts every component twice on purpose, to check that your cleanup really undoes the effect.
 
-Sometimes an effect needs the latest value of a prop without re-running when it changes. That's `useEffectEvent`:
+Sometimes an effect needs the latest value of a prop without re-running when it changes.
+
+That's `useEffectEvent`.
 
 ```jsx
 const onConnected = useEffectEvent(() => showNotification("Connected!", theme));
@@ -215,7 +227,9 @@ useEffect(() => {
 }, [roomId]); // changing the theme doesn't reconnect the chat
 ```
 
-As for timing, we saw it in the commit phase. Default to `useEffect`, and reach for `useLayoutEffect` only when you need to measure the DOM before paint.
+As for timing, we saw it in the commit phase.
+
+Default to `useEffect`, and reach for `useLayoutEffect` only when you need to measure the DOM before paint.
 
 ## Priorities you control
 
