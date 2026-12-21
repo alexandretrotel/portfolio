@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant C as client
+    participant K as kernel
+    participant L as event loop
+    participant J as your code
+    participant P as thread pool
+    C->>K: TCP handshake
+    K->>L: listening socket ready
+    L->>L: accept4, new socket
+    C->>K: GET / HTTP/1.1
+    K->>L: socket ready
+    L->>L: read, llhttp parses
+    L->>J: request event
+    J->>P: readFile
+    J-->>L: await, back to the loop
+    P->>L: file read, eventfd
+    L->>J: promise resolves
+    J->>L: res.end(page)
+    L->>K: write
+    K->>C: HTTP/1.1 200 OK
