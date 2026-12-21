@@ -2,9 +2,11 @@
 title: Bindings
 ---
 
-We saw in [architecture](/articles/understanding-node-internals/architecture) that the bindings sit between JavaScript and the rest.
+`fs.open` is a JavaScript function, but opening a file is a system call, and JavaScript can't make system calls.
 
-Let's follow one call down to see how they work.
+Something has to translate between the two, and in Node, that's the bindings.
+
+Let's open the code and watch one call go down and come back up.
 
 ## From JavaScript to C++
 
