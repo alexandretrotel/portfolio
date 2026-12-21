@@ -40,7 +40,7 @@ By default, `pg-pool` keeps up to 10 connections, and closes the ones that stay 
 
 So your app pays for the connection setup once, not on every request.
 
-## Why that's not enough
+But, that's not enough
 
 A client-side pool only knows about its own process.
 
@@ -97,29 +97,3 @@ In statement pooling, the backend goes back after every single statement.
 PgBouncer refuses transactions with more than one statement in this mode, so it's only useful for apps that never use them.
 
 Most setups run transaction pooling.
-
-## What breaks in transaction mode
-
-Transaction pooling has a catch.
-
-Your next transaction can land on a different backend than the last one.
-
-So anything that lives on the backend, and not inside a transaction, can get lost, or worse, leak to another client.
-
-- `SET` changes a setting for the whole session, so the next client on that backend gets your setting, and you might not get it back. `SET LOCAL` only lasts until the end of the transaction, so it's safe.
-- Temporary tables live as long as the session, so they can disappear between two of your transactions.
-- Session-level advisory locks, taken with `pg_advisory_lock`, stay held by the backend, not by you. The transaction-level version, `pg_advisory_xact_lock`, is safe.
-- `LISTEN` registers the backend for notifications, so they would go to whichever client holds it next.
-- Cursors declared `WITH HOLD` outlive the transaction that created them.
-
-Prepared statements used to be on that list too.
-
-A named prepared statement is parsed once on one backend, with a `Parse` message, and only that backend knows about it.
-
-If your next `Bind` lands on another backend, Postgres answers that the statement doesn't exist.
-
-Since version 1.21, PgBouncer can track the prepared statements each client sends through the protocol, and prepare them again on whichever backend the client gets. You turn it on with `max_prepared_statements`.
-
-Statements prepared with SQL `PREPARE` still aren't tracked.
-
-A pooler saves Postgres from doing work it was never built to do at scale, but it only works if your app doesn't rely on the session staying the same.
