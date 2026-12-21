@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant J as lib/fs.js
+    participant C as node_file.cc
+    participant U as libuv
+    participant P as thread pool
+    J->>C: binding.open(path, flags, mode, req)
+    C->>U: uv_fs_open(..., callback)
+    U->>P: queue the work
+    C-->>J: returns
+    P->>P: open()
+    P-->>U: done
+    U->>C: callback, on the main thread
+    C->>J: req.oncomplete(err, fd)
