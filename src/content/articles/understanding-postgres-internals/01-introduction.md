@@ -2,11 +2,11 @@
 title: Introduction
 ---
 
-When I first discovered Postgres, it was just a database to me.
+When I first discovered Postgres, I thought it was just a place to store data in rows and columns.
 
-And my idea of a database was simple. A place to store data in rows and columns. Maybe relational, which to me meant that tables could point to each other. That was it.
+Later, I learned about indexes and how they make queries faster.
 
-Later, I learned about indexes and how they make queries faster. Then isolation levels, concurrent transactions, and everything else Postgres gives you on top of a lighter database like SQLite.
+Then isolation levels, concurrent transactions, and more...
 
 Every time I learned something new, I found out there was more underneath. Postgres turned out to be a lot more than what I imagined at first.
 
