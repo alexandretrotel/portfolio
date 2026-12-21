@@ -2,9 +2,11 @@
 title: Architecture
 ---
 
-Before going into any detail, let's look at the whole picture.
+The `node` binary looks like one program, but it's several projects packed together.
 
-By the end of this article, you'll be able to follow one HTTP request from the moment it reaches your machine to the moment Node answers.
+Some of it is JavaScript, some of it is C++, and a good part was written by other teams entirely.
+
+Here's how the pieces fit, before we open each one.
 
 ## Four layers
 
