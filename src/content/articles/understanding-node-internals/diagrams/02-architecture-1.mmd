@@ -1,0 +1,6 @@
+flowchart TB
+    app[your code] --> lib[core library in JavaScript]
+    lib --> bindings[C++ bindings]
+    bindings --> v8[V8]
+    bindings --> uv[libuv]
+    uv --> os[operating system]
