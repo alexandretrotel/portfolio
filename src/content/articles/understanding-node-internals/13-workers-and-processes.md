@@ -2,9 +2,9 @@
 title: Workers and processes
 ---
 
-Your JavaScript runs on one thread.
+Some work doesn't fit on one thread, like resizing a thousand images, or keeping all 16 cores of a server busy.
 
-When that's not enough, Node gives you three ways to use more.
+Node has three answers, and each one pays for its extra power differently.
 
 ## Worker threads
 
