@@ -2,9 +2,11 @@
 title: Wire protocol
 ---
 
-libpq, `pg`, `tokio-postgres`, and the Drizzle driver all speak the same language with the server, the Postgres wire protocol, version 3. It has been the same since Postgres 7.4 in 2003, with small additions in 3.2 for Postgres 18.
+libpq, `pg`, `tokio-postgres`, and the Drizzle driver all speak the same language with the server, the Postgres wire protocol, version 3.
 
-The protocol is a conversation of messages. The client sends one, the server answers with one or more, and so on until the connection closes.
+The protocol is a conversation of messages.
+
+The client sends one, the server answers with one or more, and so on until the connection closes.
 
 ## A message
 
@@ -26,9 +28,13 @@ The length is what lets the other side know where a message ends and the next on
 
 ## Opening a connection
 
-The first message is the only one without a type byte. The client sends a startup message with the protocol version and a few settings, like the user and the database.
+The first message is the only one without a type byte.
 
-The server answers with an authentication request. With the default `scram-sha-256` method, the client and the server exchange a few messages to prove the client knows the password without ever sending it.
+The client sends a startup message with the protocol version and a few settings, like the user and the database.
+
+The server answers with an authentication request.
+
+With the default `scram-sha-256` method, the client and the server exchange a few messages to prove the client knows the password without ever sending it.
 
 Once that's done, the server sends `AuthenticationOk`, then a list of its settings (`ParameterStatus`), a key to cancel queries later (`BackendKeyData`), and finally `ReadyForQuery`.
 
@@ -67,18 +73,26 @@ When you pass parameters, drivers use the extended query protocol. It splits the
   <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-3.svg" alt="Extended query: Parse, Bind, Describe, Execute, Sync, answered by ParseComplete, BindComplete, RowDescription, DataRow, CommandComplete, ReadyForQuery" />
 </picture>
 
-The client sends all five messages at once and doesn't wait between them. And since the values travel in their own message, they are never mixed with the SQL, which is why parameters protect you from SQL injection.
+The client sends all five messages at once and doesn't wait between them.
+
+And since the values travel in their own message, they are never mixed with the SQL, which is why parameters protect you from SQL injection.
 
 A named statement can be parsed once and then bound and executed many times, which is what a prepared statement is.
 
 ## Errors
 
-When something fails, the server sends an `ErrorResponse` instead of the rest of the answer. Its fields are a severity, a code like `23505` for a unique violation, a message, and sometimes a detail or a hint.
+When something fails, the server sends an `ErrorResponse` instead of the rest of the answer.
 
-In the extended protocol, the server then skips every message until the next `Sync`, and answers with `ReadyForQuery`. That's how the client and the server get back in step after an error.
+Its fields are a severity, a code like `23505` for a unique violation, a message, and sometimes a detail or a hint.
+
+In the extended protocol, the server then skips every message until the next `Sync`, and answers with `ReadyForQuery`.
+
+That's how the client and the server get back in step after an error.
 
 ## Canceling a query
 
 A backend runs one query at a time and only reads the next message once the current query is done, so the client can't stop a query by sending something on the same connection.
 
-To cancel, the client opens a second connection and sends a `CancelRequest` with the process ID and the secret key it received in `BackendKeyData`. The server finds that backend and tells it to stop. The answer to the original query then comes back as an error on the first connection.
+To cancel, the client opens a second connection and sends a `CancelRequest` with the process ID and the secret key it received in `BackendKeyData`.
+
+The server finds that backend and tells it to stop. The answer to the original query then comes back as an error on the first connection.
