@@ -28,8 +28,8 @@ A B-tree is the sorted list from the architecture part, cut into pages, with a p
 Take the index on `users.email`, with nine users.
 
 <picture>
-  <source srcset="/diagrams/understanding-postgres-internals/11-indexes-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/11-indexes-1.svg" alt="A B-tree root page pointing to three leaf pages, each mapping keys to tuple IDs" />
+  <source srcset="/diagrams/understanding-postgres-internals/12-indexes-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/12-indexes-1.svg" alt="A B-tree root page pointing to three leaf pages, each mapping keys to tuple IDs" />
 </picture>
 
 The three pages at the bottom are the leaves. Together, they hold every email in order, each with the `ctid` of its row in the table.

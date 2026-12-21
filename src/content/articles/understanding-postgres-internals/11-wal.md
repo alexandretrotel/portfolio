@@ -50,8 +50,8 @@ On disk, the WAL is cut into files of 16 MB in `pg_wal/`, called segments. Their
 Here is what happens when a transaction changes a row and commits.
 
 <picture>
-  <source srcset="/diagrams/understanding-postgres-internals/10-wal-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/10-wal-1.svg" alt="Commit sequence: change the page in shared buffers, insert WAL and commit records, flush the WAL, reply to the client; pages are written later" />
+  <source srcset="/diagrams/understanding-postgres-internals/11-wal-1-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/11-wal-1.svg" alt="Commit sequence: change the page in shared buffers, insert WAL and commit records, flush the WAL, reply to the client; pages are written later" />
 </picture>
 
 The records first go to the WAL buffers, a small area of shared memory. By default they take 1/32 of `shared_buffers`, up to one segment, so 4 MB with the default 128 MB.
@@ -95,8 +95,8 @@ A standby is a server that never stops recovering.
 The primary's walsender streams WAL records to the standby as they're written. The standby's walreceiver writes them to its own `pg_wal`, and its startup process replays them, exactly like after a crash. The result is a byte-for-byte copy of the primary, which can run read-only queries.
 
 <picture>
-  <source srcset="/diagrams/understanding-postgres-internals/10-wal-2-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/10-wal-2.svg" alt="Replication: on the primary a walsender streams the WAL to the standby's walreceiver, and the startup process replays it into data files" />
+  <source srcset="/diagrams/understanding-postgres-internals/11-wal-2-dark.svg" media="(prefers-color-scheme: dark)" />
+  <img src="/diagrams/understanding-postgres-internals/11-wal-2.svg" alt="Replication: on the primary a walsender streams the WAL to the standby's walreceiver, and the startup process replays it into data files" />
 </picture>
 
 The archiver copies each finished segment somewhere else, like object storage. With a base backup and the archived WAL, you can rebuild the database as it was at any moment, which is called point-in-time recovery.
