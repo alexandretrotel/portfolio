@@ -2,11 +2,11 @@
 title: Following one request
 ---
 
-We've seen every piece on its own.
+Time to put the pieces back together.
 
-Now let's follow one HTTP request through all of them.
+Take this server, start it, and send it a single request.
 
-Here is the server.
+Everything that happens next touches at least one of the previous chapters.
 
 ```js
 import { readFile } from "node:fs/promises";
