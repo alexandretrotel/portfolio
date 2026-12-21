@@ -1,0 +1,7 @@
+flowchart TB
+    timers --> pending[pending callbacks]
+    pending --> idle[idle, prepare]
+    idle --> poll
+    poll --> check
+    check --> close[close callbacks]
+    close --> timers
