@@ -2,18 +2,24 @@
 title: Introduction
 ---
 
-When I started with Node.js, I thought it was just JavaScript running on a server instead of in a browser.
+Node.js runs your JavaScript on a single thread.
 
-Later, I ran into the event loop, `process.nextTick`, streams that kept filling my memory, and a thread pool I didn't know existed.
+And yet, one Node process can keep thousands of connections open, read files, hash passwords, and answer requests, all at the same time.
 
-Every time I learned something new, I found out there was more underneath.
+For a long time, I just accepted that.
 
-Now, I want to take you with me on that journey.
+I wrote `await`, things happened in the background, and I never asked where the background was.
 
-Node.js is not a language. It's a runtime.
+Then a server froze because of one slow regular expression.
 
-It takes an engine built for browsers, V8, plugs it into a C library that talks to the operating system, libuv, and glues them together with a lot of C++ and JavaScript.
+Another one ran out of memory with a heap that looked almost empty.
 
-So understanding how it works will teach you a lot more than Node itself.
+A third got slow on login, and the culprit was a pool of four threads I had never heard of.
 
-You'll learn about compilers, garbage collection, how an operating system tells you a socket is ready, and how one thread can serve thousands of connections at once.
+None of these made sense from the JavaScript side. The answers were all one layer down.
+
+That layer is what this article is about.
+
+We'll start from the engine that runs your code, go through the C++ that connects it to the rest, and end in the kernel, where your server spends most of its time asleep.
+
+Then we'll put it all back together, and follow a single HTTP request from the socket to your handler and back.
