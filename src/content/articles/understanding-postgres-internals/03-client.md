@@ -111,4 +111,6 @@ By default it runs one query at a time, and if you send more, it queues them and
 
 That's why you use a pool as soon as your app handles more than one request at a time.
 
+More on that in [connection pooling](/articles/understanding-postgres-internals/connection-pooling).
+
 There is also `pg-native`, which swaps the pure JavaScript connection for libpq through native bindings, if you'd rather have libpq do the work underneath.

@@ -12,7 +12,7 @@ The postmaster listens on the socket. When a client connects, it forks a new pro
 
 The backend speaks the [wire protocol](/articles/understanding-postgres-internals/wire-protocol) with the client until it disconnects, and runs every query the client sends on its own.
 
-That's simple and safe. If one backend crashes, it doesn't take the memory of the others with it. But a process is not free. Each one has its own memory, and starting one takes time. That's why Postgres allows only 100 connections by default, and why poolers like PgBouncer exist. They keep a few backends open and share them between many clients.
+That's simple and safe. If one backend crashes, it doesn't take the memory of the others with it. But a process is not free. Each one has its own memory, and starting one takes time. That's why Postgres allows only 100 connections by default, and why poolers like PgBouncer exist. They keep a few backends open and share them between many clients, as we'll see in [connection pooling](/articles/understanding-postgres-internals/connection-pooling).
 
 ## Background processes
 
