@@ -202,7 +202,7 @@ importers:
         specifier: ^3.7.8
         version: 3.7.8
       '@astrojs/ts-content-mapper':
-        specifier: 0.2.1
+        specifier: ^0.2.1
         version: 0.2.1
       cf:
         specifier: ^1.2.0
@@ -222,11 +222,14 @@ importers:
       rehype-autolink-headings:
         specifier: ^7.1.0
         version: 7.1.0
+      rehype-external-links:
+        specifier: ^3.0.0
+        version: 3.0.0
       rumdl:
-        specifier: 0.4.1
-        version: 0.4.1
+        specifier: ^0.4.3
+        version: 0.4.3
       tsrs:
-        specifier: 7.1.0
+        specifier: ^7.1.0
         version: 7.1.0
       ultracite:
         specifier: ^8.4.0
@@ -1393,50 +1396,50 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@rumdl/cli-darwin-arm64@0.4.1':
-    resolution: {integrity: sha512-eIMrigf6/39erxKHWwHF32vL3N9ixieBdGUpUKwHZXZDu564OSP7hfS1xRkX0gi13tX2LC/WPCfx5QoVFupuNg==}
+  '@rumdl/cli-darwin-arm64@0.4.3':
+    resolution: {integrity: sha512-NCDG/1nhL7v3Vf1nxfbc4ujr3LjkNyDQP/e8P6VbGdUrHgbVTZeZXwaYX3K9Obz1EZoBmHG44eHw9AkPGSnWnw==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@rumdl/cli-darwin-x64@0.4.1':
-    resolution: {integrity: sha512-ww0Z2hxyZIHTF6s0i1RDrMhJSCR7DvGCwunKYHeECDjn1/XgR7MWM8p4fJIT1D7L3DmFSz4rbXqj/6pXOia69w==}
+  '@rumdl/cli-darwin-x64@0.4.3':
+    resolution: {integrity: sha512-kNQxGHi1VWrsewRGvSgop/qDqCyHU1WY94bkJOyUCMLazvEKLHQQ8AV4zfahNDP8rPKvJBWUf4apvRt2Pocv2g==}
     engines: {node: '>=18.0.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@rumdl/cli-linux-arm64-musl@0.4.1':
-    resolution: {integrity: sha512-PII0BcDsqeFdzDsL0JYwEuTIxkr6Y5DJnqTxgDZ05Vpep8H8tz0NS5jnadQJg4Xt0sIFK2zL+dd5HGfm2lhB3A==}
+  '@rumdl/cli-linux-arm64-musl@0.4.3':
+    resolution: {integrity: sha512-a1A8T+/4vGt/fw6GIdQ5In0UqTK69Xodw9PLyU2MJ1FoQfs6zc8mKNyeZkHH2JFQwcU+Z/qbHSHc6Ia4a6Vw3Q==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@rumdl/cli-linux-arm64@0.4.1':
-    resolution: {integrity: sha512-X/zprhbWV/0DKOJ72YHUyEhReSiyKSZ+SRWCMWTEZjI21nFvXGLRdm5RRr5T4uTxP1L9NfkPilK1RcSxTlpy3g==}
+  '@rumdl/cli-linux-arm64@0.4.3':
+    resolution: {integrity: sha512-7eiMYhDzjMsJa8vc5cVV5+4uJqlOU2aQJpYaDtwi4LQneSMTQi4Fv6OnP9IEoTP7TugxfsVkI/Q6hVFnX/94sw==}
     engines: {node: '>=18.0.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rumdl/cli-linux-x64-musl@0.4.1':
-    resolution: {integrity: sha512-5zOXRHzEJzmO0hBULaQeQg0Uzh+VMQVHKkY5cYEIMhHbuHXWnABIQxoOCIJaMdEyEeYj/ihlL9ULuhwQR3WI7w==}
+  '@rumdl/cli-linux-x64-musl@0.4.3':
+    resolution: {integrity: sha512-MN177Pg0Md9BfqiSrnol7ZBg20LZynG1qbB5f819C2t4Lc1dfZ6rChajmqMw3xq/Zi5WmCOe8ntylkLsMvQfwA==}
     engines: {node: '>=18.0.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@rumdl/cli-linux-x64@0.4.1':
-    resolution: {integrity: sha512-x7C4rKf4o3RQKIl8VKedMRPhGGlKlhzjNfbCeDvN0MR/wUN2TlNHkbK0sp89ymhhgLcSNMgwTIYBuvpi24+PVA==}
+  '@rumdl/cli-linux-x64@0.4.3':
+    resolution: {integrity: sha512-iliLga9ysV8yuLK2o7kcU3a6ep4Pawob+933/PcOtVDCshmNsLZ0UTFqo5Hz4hEVSNOjVl9A1kgW0y9lNg0rbA==}
     engines: {node: '>=18.0.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rumdl/cli-win32-x64@0.4.1':
-    resolution: {integrity: sha512-eyJPWuilUIUstaSmLwULQbWAOuenrtaCeSUM+KsV853q5Tr+ftWrVCntNbyExG9EegsgtZm71/oiFw1O+JU0Aw==}
+  '@rumdl/cli-win32-x64@0.4.3':
+    resolution: {integrity: sha512-+ePqB0ArWWM7sMiqmTUUsBIFlcT8gUpkpo7aomT+JTz9fpQ1JpImdSbyjU7JsimBt1bfh9ctViw4/z2wpljkgg==}
     engines: {node: '>=18.0.0'}
-    cpu: [x64]
+    cpu: [x64, arm64]
     os: [win32]
 
   '@sec-ant/readable-stream@0.4.1':
@@ -2022,6 +2025,10 @@ packages:
 
   iron-webcrypto@1.2.1:
     resolution: {integrity: sha512-feOM6FaSr6rEABp/eDfVseKyTMDt+KGpeB35SkVn9Tyn0CqvVsY3EwI0v5i8nMHyJnzCIQf7nsy3p41TPkJZhg==}
+
+  is-absolute-url@4.0.1:
+    resolution: {integrity: sha512-/51/TKE88Lmm7Gc4/8btclNXWS+g50wXhYJq8HWIBAGUBnoAdRu1aXeh364t/O7wXDAcTJDP8PNuNKWUDWie+A==}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
   is-alphabetical@2.0.1:
     resolution: {integrity: sha512-FWyyY60MeTNyeSRpkM2Iry0G9hpr7/9kD40mD/cGQEuilcZYS4okz8SN2Q6rLCJ8gbCt6fN+rC+6tMGS99LaxQ==}
@@ -2628,6 +2635,9 @@ packages:
   rehype-autolink-headings@7.1.0:
     resolution: {integrity: sha512-rItO/pSdvnvsP4QRB1pmPiNHUskikqtPojZKJPPPAVx9Hj8i8TwMBhofrrAYRhYOOBZH9tgmG5lPqDLuIWPWmw==}
 
+  rehype-external-links@3.0.0:
+    resolution: {integrity: sha512-yp+e5N9V3C6bwBeAC4n796kc86M4gJCdlVhiMTxIrJG5UHDMh+PJANf9heqORJbt1nrCbDwIlAZKjANIaVBbvw==}
+
   rehype-raw@7.0.0:
     resolution: {integrity: sha512-/aE8hCfKlQeA8LmyeyQvQF3eBiLRGNlfBJEvWH7ivp9sBqs7TNqBL5X3v157rM4IFETqDnIOO+z5M/biZbo9Ww==}
 
@@ -2693,8 +2703,8 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  rumdl@0.4.1:
-    resolution: {integrity: sha512-oKEpvUQr81nBCRHjHgqWiHjsqhOlyY82QT6smvyOocmc/ZqeA0bFYd/a2AgJeVwDPbdGe69fnOukqVH7mCOxnw==}
+  rumdl@0.4.3:
+    resolution: {integrity: sha512-NOjKN5O0aISb3NIf3HbWJ9k8W0K4xb2ZCyd7VRTPZGjqKymSJ6J7Mu1id2MfE0DoRqcGTUrfi4CcZ8H0yN/btg==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -4015,25 +4025,25 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@rumdl/cli-darwin-arm64@0.4.1':
+  '@rumdl/cli-darwin-arm64@0.4.3':
     optional: true
 
-  '@rumdl/cli-darwin-x64@0.4.1':
+  '@rumdl/cli-darwin-x64@0.4.3':
     optional: true
 
-  '@rumdl/cli-linux-arm64-musl@0.4.1':
+  '@rumdl/cli-linux-arm64-musl@0.4.3':
     optional: true
 
-  '@rumdl/cli-linux-arm64@0.4.1':
+  '@rumdl/cli-linux-arm64@0.4.3':
     optional: true
 
-  '@rumdl/cli-linux-x64-musl@0.4.1':
+  '@rumdl/cli-linux-x64-musl@0.4.3':
     optional: true
 
-  '@rumdl/cli-linux-x64@0.4.1':
+  '@rumdl/cli-linux-x64@0.4.3':
     optional: true
 
-  '@rumdl/cli-win32-x64@0.4.1':
+  '@rumdl/cli-win32-x64@0.4.3':
     optional: true
 
   '@sec-ant/readable-stream@0.4.1': {}
@@ -4759,6 +4769,8 @@ snapshots:
   inline-style-parser@0.2.9: {}
 
   iron-webcrypto@1.2.1: {}
+
+  is-absolute-url@4.0.1: {}
 
   is-alphabetical@2.0.1: {}
 
@@ -5627,6 +5639,15 @@ snapshots:
       unified: 11.0.5
       unist-util-visit: 5.2.0
 
+  rehype-external-links@3.0.0:
+    dependencies:
+      '@types/hast': 3.0.5
+      '@ungap/structured-clone': 1.4.0
+      hast-util-is-element: 3.0.0
+      is-absolute-url: 4.0.1
+      space-separated-tokens: 2.0.2
+      unist-util-visit: 5.2.0
+
   rehype-raw@7.0.0:
     dependencies:
       '@types/hast': 3.0.5
@@ -5775,15 +5796,15 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.5.1
       '@rolldown/binding-win32-x64-msvc': 1.5.1
 
-  rumdl@0.4.1:
+  rumdl@0.4.3:
     optionalDependencies:
-      '@rumdl/cli-darwin-arm64': 0.4.1
-      '@rumdl/cli-darwin-x64': 0.4.1
-      '@rumdl/cli-linux-arm64': 0.4.1
-      '@rumdl/cli-linux-arm64-musl': 0.4.1
-      '@rumdl/cli-linux-x64': 0.4.1
-      '@rumdl/cli-linux-x64-musl': 0.4.1
-      '@rumdl/cli-win32-x64': 0.4.1
+      '@rumdl/cli-darwin-arm64': 0.4.3
+      '@rumdl/cli-darwin-x64': 0.4.3
+      '@rumdl/cli-linux-arm64': 0.4.3
+      '@rumdl/cli-linux-arm64-musl': 0.4.3
+      '@rumdl/cli-linux-x64': 0.4.3
+      '@rumdl/cli-linux-x64-musl': 0.4.3
+      '@rumdl/cli-win32-x64': 0.4.3
 
   run-parallel@1.2.0:
     dependencies:
