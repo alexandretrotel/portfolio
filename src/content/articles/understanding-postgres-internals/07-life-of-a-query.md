@@ -41,9 +41,11 @@ The result is a query tree, where every name has been replaced by a reference to
 
 ## Rewriter
 
-The rewriter takes the query tree and changes it before anyone plans it. It does three main things.
+The rewriter takes the query tree and changes it before anyone plans it.
 
-The first is views. A view stores no data.
+It does three main things.
+
+The first is about views. A view stores no data.
 
 Postgres only keeps its query, as a rule saying "when someone reads this view, read this query instead". So say you create this view.
 
@@ -68,7 +70,9 @@ The third is row-level security.
 
 If a table has policies, like "users can only see their own rows", the rewriter adds their conditions to the query, so the rows you're not allowed to see are filtered out like any other `WHERE`.
 
-After this step, views don't exist anymore. The planner only sees tables and conditions.
+After this step, views don't exist anymore.
+
+The planner only sees tables and conditions.
 
 ## Planner
 
