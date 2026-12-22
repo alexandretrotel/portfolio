@@ -32,7 +32,7 @@ You can see every process running on your server with this query.
 SELECT pid, backend_type FROM pg_stat_activity;
 ```
 
-They fall into a few groups. Most of them get their own part later, so here is just what they're for. The ones marked "on demand" only run when a feature needs them.
+They fall into a few groups. Most of them get their own chapter later, so here is just what they're for. The ones marked "on demand" only run when a feature needs them.
 
 ### Writing data to disk
 
@@ -60,9 +60,9 @@ A walsender (on demand) streams the WAL to another server, and a walreceiver (on
 
 Parallel workers (on demand) split one query across several processes.
 
-## The ones without a part
+## The ones without a chapter
 
-A few processes don't fit in any later part of this article, so let's look at them here.
+A few processes don't fit in any later chapter of this article, so let's look at them here.
 
 The logical replication launcher always runs, even if you never use logical replication.
 

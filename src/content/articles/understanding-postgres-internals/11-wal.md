@@ -32,7 +32,7 @@ That only works with one rule, the one that gives the WAL its name.
 
 A change has to be in the WAL on disk before the page it changed can be written.
 
-We saw it in the shared buffers part, with the WAL position stored in every page header.
+We saw it in the shared buffers chapter, with the WAL position stored in every page header.
 
 ## Records
 

@@ -45,7 +45,7 @@ COMMIT;
 
 ## Row versions
 
-Remember the tuple header from the storage part, with its `xmin` and `xmax`. This is what they're for.
+Remember the tuple header from the storage chapter, with its `xmin` and `xmax`. This is what they're for.
 
 - An `INSERT` writes a new version with `xmin` set to its transaction ID.
 - A `DELETE` doesn't remove anything. It writes its transaction ID into the `xmax` of the version.

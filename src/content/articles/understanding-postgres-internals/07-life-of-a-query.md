@@ -148,4 +148,4 @@ Every step we've skipped so far happens inside the executor.
 
 It reads pages from shared memory or from disk, decides which version of a row you can see, and writes the change to the WAL.
 
-That's what the next parts are about.
+That's what the next chapters are about.

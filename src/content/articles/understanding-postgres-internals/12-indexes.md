@@ -31,7 +31,7 @@ Most of your indexes are B-trees, so that's the one we'll open.
 
 ## B-tree
 
-A B-tree is the sorted list from the architecture part, cut into pages, with a page on top that says where to look.
+A B-tree is the sorted list from the architecture chapter, cut into pages, with a page on top that says where to look.
 
 Take the index on `users.email`, with nine users.
 
