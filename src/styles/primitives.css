@@ -10,6 +10,7 @@
 
 .quiet {
   color: var(--muted-foreground);
+  font-size: var(--text-xs);
   text-decoration: none;
   transition: color var(--duration) ease;
 
