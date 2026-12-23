@@ -128,7 +128,7 @@ blockquote {
 }
 
 strong {
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-medium);
 }
 
 a {
