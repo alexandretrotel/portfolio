@@ -26,13 +26,9 @@ import { SITE } from "@data/site";
     align-self: center;
     width: 100%;
     max-width: var(--width);
-    padding-top: 2rem;
+    padding-top: var(--page-top);
     color: var(--muted-foreground);
     text-decoration: none;
-
-    @media (min-width: 48rem) {
-      padding-top: 5rem;
-    }
   }
 
   span {
@@ -65,7 +61,7 @@ import { SITE } from "@data/site";
     a {
       position: fixed;
       z-index: 20;
-      top: 5rem;
+      top: var(--page-top);
       right: calc(50% + var(--width) / 2 + 4rem);
       width: auto;
       padding: 0;
@@ -106,7 +102,7 @@ import { SITE } from "@data/site";
       svg {
         transition:
           opacity var(--duration) ease,
-          translate 0.3s var(--ease-out),
+          translate 0.3s cubic-bezier(0.19, 1, 0.22, 1),
           visibility 0s var(--duration);
       }
 

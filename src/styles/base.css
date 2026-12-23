@@ -56,9 +56,9 @@ body {
   font-family: var(--font-sans);
   font-size: var(--text-sm);
   font-size-adjust: from-font;
-  font-weight: var(--weight);
+  font-weight: var(--weight-normal);
   line-height: 1.25rem;
-  letter-spacing: var(--tracking);
+  letter-spacing: -0.00563rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -90,11 +90,7 @@ main {
   width: 100%;
   max-width: var(--width);
   margin-inline: auto;
-  padding-block: 2rem 2.5rem;
-
-  @media (min-width: 48rem) {
-    padding-top: 5rem;
-  }
+  padding-block: var(--page-top) 2.5rem;
 
   & > ul:not([class]) {
     padding-left: 1.25rem;
@@ -134,7 +130,7 @@ body > footer {
     display: inline-block;
     padding-block: 0.25rem;
     text-decoration: none;
-    transition: color 0.15s ease;
+    transition: color var(--duration) ease;
 
     @media (hover: hover) {
       &:hover {
@@ -148,7 +144,7 @@ h1,
 h2,
 h3 {
   font-size: inherit;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   text-wrap: balance;
 }
 
@@ -159,7 +155,7 @@ blockquote {
 }
 
 strong {
-  font-weight: 560;
+  font-weight: var(--weight-strong);
 }
 
 a {

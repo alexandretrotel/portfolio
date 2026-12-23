@@ -12,12 +12,12 @@ article > .intro {
 
 article > .intro h1 {
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: var(--weight-strong);
 }
 
 article h2 {
   margin-top: 2.25rem;
-  font-weight: 560;
+  font-weight: var(--weight-strong);
 }
 
 article h3 {
@@ -25,13 +25,7 @@ article h3 {
 }
 
 article :is(h2, h3) {
-  scroll-margin-top: 4rem;
-}
-
-@media (min-width: 48rem) {
-  article :is(h2, h3) {
-    scroll-margin-top: 6rem;
-  }
+  scroll-margin-top: calc(var(--page-top) + 1rem);
 }
 
 article :is(h2, h3) > a {
