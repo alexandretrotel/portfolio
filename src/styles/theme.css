@@ -3,10 +3,10 @@
 
   --background: light-dark(#fdfdfc, #111110);
   --foreground: light-dark(#111, #ededec);
-  --soft-foreground: light-dark(rgb(17 17 17 / 0.65), rgb(237 237 236 / 0.7));
-  --muted-foreground: light-dark(rgb(17 17 17 / 0.4), rgb(237 237 236 / 0.45));
+  --soft-foreground: light-dark(rgb(17 17 17 / 0.75), rgb(237 237 236 / 0.75));
+  --muted-foreground: light-dark(rgb(17 17 17 / 0.6), rgb(237 237 236 / 0.55));
   --muted: light-dark(#f4f4f3, #1b1b1a);
   --border: light-dark(#e6e6e5, #2e2e2d);
-  --underline: light-dark(#d9d9d9, #3d3d3c);
-  --focus: light-dark(rgb(0 122 255 / 0.5), rgb(100 170 255 / 0.6));
+  --underline: light-dark(#8f8f8f, #666665);
+  --focus: light-dark(rgb(0 122 255 / 0.9), rgb(100 170 255 / 0.6));
 }
