@@ -20,7 +20,9 @@ One small transaction can touch a table page, a few index pages, the free space 
 
 And a page is 8 KB, even when you changed 10 bytes of it.
 
-The WAL is one stream of records, written one after the other at the end of a file. Appending is the fastest thing a disk can do.
+The WAL is one stream of records, written one after the other at the end of a file.
+
+Appending is the fastest thing a disk can do.
 
 At commit, Postgres only needs to make sure the records of that transaction reached the disk.
 
