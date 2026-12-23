@@ -186,7 +186,9 @@ That's one reason to leave some free space in pages of tables that get a lot of 
 
 Transaction IDs are 32-bit numbers, so there are about 4 billion of them, and a busy server can go through that in a few weeks.
 
-Postgres compares them in a circle. From any ID, the 2 billion before it are in the past and the 2 billion after it are in the future.
+Postgres compares them in a circle.
+
+From any ID, the 2 billion before it are in the past and the 2 billion after it are in the future.
 
 So a row written long enough ago would suddenly look like it was written in the future, and disappear.
 
