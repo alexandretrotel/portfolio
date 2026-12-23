@@ -58,7 +58,9 @@ rmgr: Btree       len (rec/tot):     64/    64, tx:        812, lsn: 0/0151D1E8,
 rmgr: Transaction len (rec/tot):     34/    34, tx:        812, lsn: 0/0151D228, prev 0/0151D1E8, desc: COMMIT 2026-11-22 10:14:03.118204 UTC
 ```
 
-One `INSERT` gives three records. The row goes into page 0 of the table, its key into page 1 of an index, then the commit.
+One `INSERT` gives three records.
+
+The row goes into page 0 of the table, its key into page 1 of an index, then the commit.
 
 ## LSN
 
