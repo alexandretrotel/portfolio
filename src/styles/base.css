@@ -97,6 +97,10 @@ body {
 main {
   flex: 1;
   padding-block: var(--page-top) var(--space-6);
+
+  &:last-child {
+    padding-bottom: var(--page-top);
+  }
 }
 
 article {
