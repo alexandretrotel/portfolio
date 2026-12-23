@@ -132,7 +132,9 @@ It's best when there are many matches spread across the table, and it can combin
 
 An index-only scan skips the table entirely when the index has every column the query needs.
 
-It still has to know the row is visible, so it checks the visibility map. If the page is marked all-visible, it doesn't read it.
+It still has to know the row is visible, so it checks the visibility map.
+
+If the page is marked all-visible, it doesn't read it.
 
 ```sql
 EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, BUFFERS OFF, SUMMARY OFF)
