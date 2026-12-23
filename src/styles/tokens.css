@@ -6,7 +6,7 @@
   --text-small: calc(1rem / var(--ratio));
   --text-base: 1rem;
   --text-section: calc(1rem * var(--ratio));
-  --text-title: calc(1rem * pow(var(--ratio), 3));
+  --text-title: calc(1rem * pow(var(--ratio), 2));
 
   --leading-base: 1.6;
   --leading-heading: 1.25;
