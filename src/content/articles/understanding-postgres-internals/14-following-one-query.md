@@ -81,11 +81,15 @@ It sets `xmax` of the old version to 9120. That's also the row lock.
 
 Anyone else trying to update this row will now wait for transaction 9120 to end.
 
-Then it writes the new version, with `name = 'Anna'` and `xmin` 9120. `name` isn't indexed and page 7 has room, so it's a HOT update.
+Then it writes the new version, with `name = 'Anna'` and `xmin` 9120.
+
+`name` isn't indexed and page 7 has room, so it's a HOT update.
 
 The new version goes on the same page, at `(7,5)`, and the old one points to it. No index is touched.
 
-The page is now dirty in shared buffers. Nothing has been written to the table file.
+The page is now dirty in shared buffers.
+
+Nothing has been written to the table file.
 
 ## WAL
 
