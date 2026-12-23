@@ -5,7 +5,8 @@ A small [Astro](https://astro.build) site deployed to Cloudflare as static files
 ## Commands
 
 ```sh
-pnpm install        # node version in .node-version, pnpm version in package.json
+mise install        # node and pnpm, versions in mise.toml
+pnpm install        # dependencies
 
 pnpm run dev        # local dev server
 pnpm run build      # build to dist/

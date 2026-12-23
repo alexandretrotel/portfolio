@@ -23,9 +23,5 @@
     "oxfmt": "^0.84.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-external-links": "^3.0.0"
-  },
-  "engines": {
-    "node": ">=26"
-  },
-  "packageManager": "pnpm@12.30.1"
+  }
 }
