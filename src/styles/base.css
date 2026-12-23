@@ -11,7 +11,8 @@ h3,
 p,
 ul,
 ol,
-pre {
+pre,
+blockquote {
   margin: 0;
 }
 
@@ -187,4 +188,43 @@ a {
     color: var(--muted-foreground);
     font-variant-numeric: tabular-nums;
   }
+}
+
+blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--underline);
+  color: var(--soft-foreground);
+
+  & > * + * {
+    margin-top: 0.75rem;
+  }
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: inherit;
+  letter-spacing: 0;
+}
+
+:not(pre) > code {
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.3125rem;
+  background: var(--muted);
+  color: var(--soft-foreground);
+  font-size: 0.9em;
+}
+
+pre {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--muted);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  scrollbar-width: none;
+}
+
+.astro-code,
+.astro-code span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }

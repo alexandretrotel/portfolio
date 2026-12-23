@@ -52,56 +52,12 @@ article > p + :is(ul, ol) {
   }
 }
 
-blockquote {
-  margin: 0;
-  padding-left: 1rem;
-  border-left: 2px solid var(--underline);
-  color: var(--soft-foreground);
-}
-
 article > * + blockquote {
   margin-top: 1.5rem;
 }
 
-blockquote > * + * {
-  margin-top: 0.75rem;
-}
-
-code {
-  padding: 0.1rem 0.3rem;
-  border-radius: 0.3125rem;
-  background: var(--muted);
-  color: var(--soft-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.9em;
-  letter-spacing: 0;
-}
-
-pre {
-  padding: 0.875rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--muted);
-  font-size: var(--text-xs);
-  line-height: 1.55;
-  scrollbar-width: none;
-}
-
 article > pre {
   margin-block: 1.25rem;
-}
-
-pre code {
-  padding: 0;
-  border-radius: 0;
-  background: none;
-  color: inherit;
-  font-size: inherit;
-}
-
-.astro-code,
-.astro-code span {
-  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 @media (max-width: 32.5rem) {
