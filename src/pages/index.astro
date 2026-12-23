@@ -1,5 +1,6 @@
 ---
 import Footer from "@components/Footer.astro";
+import LinkList from "@components/LinkList.astro";
 import PageHeader from "@components/PageHeader.astro";
 import {
   FOOTER_LINKS,
@@ -28,41 +29,8 @@ const articles = await getArticles();
       (HX23)
     </PageHeader>
 
-    <h2>Writing</h2>
-    <ul>
-      {articles.map((article) => (
-        <li>
-          <a href={article.path}>{article.title}</a>
-        </li>
-      ))}
-    </ul>
+    <LinkList title="Writing" links={articles} />
   </main>
 
   <Footer links={FOOTER_LINKS} />
 </Document>
-
-<style>
-  h2 {
-    margin-top: 3rem;
-    color: var(--muted-foreground);
-    font-weight: var(--weight-normal);
-  }
-
-  h2 + ul {
-    margin-top: 0.75rem;
-
-    & > li + li {
-      margin-top: 0.5rem;
-    }
-
-    & a {
-      transition: opacity var(--duration) ease;
-    }
-
-    @media (hover: hover) {
-      &:has(a:hover) a:not(:hover) {
-        opacity: 0.3;
-      }
-    }
-  }
-</style>

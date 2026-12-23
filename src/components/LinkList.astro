@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  links: { title: string; path: string }[];
+}
+
+const { title, links } = Astro.props;
+---
+
+<h2>{title}</h2>
+<ul>
+  {links.map((link) => (
+    <li>
+      <a href={link.path}>{link.title}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  h2 {
+    margin-top: 3rem;
+    color: var(--muted-foreground);
+    font-weight: var(--weight-normal);
+  }
+
+  ul {
+    margin-top: 0.75rem;
+
+    @media (hover: hover) {
+      &:has(a:hover) a:not(:hover) {
+        opacity: 0.3;
+      }
+    }
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+
+  a {
+    transition: opacity var(--duration) ease;
+  }
+</style>
