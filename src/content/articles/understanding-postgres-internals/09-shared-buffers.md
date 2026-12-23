@@ -44,9 +44,13 @@ The backend reads or changes it, holding a lock on the page content for the time
 
 ## Choosing which page to evict
 
-When there's no room, Postgres needs to pick a page to throw away. It uses an algorithm called clock sweep.
+When there's no room, Postgres needs to pick a page to throw away.
 
-Picture the slots on a clock, with a hand pointing to one of them. To find a victim, the hand moves forward slot by slot.
+It uses an algorithm called clock sweep.
+
+Picture the slots on a clock, with a hand pointing to one of them.
+
+To find a victim, the hand moves forward slot by slot.
 
 - If the page is pinned, it skips it.
 - If its usage count is above 0, it lowers it by one and moves on.
