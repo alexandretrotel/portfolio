@@ -5,18 +5,19 @@ run() {
   pnpm --silent dlx --package=@mermaid-js/mermaid-cli "$@"
 }
 
+render() {
+  run mmdc -q -b transparent -c scripts/mermaid.json -i "$1" -o "$2" -t "$3"
+}
+
 run puppeteer browsers install chrome-headless-shell > /dev/null
 
-config=$(mktemp)
-echo '{"fontFamily":"system-ui, sans-serif"}' > "$config"
-trap 'rm -f "$config"' EXIT
-
 for src in src/content/articles/*/diagrams/*.mmd; do
-  article=$(basename "$(dirname "$(dirname "$src")")")
-  out="public/diagrams/$article/$(basename "$src" .mmd)"
+  article=${src#src/content/articles/}
+  out=public/diagrams/${article%%/*}/$(basename "$src" .mmd)
   mkdir -p "$(dirname "$out")"
-  run mmdc -q -b transparent -c "$config" -t neutral -i "$src" -o "$out.svg"
-  run mmdc -q -b transparent -c "$config" -t dark -i "$src" -o "$out-dark.svg"
+  render "$src" "$out.svg" neutral
+  render "$src" "$out-dark.svg" dark
 done
 
+# Mermaid only sets a maximum width, so give each SVG its real width.
 perl -pi -e 's/width="100%"(.*?)max-width: ([\d.]+)px;/width="$2"$1max-width: $2px;/' public/diagrams/*/*.svg
