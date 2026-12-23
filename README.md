@@ -1,32 +1,29 @@
 # portfolio
 
-A small [Astro](https://astro.build) site deployed to Cloudflare Workers static assets.
+A small [Astro](https://astro.build) site deployed to Cloudflare as static files.
 
 ## Commands
 
 ```sh
-fnm install   # installs node from .node-version (pnpm comes from packageManager)
-pnpm install  # also installs the lefthook pre-commit hook
+pnpm install        # node version in .node-version, pnpm version in package.json
 
-pnpm run dev           # local dev server
-pnpm run build         # build to dist/
-pnpm run preview       # serve the built site locally
-pnpm run deploy        # build and deploy with wrangler
-
-pnpm run typecheck     # astro sync + tsrs (with @astrojs/ts-content-mapper)
-pnpm run check         # lint and format check (ultracite)
-pnpm run fix           # lint and format, applying fixes
+pnpm run dev        # local dev server
+pnpm run build      # build to dist/
+pnpm run preview    # serve the built site locally
+pnpm run deploy     # build and deploy to Cloudflare
+pnpm run format     # format the code
+pnpm run diagrams   # render the Mermaid diagrams to SVG
 ```
 
 ## Design system
 
 Each layer only uses the ones above it.
 
-| Layer | Location | Content |
-| --- | --- | --- |
-| Tokens | `src/styles/tokens.css` | type, weights, spacing, sizes and motion |
-| Theme | `src/styles/theme.css` | light and dark colors |
-| Base | `src/styles/base.css` | reset and bare HTML elements |
-| Primitives | `src/styles/{primitives,prose}.css` | `.container`, `.flow`, `.quiet` and `.prose` |
-| Components | `src/components` | markup with scoped styles, data through props |
-| Pages | `src/layouts` and `src/pages` | composition only, no styles |
+| Layer      | Location                            | Content                                       |
+| ---------- | ----------------------------------- | --------------------------------------------- |
+| Tokens     | `src/styles/tokens.css`             | type, weights, spacing, sizes and motion      |
+| Theme      | `src/styles/theme.css`              | light and dark colors                         |
+| Base       | `src/styles/base.css`               | reset and bare HTML elements                  |
+| Primitives | `src/styles/{primitives,prose}.css` | `.container`, `.flow`, `.quiet` and `.prose`  |
+| Components | `src/components`                    | markup with scoped styles, data through props |
+| Pages      | `src/layouts` and `src/pages`       | composition only, no styles                   |
