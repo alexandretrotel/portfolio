@@ -1,12 +1,6 @@
 .prose {
-  & > :is(p, ul, ol, blockquote) {
-    line-height: 1.625rem;
-  }
-
   & h2 {
     margin-top: 2.25rem;
-    font-size: 1.125rem;
-    font-weight: var(--weight-strong);
   }
 
   & h3 {

@@ -63,10 +63,10 @@ body {
     max(var(--gutter), env(safe-area-inset-right, 0px));
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   font-size-adjust: from-font;
   font-weight: var(--weight-normal);
-  line-height: 1.5rem;
+  line-height: var(--leading-base);
   letter-spacing: -0.00563rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -108,8 +108,17 @@ h1,
 h2,
 h3 {
   font-size: inherit;
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-heading);
   text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-title);
+}
+
+h2 {
+  font-size: var(--text-section);
 }
 
 p,
@@ -170,8 +179,7 @@ pre {
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   background: var(--muted);
-  font-size: var(--text-xs);
-  line-height: 1.55;
+  font-size: var(--text-small);
   scrollbar-width: none;
 }
 

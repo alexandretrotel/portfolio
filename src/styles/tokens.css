@@ -2,11 +2,16 @@
   --font-sans: system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
 
-  --text-xs: 0.875rem;
-  --text-sm: 1rem;
+  --ratio: 1.125;
+  --text-small: calc(1rem / var(--ratio));
+  --text-base: 1rem;
+  --text-section: calc(1rem * var(--ratio));
+  --text-title: calc(1rem * pow(var(--ratio), 3));
+
+  --leading-base: 1.6;
+  --leading-heading: 1.25;
 
   --weight-normal: 400;
-  --weight-medium: 500;
   --weight-strong: 600;
 
   --width: 36.375rem;
