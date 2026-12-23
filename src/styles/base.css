@@ -67,7 +67,6 @@ body {
   font-size-adjust: from-font;
   font-weight: var(--weight-normal);
   line-height: var(--leading-base);
-  letter-spacing: -0.00563rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -163,7 +162,6 @@ blockquote {
 
 code {
   font-family: var(--font-mono);
-  letter-spacing: 0;
 }
 
 :not(pre) > code {
