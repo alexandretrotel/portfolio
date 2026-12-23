@@ -152,13 +152,11 @@ When Postgres starts after a crash, the startup process reads the redo point fro
 
 For each record, it compares the record's LSN with the LSN in the page header.
 
-If the page is already newer, the change reached the disk before the crash, and it skips it. Otherwise it applies it.
+If the page is already newer, the change reached the disk before the crash, and it skips it.
+
+Otherwise it applies it.
 
 Then the database is in the state of the last record.
-
-Transactions that had a commit record are there.
-
-The ones that didn't have no commit in `pg_xact`, so their rows are invisible, as if they never happened.
 
 ## Replication
 
