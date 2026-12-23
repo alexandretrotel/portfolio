@@ -25,7 +25,9 @@ Postgres has six kinds of index built in, each for a different kind of search.
 - GIN, an inverted index for values that contain many items, like arrays, `jsonb`, and full-text search.
 - BRIN, a tiny summary of each block of pages, for huge tables where values follow the physical order, like timestamps.
 
-Extensions can add more. `pgvector`, for example, adds indexes for vector search.
+Extensions can add more.
+
+`pgvector`, for example, adds indexes for vector search.
 
 Most of your indexes are B-trees, so that's the one we'll open.
 
