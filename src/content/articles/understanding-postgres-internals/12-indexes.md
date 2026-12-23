@@ -159,7 +159,9 @@ For a query on `city` alone, the cities are scattered across every country.
 
 Since Postgres 18, a B-tree can still use it with a skip scan.
 
-It jumps to each distinct country and searches for the city inside it. That works well when the first column has few distinct values, and badly when it has millions.
+It jumps to each distinct country and searches for the city inside it.
+
+That works well when the first column has few distinct values, and badly when it has millions.
 
 ## The cost
 
