@@ -48,7 +48,9 @@ A table also has a few companion files, called forks.
 
 Every file is cut into pages of 8 KB.
 
-A page is the smallest unit Postgres reads or writes. Even to read one row, it loads the whole page.
+A page is the smallest unit Postgres reads or writes.
+
+Even to read one row, it loads the whole page.
 
 This is what a page of a table looks like.
 
