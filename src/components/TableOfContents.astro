@@ -11,11 +11,7 @@ const { links, current } = Astro.props;
   <ol>
     {links.map((link) => (
       <li>
-        <a
-          class="quiet"
-          href={link.path}
-          aria-current={link.path === current ? "page" : undefined}
-        >
+        <a class="quiet" href={link.path} aria-current={link.path === current ? "page" : undefined}>
           {link.title}
         </a>
       </li>

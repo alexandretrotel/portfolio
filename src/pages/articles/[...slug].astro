@@ -16,7 +16,7 @@ export const getStaticPaths = async () => {
         prev: article.chapters[index - 1],
         next: article.chapters[index + 1],
       },
-    }))
+    })),
   );
 };
 
@@ -31,9 +31,7 @@ const hasChapters = article.chapters.length > 1;
   path={chapter.path}
   date={article.date}
 >
-  {hasChapters && (
-    <TableOfContents links={article.chapters} current={chapter.path} />
-  )}
+  {hasChapters && <TableOfContents links={article.chapters} current={chapter.path} />}
 
   <div class="prose flow">
     <Content />

@@ -5,10 +5,7 @@ export const SITE = {
   description: "Alexandre Trotel, backend engineer at Tengo (HX23).",
   twitter: "@alexandretrotel",
   jobTitle: "Backend engineer",
-  sameAs: [
-    "https://github.com/alexandretrotel",
-    "https://x.com/alexandretrotel",
-  ],
+  sameAs: ["https://github.com/alexandretrotel", "https://x.com/alexandretrotel"],
 } as const;
 
 export const FOOTER_LINKS = [

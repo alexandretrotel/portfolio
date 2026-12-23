@@ -38,32 +38,28 @@ export const getArticles = async (): Promise<Article[]> => {
     getCollection("articles"),
     getCollection("chapters"),
   ]);
-  const sortedChapterEntries = chapterEntries.toSorted((a, b) =>
-    a.id.localeCompare(b.id)
-  );
+  const sortedChapterEntries = chapterEntries.toSorted((a, b) => a.id.localeCompare(b.id));
   const chapterEntriesByArticleSlug = Map.groupBy(
     sortedChapterEntries,
-    (chapterEntry) => parseChapterId(chapterEntry.id).articleSlug
+    (chapterEntry) => parseChapterId(chapterEntry.id).articleSlug,
   );
 
-  const articles = articleEntries.map(
-    ({ id: articleSlug, data: metadata }): Article => {
-      const chapters = (chapterEntriesByArticleSlug.get(articleSlug) ?? []).map(
-        (chapterEntry) => toChapter(chapterEntry)
-      );
-      const [firstChapter] = chapters;
-      if (!firstChapter) {
-        throw new Error(`Article "${articleSlug}" has no chapters`);
-      }
-      return {
-        path: firstChapter.path,
-        title: metadata.title,
-        description: metadata.description,
-        date: metadata.date,
-        chapters,
-      };
+  const articles = articleEntries.map(({ id: articleSlug, data: metadata }): Article => {
+    const chapters = (chapterEntriesByArticleSlug.get(articleSlug) ?? []).map((chapterEntry) =>
+      toChapter(chapterEntry),
+    );
+    const [firstChapter] = chapters;
+    if (!firstChapter) {
+      throw new Error(`Article "${articleSlug}" has no chapters`);
     }
-  );
+    return {
+      path: firstChapter.path,
+      title: metadata.title,
+      description: metadata.description,
+      date: metadata.date,
+      chapters,
+    };
+  });
 
   return articles.toSorted((a, b) => b.date.getTime() - a.date.getTime());
 };

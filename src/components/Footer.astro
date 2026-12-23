@@ -11,12 +11,7 @@ const { links } = Astro.props;
     <ul>
       {links.map((link) => (
         <li>
-          <a
-            class="quiet"
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="quiet" href={link.url} target="_blank" rel="noopener noreferrer">
             {link.name}
           </a>
         </li>
@@ -27,8 +22,7 @@ const { links } = Astro.props;
 
 <style>
   footer {
-    padding-block: var(--space-6)
-      calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+    padding-block: var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
 
     @media (min-width: 48rem) {
       padding-bottom: var(--space-7);
