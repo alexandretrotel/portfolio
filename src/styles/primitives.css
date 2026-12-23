@@ -1,0 +1,25 @@
+.container {
+  width: 100%;
+  max-width: var(--width);
+  margin-inline: auto;
+}
+
+.flow > * + * {
+  margin-top: 1rem;
+}
+
+.quiet {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color var(--duration) ease;
+
+  &[aria-current] {
+    color: var(--foreground);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+}

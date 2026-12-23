@@ -17,7 +17,7 @@ const articles = await getArticles();
   path="/"
   jsonLd={[PROFILE_PAGE_JSON_LD, WEBSITE_JSON_LD]}
 >
-  <main>
+  <main class="flow container">
     <header class="intro">
       <h1>{SITE.name}</h1>
       <p>
@@ -39,12 +39,17 @@ const articles = await getArticles();
     </ul>
   </main>
 
-  <footer>
+  <footer class="container">
     <nav aria-label="Links">
       <ul>
         {FOOTER_LINKS.map((link) => (
           <li>
-            <a href={link.url} target="_blank" rel="noopener noreferrer">
+            <a
+              class="quiet"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {link.name}
             </a>
           </li>

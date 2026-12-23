@@ -2,7 +2,7 @@
 import { SITE } from "@data/site";
 ---
 
-<a href="/">
+<a class="quiet container" href="/">
   <span>{SITE.name}</span>
   <svg width="7" height="12" viewBox="0 0 7 12" aria-hidden="true">
     <path d="M5.75 1.25 1.25 6l4.5 4.75" />
@@ -23,16 +23,7 @@ import { SITE } from "@data/site";
 <style>
   a {
     position: relative;
-    align-self: center;
-    width: 100%;
-    max-width: var(--width);
     padding-top: var(--page-top);
-    color: var(--muted-foreground);
-    text-decoration: none;
-  }
-
-  span {
-    transition: color var(--duration) ease;
   }
 
   svg {
@@ -49,12 +40,6 @@ import { SITE } from "@data/site";
     opacity: 0;
     visibility: hidden;
     translate: -0.25rem 0;
-  }
-
-  @media (hover: hover) {
-    a:hover span {
-      color: var(--foreground);
-    }
   }
 
   @media (min-width: 64rem) {
@@ -82,21 +67,9 @@ import { SITE } from "@data/site";
       pointer-events: auto;
     }
 
-    @media (hover: hover) {
-      :global([data-scrolled]) a:hover {
-        color: var(--foreground);
-      }
-    }
-
     @media (prefers-reduced-motion: no-preference) {
-      a {
-        transition: color var(--duration) ease;
-      }
-
       span {
-        transition:
-          color var(--duration) ease,
-          opacity var(--duration) ease;
+        transition: opacity var(--duration) ease;
       }
 
       svg {

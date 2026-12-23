@@ -96,23 +96,11 @@ body {
 
 main {
   flex: 1;
-  width: 100%;
-  max-width: var(--width);
-  margin-inline: auto;
   padding-block: var(--page-top) 2.5rem;
 }
 
-main > * + *,
-article > * + * {
-  margin-top: 1rem;
-}
-
 body > footer {
-  width: 100%;
-  max-width: var(--width);
-  margin-inline: auto;
   padding-block: 2.5rem calc(3rem + env(safe-area-inset-bottom, 0px));
-  color: var(--muted-foreground);
   font-size: var(--text-xs);
   letter-spacing: -0.0025rem;
 
@@ -129,14 +117,6 @@ body > footer {
   & a {
     display: inline-block;
     padding-block: 0.25rem;
-    text-decoration: none;
-    transition: color var(--duration) ease;
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--foreground);
-      }
-    }
   }
 }
 

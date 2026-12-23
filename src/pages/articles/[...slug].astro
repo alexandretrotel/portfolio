@@ -39,12 +39,12 @@ const hasChapters = article.chapters.length > 1;
   {hasChapters && (
     <nav aria-label="Chapters">
       {prev && (
-        <a href={prev.path} rel="prev">
+        <a class="quiet" href={prev.path} rel="prev">
           ← {prev.title}
         </a>
       )}
       {next && (
-        <a href={next.path} rel="next">
+        <a class="quiet" href={next.path} rel="next">
           {next.title} →
         </a>
       )}
@@ -60,18 +60,10 @@ const hasChapters = article.chapters.length > 1;
 
     & a {
       padding-block: 0.5rem;
-      text-decoration: none;
-      transition: opacity var(--duration) ease;
 
       &[rel="next"] {
         margin-left: auto;
         text-align: right;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          opacity: 0.6;
-        }
       }
     }
   }

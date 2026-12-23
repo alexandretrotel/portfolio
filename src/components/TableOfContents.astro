@@ -14,6 +14,7 @@ const { chapters, current } = Astro.props;
     {chapters.map((chapter) => (
       <li>
         <a
+          class="quiet"
           href={chapter.path}
           aria-current={chapter.slug === current.slug ? "page" : undefined}
         >
@@ -27,22 +28,6 @@ const { chapters, current } = Astro.props;
 <style>
   nav {
     display: none;
-    color: var(--muted-foreground);
-
-    & a {
-      text-decoration: none;
-      transition: color var(--duration) ease;
-
-      &[aria-current] {
-        color: var(--foreground);
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--foreground);
-        }
-      }
-    }
 
     @media (min-width: 75rem) {
       display: block;
