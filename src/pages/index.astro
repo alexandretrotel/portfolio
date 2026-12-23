@@ -1,4 +1,5 @@
 ---
+import Footer from "@components/Footer.astro";
 import PageHeader from "@components/PageHeader.astro";
 import {
   FOOTER_LINKS,
@@ -37,24 +38,7 @@ const articles = await getArticles();
     </ul>
   </main>
 
-  <footer class="container">
-    <nav aria-label="Links">
-      <ul>
-        {FOOTER_LINKS.map((link) => (
-          <li>
-            <a
-              class="quiet"
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {link.name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </footer>
+  <Footer links={FOOTER_LINKS} />
 </Document>
 
 <style>

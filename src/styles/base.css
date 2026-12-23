@@ -99,27 +99,6 @@ main {
   padding-block: var(--page-top) 2.5rem;
 }
 
-body > footer {
-  padding-block: 2.5rem calc(3rem + env(safe-area-inset-bottom, 0px));
-  font-size: var(--text-xs);
-  letter-spacing: -0.0025rem;
-
-  @media (min-width: 48rem) {
-    padding-bottom: 5rem;
-  }
-
-  & ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-  }
-
-  & a {
-    display: inline-block;
-    padding-block: 0.25rem;
-  }
-}
-
 h1,
 h2,
 h3 {

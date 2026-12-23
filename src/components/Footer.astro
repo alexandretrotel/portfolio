@@ -1,0 +1,49 @@
+---
+interface Props {
+  links: readonly { name: string; url: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<footer class="container">
+  <nav aria-label="Links">
+    <ul>
+      {links.map((link) => (
+        <li>
+          <a
+            class="quiet"
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {link.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    padding-block: 2.5rem calc(3rem + env(safe-area-inset-bottom, 0px));
+    font-size: var(--text-xs);
+    letter-spacing: -0.0025rem;
+
+    @media (min-width: 48rem) {
+      padding-bottom: 5rem;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+</style>
