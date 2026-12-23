@@ -17,8 +17,16 @@ pre {
 
 ul,
 ol {
+  padding-left: 1.25rem;
+}
+
+nav :is(ul, ol) {
   padding: 0;
   list-style: none;
+}
+
+::marker {
+  color: var(--muted-foreground);
 }
 
 img {
@@ -91,15 +99,6 @@ main {
   max-width: var(--width);
   margin-inline: auto;
   padding-block: var(--page-top) 2.5rem;
-
-  & > ul:not([class]) {
-    padding-left: 1.25rem;
-    list-style: disc;
-  }
-
-  & ::marker {
-    color: var(--muted-foreground);
-  }
 }
 
 main > * + *,
