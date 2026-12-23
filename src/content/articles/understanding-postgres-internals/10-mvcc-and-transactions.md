@@ -106,7 +106,9 @@ That lives in `pg_xact`, a set of files that keep 2 bits per transaction, enough
 
 Checking it for every row would be slow, so the first reader to look it up writes the answer back into the row, as hint bits in the tuple header. Every later reader finds it there.
 
-That's also why a plain `SELECT` can dirty pages and cause writes. The first read after a big insert sets hint bits on every row.
+That's also why a plain `SELECT` can dirty pages and cause writes.
+
+The first read after a big insert sets hint bits on every row.
 
 ## Isolation levels
 
