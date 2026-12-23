@@ -6,7 +6,7 @@
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "deploy": "cf deploy",
+    "deploy": "pnpm run verify && cf deploy",
     "diagrams": "./scripts/render-diagrams.sh",
     "dev": "astro dev",
     "preview": "astro preview",
@@ -14,7 +14,8 @@
     "check": "ultracite check",
     "fix": "ultracite fix",
     "lint:md": "rumdl check .",
-    "verify": "pnpm run typecheck && pnpm run check && pnpm run lint:md"
+    "test": "node --test tests/design.test.ts",
+    "verify": "pnpm run typecheck && pnpm run check && pnpm run lint:md && pnpm run test"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
