@@ -1,24 +1,22 @@
 ---
-import type { Chapter } from "@lib/articles";
-
 interface Props {
-  chapters: Chapter[];
-  current: Chapter;
+  links: { title: string; path: string }[];
+  current: string;
 }
 
-const { chapters, current } = Astro.props;
+const { links, current } = Astro.props;
 ---
 
 <nav aria-label="Contents">
   <ol>
-    {chapters.map((chapter) => (
+    {links.map((link) => (
       <li>
         <a
           class="quiet"
-          href={chapter.path}
-          aria-current={chapter.slug === current.slug ? "page" : undefined}
+          href={link.path}
+          aria-current={link.path === current ? "page" : undefined}
         >
-          {chapter.title}
+          {link.title}
         </a>
       </li>
     ))}

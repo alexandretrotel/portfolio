@@ -32,7 +32,7 @@ const hasChapters = article.chapters.length > 1;
   date={article.date}
 >
   {hasChapters && (
-    <TableOfContents chapters={article.chapters} current={chapter} />
+    <TableOfContents links={article.chapters} current={chapter.path} />
   )}
 
   <Content />
