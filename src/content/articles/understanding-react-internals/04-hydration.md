@@ -101,9 +101,7 @@ A plain function can't work without JavaScript.
 So Fizz renders the form with this action.
 
 ```html
-<form
-  action="javascript:throw new Error('React form unexpectedly submitted.')"
-></form>
+<form action="javascript:throw new Error('React form unexpectedly submitted.')"></form>
 ```
 
 And it inlines a small script, `listenToFormSubmissionsForReplaying()`, that listens to every submit on the page.

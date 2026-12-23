@@ -350,9 +350,7 @@ But which loop runs? The source decides it in one line.
 
 ```js
 const shouldTimeSlice =
-  !forceSync &&
-  !includesBlockingLane(lanes) &&
-  !includesExpiredLane(root, lanes);
+  !forceSync && !includesBlockingLane(lanes) && !includesExpiredLane(root, lanes);
 ```
 
 The "blocking" lanes are `SyncLane`, `InputContinuousLane` and `DefaultLane`.

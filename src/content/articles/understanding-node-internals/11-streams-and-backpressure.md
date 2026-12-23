@@ -90,9 +90,7 @@ So backpressure goes all the way to the client.
 When `write()` returns `false`, it pauses the readable. On `drain`, it resumes it.
 
 ```js
-fs.createReadStream("big.log")
-  .pipe(zlib.createGzip())
-  .pipe(fs.createWriteStream("big.log.gz"));
+fs.createReadStream("big.log").pipe(zlib.createGzip()).pipe(fs.createWriteStream("big.log.gz"));
 ```
 
 But `pipe` doesn't handle errors.
@@ -107,7 +105,7 @@ import { pipeline } from "node:stream/promises";
 await pipeline(
   fs.createReadStream("big.log"),
   zlib.createGzip(),
-  fs.createWriteStream("big.log.gz")
+  fs.createWriteStream("big.log.gz"),
 );
 ```
 

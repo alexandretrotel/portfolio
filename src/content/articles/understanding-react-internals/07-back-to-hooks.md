@@ -242,9 +242,7 @@ By default, an update in an event gets an urgent lane and renders synchronously.
 ```jsx
 const [isPending, startTransition] = useTransition();
 
-<button onClick={() => startTransition(() => setTab("posts"))}>
-  Posts {isPending && "..."}
-</button>;
+<button onClick={() => startTransition(() => setTab("posts"))}>Posts {isPending && "..."}</button>;
 ```
 
 While it renders, `isPending` is `true` and the old tab stays on screen.
@@ -305,10 +303,7 @@ function Newsletter() {
 And `useOptimistic`, for a counter that updates before the server answers.
 
 ```jsx
-const [optimisticCount, addOptimistic] = useOptimistic(
-  count,
-  (c, delta) => c + delta
-);
+const [optimisticCount, addOptimistic] = useOptimistic(count, (c, delta) => c + delta);
 ```
 
 All of them rely on actions running in transitions.
