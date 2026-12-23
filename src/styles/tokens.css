@@ -25,6 +25,8 @@
 
   --width: 34rem;
   --gutter: var(--space-5);
+  --side-gap: 4rem;
+  --toc-width: 14rem;
   --page-top: var(--space-6);
 
   --duration: 0.2s;
