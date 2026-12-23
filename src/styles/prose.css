@@ -21,6 +21,10 @@
     }
   }
 
+  & > :first-child {
+    margin-top: 0;
+  }
+
   & li + li {
     margin-top: var(--space-2);
   }
