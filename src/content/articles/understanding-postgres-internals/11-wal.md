@@ -126,7 +126,9 @@ It writes every dirty page in shared buffers to disk, and spreads the writes ove
 
 When it's done, it records where it started, the redo point, in a small file called `pg_control`.
 
-Every change before the redo point is now in the data files, so the WAL before it isn't needed for recovery anymore. Postgres recycles those segments.
+Every change before the redo point is now in the data files, so the WAL before it isn't needed for recovery anymore.
+
+Postgres recycles those segments.
 
 ## Full page writes
 
