@@ -28,12 +28,12 @@ const { prev, next } = Astro.props;
 <style>
   nav {
     display: flex;
-    gap: 1rem;
-    margin-top: 3rem;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
   }
 
   a {
-    padding-block: 0.5rem;
+    padding-block: var(--space-2);
 
     &[rel="next"] {
       margin-left: auto;

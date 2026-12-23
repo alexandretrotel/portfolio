@@ -15,13 +15,21 @@
   --weight-medium: 500;
   --weight-strong: 600;
 
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 5rem;
+
   --width: 36.375rem;
-  --gutter: 1.5rem;
-  --page-top: 2rem;
+  --gutter: var(--space-5);
+  --page-top: var(--space-6);
 
   --duration: 0.2s;
 
   @media (min-width: 48rem) {
-    --page-top: 5rem;
+    --page-top: var(--space-7);
   }
 }

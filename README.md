@@ -24,7 +24,7 @@ Each layer only uses the ones above it.
 
 | Layer | Location | Content |
 | --- | --- | --- |
-| Tokens | `src/styles/tokens.css` | type, weights, sizes and motion |
+| Tokens | `src/styles/tokens.css` | type, weights, spacing, sizes and motion |
 | Theme | `src/styles/theme.css` | light and dark colors |
 | Base | `src/styles/base.css` | reset and bare HTML elements |
 | Primitives | `src/styles/{primitives,prose}.css` | `.container`, `.flow`, `.quiet` and `.prose` |

@@ -18,14 +18,14 @@ const { title, links } = Astro.props;
 
 <style>
   h2 {
-    margin-top: 3rem;
+    margin-top: var(--space-6);
     color: var(--muted-foreground);
     font-size: var(--text-small);
     font-weight: var(--weight-normal);
   }
 
   ul {
-    margin-top: 0.75rem;
+    margin-top: var(--space-3);
 
     @media (hover: hover) {
       &:has(a:hover) a:not(:hover) {
@@ -35,7 +35,7 @@ const { title, links } = Astro.props;
   }
 
   li + li {
-    margin-top: 0.5rem;
+    margin-top: var(--space-2);
   }
 
   a {

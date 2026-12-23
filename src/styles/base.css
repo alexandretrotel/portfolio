@@ -18,7 +18,7 @@ blockquote {
 
 ul,
 ol {
-  padding-left: 1.25rem;
+  padding-left: var(--space-5);
 }
 
 nav :is(ul, ol) {
@@ -96,7 +96,7 @@ body {
 
 main {
   flex: 1;
-  padding-block: var(--page-top) 2.5rem;
+  padding-block: var(--page-top) var(--space-6);
 }
 
 article {
@@ -151,12 +151,12 @@ a {
 }
 
 blockquote {
-  padding-left: 1rem;
+  padding-left: var(--space-4);
   border-left: 2px solid var(--underline);
   color: var(--soft-foreground);
 
   & > * + * {
-    margin-top: 0.75rem;
+    margin-top: var(--space-3);
   }
 }
 
@@ -173,7 +173,7 @@ code {
 }
 
 pre {
-  padding: 0.875rem 1rem;
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border);
   border-radius: 0.75rem;
   background: var(--muted);

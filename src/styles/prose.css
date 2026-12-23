@@ -1,14 +1,14 @@
 .prose {
   & h2 {
-    margin-top: 2.25rem;
+    margin-top: var(--space-6);
   }
 
   & h3 {
-    margin-top: 1.5rem;
+    margin-top: var(--space-5);
   }
 
   & :is(h2, h3) {
-    scroll-margin-top: calc(var(--page-top) + 1rem);
+    scroll-margin-top: calc(var(--page-top) + var(--space-4));
 
     & > a {
       text-decoration-color: transparent;
@@ -22,19 +22,19 @@
   }
 
   & li + li {
-    margin-top: 0.375rem;
+    margin-top: var(--space-2);
   }
 
   & > p + :is(ul, ol) {
-    margin-top: 0.5rem;
+    margin-top: var(--space-2);
   }
 
   & > blockquote {
-    margin-top: 1.5rem;
+    margin-top: var(--space-5);
   }
 
   & > :is(pre, picture) {
-    margin-block: 1.25rem;
+    margin-block: var(--space-5);
   }
 
   & > pre {
