@@ -30,9 +30,3 @@ Each layer only uses the ones above it.
 | Primitives | `src/styles/{primitives,prose}.css` | `.container`, `.flow`, `.quiet` and `.prose` |
 | Components | `src/components` | markup with scoped styles, data through props |
 | Pages | `src/layouts` and `src/pages` | composition only, no styles |
-
-- A value becomes a token once several places share it.
-- A style without markup is a class. A style with markup is a component.
-- Components never import from `@data` or `@lib`.
-
-To reuse it in another Astro project, copy `src/styles` and `src/components`, then edit `theme.css`.
