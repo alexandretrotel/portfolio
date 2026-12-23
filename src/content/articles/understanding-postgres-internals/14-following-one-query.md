@@ -117,7 +117,9 @@ Then it marks 9120 as committed in `pg_xact`, removes itself from the list of ru
 
 ## Back to the client
 
-The backend sends `CommandComplete` with the tag `UPDATE 1`, then `ReadyForQuery` with the status `I`, idle, outside a transaction. `pg` resolves the promise with `rowCount: 1`, and puts the client back in the pool.
+The backend sends `CommandComplete` with the tag `UPDATE 1`, then `ReadyForQuery` with the status `I`, idle, outside a transaction.
+
+`pg` resolves the promise with `rowCount: 1`, and puts the client back in the pool.
 
 Your `await` returns. A few milliseconds have passed.
 
