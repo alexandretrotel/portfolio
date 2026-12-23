@@ -1,7 +1,6 @@
 :root {
   color-scheme: light dark;
 
-  /* Document.astro repeats this one in its theme-color meta tags. */
   --background: light-dark(#fdfdfc, #111110);
   --foreground: light-dark(#111, #ededec);
   --soft-foreground: light-dark(rgb(17 17 17 / 0.65), rgb(237 237 236 / 0.7));
