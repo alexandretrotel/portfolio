@@ -19,5 +19,4 @@ for src in src/content/articles/*/diagrams/*.mmd; do
   render "$src" "$out-dark.svg" dark
 done
 
-# Mermaid only sets a maximum width, so give each SVG its real width.
 perl -pi -e 's/width="100%"(.*?)max-width: ([\d.]+)px;/width="$2"$1max-width: $2px;/' public/diagrams/*/*.svg
