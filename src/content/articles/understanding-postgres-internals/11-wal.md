@@ -64,16 +64,26 @@ The row goes into page 0 of the table, its key into page 1 of an index, then the
 
 ## LSN
 
-Each record has a position in the WAL, its LSN, for log sequence number. It's the byte offset since the start of the WAL, printed as two halves in hexadecimal, like `0/0151D1A8`.
+Each record has a position in the WAL, its LSN, for log sequence number.
+
+It's the byte offset since the start of the WAL, printed as two halves in hexadecimal, like `0/0151D1A8`.
 
 ```sql
 SELECT pg_current_wal_lsn();
 -- 0/0151D228
 ```
 
-LSNs only grow, so they work like a clock. The page header stores the LSN of the last record that changed the page. Replicas report the LSN they've replayed. Backups start and stop at an LSN.
+LSNs only grow, so they work like a clock.
 
-On disk, the WAL is cut into files of 16 MB in `pg_wal/`, called segments. Their names, like `000000010000000000000001`, are just the LSN range they cover, after a timeline number.
+The page header stores the LSN of the last record that changed the page.
+
+Replicas report the LSN they've replayed.
+
+Backups start and stop at an LSN.
+
+On disk, the WAL is cut into files of 16 MB in `pg_wal/`, called segments.
+
+Their names, like `000000010000000000000001`, are just the LSN range they cover, after a timeline number.
 
 ## Commit
 
