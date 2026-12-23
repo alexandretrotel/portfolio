@@ -165,7 +165,11 @@ That works well when the first column has few distinct values, and badly when it
 
 ## The cost
 
-Indexes aren't free. Every insert writes to every index of the table, and so does every update that isn't HOT. Each index takes space in shared buffers and on disk, and produces WAL.
+Indexes aren't free.
+
+Every insert writes to every index of the table, and so does every update that isn't HOT.
+
+Each index takes space in shared buffers and on disk, and produces WAL.
 
 So an index you don't use still costs you on every write.
 
