@@ -78,7 +78,9 @@ If the parent is full too, it splits as well, up to the root.
 
 When the root splits, the tree gets one level taller.
 
-That's why `CREATE INDEX` fills leaf pages to 90% only. The space left lets the first inserts land without a split.
+That's why `CREATE INDEX` fills leaf pages to 90% only.
+
+The space left lets the first inserts land without a split.
 
 A split happens while other backends are reading the tree.
 
