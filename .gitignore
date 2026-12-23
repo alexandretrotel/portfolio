@@ -17,6 +17,3 @@ dist/
 
 # os
 .DS_Store
-
-# fallow
-.fallow/

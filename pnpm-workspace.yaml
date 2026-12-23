@@ -1,8 +1,6 @@
 allowBuilds:
   esbuild: true
 permissions:
-  fallow:
-    skills: true
   ultracite:
     skills: true
   workerd:
