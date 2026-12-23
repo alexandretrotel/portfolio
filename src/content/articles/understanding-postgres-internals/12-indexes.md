@@ -54,7 +54,9 @@ There, `eve` points to `(1,2)`, so it reads page 1 of the table and takes row 2.
 
 That's two index pages and one table page, instead of the whole table.
 
-Each leaf also points to the next one. For `WHERE email >= 'bob'`, Postgres finds `bob` in the first leaf, then just reads to the right, leaf after leaf, without going back to the root.
+Each leaf also points to the next one.
+
+For `WHERE email >= 'bob'`, Postgres finds `bob` in the first leaf, then just reads to the right, leaf after leaf, without going back to the root.
 
 Here, a page holds three emails.
 
