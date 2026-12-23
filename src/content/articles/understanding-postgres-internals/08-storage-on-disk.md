@@ -97,7 +97,7 @@ SELECT ctid, email FROM users;
 
 ## Rows
 
-Each row, called a tuple in the source, starts with a header of 23 bytes before your columns.
+Each row starts with a header of 23 bytes before your columns.
 
 - `xmin` is the ID of the transaction that inserted the row.
 - `xmax` is the ID of the transaction that deleted or updated it, or zero if none did.
