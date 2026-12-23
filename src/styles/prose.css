@@ -48,7 +48,12 @@
 
   & > picture {
     display: flex;
-    justify-content: center;
+    justify-content: safe center;
     overflow-x: auto;
+
+    & > img {
+      flex-shrink: 0;
+      max-width: none;
+    }
   }
 }
