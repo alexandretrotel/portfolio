@@ -14,7 +14,7 @@ The table has a primary key on `id`, and no index on `name`.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/14-following-one-query-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/14-following-one-query-1.svg" alt="An UPDATE end to end: extended query messages, parse to plan, index and table lookup in shared buffers, WAL flush, CommandComplete and ReadyForQuery" />
+  <img src="/diagrams/understanding-postgres-internals/14-following-one-query-1-light.svg" alt="An UPDATE end to end: extended query messages, parse to plan, index and table lookup in shared buffers, WAL flush, CommandComplete and ReadyForQuery" />
 </picture>
 
 ## In the driver

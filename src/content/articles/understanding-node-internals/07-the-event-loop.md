@@ -12,7 +12,7 @@ Every turn, it goes through the same phases, in the same order.
 
 <picture>
   <source srcset="/diagrams/understanding-node-internals/07-the-event-loop-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-node-internals/07-the-event-loop-1.svg" alt="The event loop goes through timers, pending callbacks, idle and prepare, poll, check, and close callbacks, then back to timers" />
+  <img src="/diagrams/understanding-node-internals/07-the-event-loop-1-light.svg" alt="The event loop goes through timers, pending callbacks, idle and prepare, poll, check, and close callbacks, then back to timers" />
 </picture>
 
 - Timers runs the callbacks of `setTimeout` and `setInterval` whose time has come.

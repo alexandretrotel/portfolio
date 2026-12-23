@@ -58,7 +58,7 @@ When the file is open, libuv calls the C++ callback on the main thread, which ca
 
 <picture>
   <source srcset="/diagrams/understanding-node-internals/05-bindings-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-node-internals/05-bindings-1.svg" alt="lib/fs.js calls binding.open, node_file.cc calls uv_fs_open and returns, the thread pool opens the file, then libuv calls back into C++, which calls req.oncomplete in JavaScript" />
+  <img src="/diagrams/understanding-node-internals/05-bindings-1-light.svg" alt="lib/fs.js calls binding.open, node_file.cc calls uv_fs_open and returns, the thread pool opens the file, then libuv calls back into C++, which calls req.oncomplete in JavaScript" />
 </picture>
 
 ## Handle wraps

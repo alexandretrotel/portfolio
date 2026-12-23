@@ -22,7 +22,7 @@ http
 
 <picture>
   <source srcset="/diagrams/understanding-node-internals/14-following-one-request-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-node-internals/14-following-one-request-1.svg" alt="The client connects, the kernel wakes the event loop, which accepts the connection, reads and parses the request, and calls your handler; the handler reads a file on the thread pool, then writes the response through the kernel" />
+  <img src="/diagrams/understanding-node-internals/14-following-one-request-1-light.svg" alt="The client connects, the kernel wakes the event loop, which accepts the connection, reads and parses the request, and calls your handler; the handler reads a file on the thread pool, then writes the response through the kernel" />
 </picture>
 
 ## Listening

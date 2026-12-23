@@ -28,7 +28,7 @@ Other drivers skip it and speak the Postgres wire protocol themselves.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/02-architecture-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/02-architecture-1.svg" alt="Your app talks to Postgres through a driver, which uses libpq or the wire protocol directly, over a TCP or Unix socket" />
+  <img src="/diagrams/understanding-postgres-internals/02-architecture-1-light.svg" alt="Your app talks to Postgres through a driver, which uses libpq or the wire protocol directly, over a TCP or Unix socket" />
 </picture>
 
 ## The server
@@ -53,7 +53,7 @@ Postgres uses it to recover after a crash and to copy data to other servers.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/02-architecture-2-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/02-architecture-2.svg" alt="The postmaster starts one backend per client; backends and background processes share memory, which is written to data files and the WAL" />
+  <img src="/diagrams/understanding-postgres-internals/02-architecture-2-light.svg" alt="The postmaster starts one backend per client; backends and background processes share memory, which is written to data files and the WAL" />
 </picture>
 
 ## Relations
@@ -64,7 +64,7 @@ Indexes, sequences, views, and materialized views are relations too.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/02-architecture-3-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/02-architecture-3.svg" alt="A relation can be a table, an index, a sequence, a view, or a materialized view" />
+  <img src="/diagrams/understanding-postgres-internals/02-architecture-3-light.svg" alt="A relation can be a table, an index, a sequence, a view, or a materialized view" />
 </picture>
 
 - A table stores your rows.

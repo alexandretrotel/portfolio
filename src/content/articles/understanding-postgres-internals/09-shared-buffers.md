@@ -35,7 +35,7 @@ When a backend needs page 3 of `users`, the buffer manager does this.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/09-shared-buffers-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/09-shared-buffers-1.svg" alt="Looking up a page: if it is in the hash table, pin it; otherwise find a slot, write it out if dirty, read the page in, then pin it" />
+  <img src="/diagrams/understanding-postgres-internals/09-shared-buffers-1-light.svg" alt="Looking up a page: if it is in the hash table, pin it; otherwise find a slot, write it out if dirty, read the page in, then pin it" />
 </picture>
 
 While a page is pinned, no one can evict it.

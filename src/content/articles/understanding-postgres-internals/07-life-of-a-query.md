@@ -10,7 +10,7 @@ In the source code, that whole journey starts in one function, `exec_simple_quer
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/07-life-of-a-query-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/07-life-of-a-query-1.svg" alt="SQL text goes through the parser, analyzer, rewriter, planner, and executor, which returns rows to the client" />
+  <img src="/diagrams/understanding-postgres-internals/07-life-of-a-query-1-light.svg" alt="SQL text goes through the parser, analyzer, rewriter, planner, and executor, which returns rows to the client" />
 </picture>
 
 ## Parser

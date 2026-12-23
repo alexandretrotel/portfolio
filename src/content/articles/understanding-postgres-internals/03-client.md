@@ -23,7 +23,7 @@ The code is split into a few layers, one or a few files each.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/03-client-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/03-client-1.svg" alt="Layers of libpq: queries and connection with authentication, protocol v3, I/O buffers, TLS or GSSAPI, then the socket" />
+  <img src="/diagrams/understanding-postgres-internals/03-client-1-light.svg" alt="Layers of libpq: queries and connection with authentication, protocol v3, I/O buffers, TLS or GSSAPI, then the socket" />
 </picture>
 
 Here is the smallest useful program with libpq.
@@ -102,7 +102,7 @@ Drizzle, the TypeScript ORM, has also started shipping its own Postgres driver. 
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/03-client-2-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/03-client-2.svg" alt="Layers of node-postgres: pg-pool, Client, Connection with pg-protocol, the socket, and pg-types" />
+  <img src="/diagrams/understanding-postgres-internals/03-client-2-light.svg" alt="Layers of node-postgres: pg-pool, Client, Connection with pg-protocol, the socket, and pg-types" />
 </picture>
 
 A `Client` is one connection, so one backend process on the server.

@@ -19,7 +19,7 @@ Node is made of four layers, stacked on top of each other.
 
 <picture>
   <source srcset="/diagrams/understanding-node-internals/02-architecture-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-node-internals/02-architecture-1.svg" alt="Your code calls the core library in JavaScript, which calls the C++ bindings, which use V8 to run JavaScript and libuv to talk to the operating system" />
+  <img src="/diagrams/understanding-node-internals/02-architecture-1-light.svg" alt="Your code calls the core library in JavaScript, which calls the C++ bindings, which use V8 to run JavaScript and libuv to talk to the operating system" />
 </picture>
 
 You can see the same split in the source code.

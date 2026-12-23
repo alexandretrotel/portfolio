@@ -91,7 +91,7 @@ Here is what happens when a transaction changes a row and commits.
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/11-wal-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/11-wal-1.svg" alt="Commit sequence: change the page in shared buffers, insert WAL and commit records, flush the WAL, reply to the client; pages are written later" />
+  <img src="/diagrams/understanding-postgres-internals/11-wal-1-light.svg" alt="Commit sequence: change the page in shared buffers, insert WAL and commit records, flush the WAL, reply to the client; pages are written later" />
 </picture>
 
 The records first go to the WAL buffers, a small area of shared memory.
@@ -170,7 +170,7 @@ The result is a byte-for-byte copy of the primary, which can run read-only queri
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/11-wal-2-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/11-wal-2.svg" alt="Replication: on the primary a walsender streams the WAL to the standby's walreceiver, and the startup process replays it into data files" />
+  <img src="/diagrams/understanding-postgres-internals/11-wal-2-light.svg" alt="Replication: on the primary a walsender streams the WAL to the standby's walreceiver, and the startup process replays it into data files" />
 </picture>
 
 The archiver copies each finished segment somewhere else, like object storage.

@@ -40,7 +40,7 @@ Once that's done, the server sends `AuthenticationOk`, then a list of its settin
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/04-wire-protocol-1-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-1.svg" alt="Startup sequence: StartupMessage, SASL authentication exchange, AuthenticationOk, ParameterStatus, BackendKeyData, ReadyForQuery" />
+  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-1-light.svg" alt="Startup sequence: StartupMessage, SASL authentication exchange, AuthenticationOk, ParameterStatus, BackendKeyData, ReadyForQuery" />
 </picture>
 
 If the client wants TLS, it first sends an `SSLRequest`, and the server answers with a single byte, `S` for yes or `N` for no. Everything after that is encrypted.
@@ -53,7 +53,7 @@ The server answers with a `RowDescription` (the name and type of each column), o
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/04-wire-protocol-2-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-2.svg" alt="Simple query: Query, then RowDescription, one DataRow per row, CommandComplete, ReadyForQuery" />
+  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-2-light.svg" alt="Simple query: Query, then RowDescription, one DataRow per row, CommandComplete, ReadyForQuery" />
 </picture>
 
 `ReadyForQuery` also carries the state of the transaction. It's `I` when idle, `T` inside a transaction, and `E` inside a transaction that failed.
@@ -70,7 +70,7 @@ When you pass parameters, drivers use the extended query protocol. It splits the
 
 <picture>
   <source srcset="/diagrams/understanding-postgres-internals/04-wire-protocol-3-dark.svg" media="(prefers-color-scheme: dark)" />
-  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-3.svg" alt="Extended query: Parse, Bind, Describe, Execute, Sync, answered by ParseComplete, BindComplete, RowDescription, DataRow, CommandComplete, ReadyForQuery" />
+  <img src="/diagrams/understanding-postgres-internals/04-wire-protocol-3-light.svg" alt="Extended query: Parse, Bind, Describe, Execute, Sync, answered by ParseComplete, BindComplete, RowDescription, DataRow, CommandComplete, ReadyForQuery" />
 </picture>
 
 The client sends all five messages at once and doesn't wait between them.
