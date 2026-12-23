@@ -1,0 +1,6 @@
+@layer base, prose;
+
+@import "./tokens.css";
+@import "./theme.css";
+@import "./base.css" layer(base);
+@import "./prose.css" layer(prose);

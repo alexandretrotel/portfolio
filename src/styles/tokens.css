@@ -1,0 +1,14 @@
+:root {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --tracking: -0.00563rem;
+  --weight: 460;
+
+  --duration: 0.2s;
+  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --width: 36.375rem;
+  --gutter: 1.5rem;
+}

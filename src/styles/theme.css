@@ -1,0 +1,16 @@
+:root {
+  color-scheme: light dark;
+
+  /* Document.astro repeats this one in its theme-color meta tags. */
+  --background: light-dark(#fdfdfc, #111110);
+  --foreground: light-dark(#111, #ededec);
+  --soft-foreground: light-dark(rgb(17 17 17 / 0.65), rgb(237 237 236 / 0.7));
+  --muted-foreground: light-dark(rgb(17 17 17 / 0.4), rgb(237 237 236 / 0.45));
+  --muted: light-dark(#f4f4f3, #1b1b1a);
+  --border: light-dark(#f0f0ef, #222221);
+  --border-strong: light-dark(#e6e6e5, #2e2e2d);
+  --underline: light-dark(#d9d9d9, #3d3d3c);
+  --underline-hover: light-dark(#666, #9a9a99);
+  --selection: light-dark(#ededed, #2a2a29);
+  --focus: light-dark(rgb(0 122 255 / 0.5), rgb(100 170 255 / 0.6));
+}
