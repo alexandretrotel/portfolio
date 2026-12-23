@@ -8,13 +8,6 @@ export default defineConfig({
   ignorePatterns: core.ignorePatterns,
   overrides: [
     { files: ["**/*.astro"], rules: { "unicorn/filename-case": "off" } },
-    {
-      files: ["tests/**/*.ts"],
-      rules: {
-        "prefer-named-capture-group": "off",
-        "typescript/no-floating-promises": "off",
-      },
-    },
   ],
   options: { typeAware: true, typeCheck: true },
 });
