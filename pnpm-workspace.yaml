@@ -1,6 +1,5 @@
 allowBuilds:
   esbuild: true
-  lefthook: true
 permissions:
   fallow:
     skills: true
