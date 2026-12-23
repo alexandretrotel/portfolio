@@ -45,7 +45,9 @@ Nothing else conflicts with it, unless someone is running a migration.
 
 The rewriter has nothing to do, since `users` is a plain table with no rules or row security.
 
-On `Bind`, the planner gets the values. With `id = 42` on a primary key, it expects one row, so it picks an index scan on `users_pkey` under an `Update` node.
+On `Bind`, the planner gets the values.
+
+With `id = 42` on a primary key, it expects one row, so it picks an index scan on `users_pkey` under an `Update` node.
 
 ## A transaction starts
 
