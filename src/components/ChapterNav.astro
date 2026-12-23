@@ -1,0 +1,43 @@
+---
+interface Link {
+  title: string;
+  path: string;
+}
+
+interface Props {
+  prev: Link | undefined;
+  next: Link | undefined;
+}
+
+const { prev, next } = Astro.props;
+---
+
+<nav aria-label="Chapters">
+  {prev && (
+    <a class="quiet" href={prev.path} rel="prev">
+      ← {prev.title}
+    </a>
+  )}
+  {next && (
+    <a class="quiet" href={next.path} rel="next">
+      {next.title} →
+    </a>
+  )}
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  a {
+    padding-block: 0.5rem;
+
+    &[rel="next"] {
+      margin-left: auto;
+      text-align: right;
+    }
+  }
+</style>

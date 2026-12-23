@@ -1,4 +1,5 @@
 ---
+import ChapterNav from "@components/ChapterNav.astro";
 import TableOfContents from "@components/TableOfContents.astro";
 import ArticleLayout from "@layouts/ArticleLayout.astro";
 import { getArticles } from "@lib/articles";
@@ -36,35 +37,5 @@ const hasChapters = article.chapters.length > 1;
 
   <Content />
 
-  {hasChapters && (
-    <nav aria-label="Chapters">
-      {prev && (
-        <a class="quiet" href={prev.path} rel="prev">
-          ← {prev.title}
-        </a>
-      )}
-      {next && (
-        <a class="quiet" href={next.path} rel="next">
-          {next.title} →
-        </a>
-      )}
-    </nav>
-  )}
+  {hasChapters && <ChapterNav prev={prev} next={next} />}
 </ArticleLayout>
-
-<style>
-  nav {
-    display: flex;
-    gap: 1rem;
-    margin-top: 3rem;
-
-    & a {
-      padding-block: 0.5rem;
-
-      &[rel="next"] {
-        margin-left: auto;
-        text-align: right;
-      }
-    }
-  }
-</style>
