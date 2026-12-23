@@ -75,7 +75,9 @@ The old version `(0,1)` is still on the page, with `xmax` set to 813. Our `SELEC
 
 ## Snapshots
 
-A snapshot is how a transaction decides which versions it can see. It's three things.
+A snapshot is how a transaction decides which versions it can see.
+
+It's three things.
 
 - `xmin`, the oldest transaction still running. Everything before it is finished.
 - `xmax`, one past the newest finished transaction. Everything from it onwards counts as not started.
