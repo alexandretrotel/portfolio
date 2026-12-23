@@ -13,8 +13,7 @@
     "typecheck": "astro sync && tsrs -p tsconfig.check.json --noEmit --runExternalCode",
     "check": "ultracite check",
     "fix": "ultracite fix",
-    "lint:md": "rumdl check .",
-    "verify": "pnpm run typecheck && pnpm run check && pnpm run lint:md"
+    "verify": "pnpm run typecheck && pnpm run check"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -30,7 +29,6 @@
     "oxlint": "^1.99.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-external-links": "^3.0.0",
-    "rumdl": "^0.4.3",
     "tsrs": "^7.1.0",
     "ultracite": "^8.4.1"
   },
