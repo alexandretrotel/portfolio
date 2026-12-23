@@ -72,6 +72,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
 
   @media (min-width: 48rem) {
     &::before {
@@ -97,6 +98,10 @@ body {
 main {
   flex: 1;
   padding-block: var(--page-top) 2.5rem;
+}
+
+article {
+  position: relative;
 }
 
 h1,
@@ -149,7 +154,6 @@ blockquote {
 
 code {
   font-family: var(--font-mono);
-  font-size: inherit;
   letter-spacing: 0;
 }
 

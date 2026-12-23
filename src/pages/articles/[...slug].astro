@@ -35,7 +35,9 @@ const hasChapters = article.chapters.length > 1;
     <TableOfContents links={article.chapters} current={chapter.path} />
   )}
 
-  <Content />
+  <div class="prose flow">
+    <Content />
+  </div>
 
   {hasChapters && <ChapterNav prev={prev} next={next} />}
 </ArticleLayout>
