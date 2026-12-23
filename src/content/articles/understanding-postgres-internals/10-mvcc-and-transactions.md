@@ -140,7 +140,9 @@ The application is expected to retry the whole transaction.
 
 ## Vacuum
 
-The cost of all this is that old versions pile up. Every update and delete leaves a dead version behind, and the table grows.
+The cost of all this is that old versions pile up.
+
+Every update and delete leaves a dead version behind, and the table grows.
 
 Vacuum cleans them up.
 
@@ -148,7 +150,9 @@ It looks for versions that no snapshot can see anymore, removes them, and record
 
 It also sets the visibility map bits for pages where every row is visible to everyone.
 
-You rarely run it yourself. Autovacuum starts a worker on a table when the number of dead rows passes 50 plus 20% of the table, with a cap of 100 million for huge tables.
+You rarely run it yourself.
+
+Autovacuum starts a worker on a table when the number of dead rows passes 50 plus 20% of the table, with a cap of 100 million for huge tables.
 
 Plain vacuum doesn't give space back to the operating system.
 
