@@ -1,5 +1,6 @@
 ---
 import BackLink from "@components/BackLink.astro";
+import PageHeader from "@components/PageHeader.astro";
 import { JSON_LD_CONTEXT, SITE } from "@data/site";
 import Document from "@layouts/Document.astro";
 
@@ -40,9 +41,7 @@ const articleJsonLd = {
 
   <main class="container">
     <article class="flow">
-      <header class="intro">
-        <h1>{title}</h1>
-      </header>
+      <PageHeader title={title} large />
 
       <slot />
     </article>

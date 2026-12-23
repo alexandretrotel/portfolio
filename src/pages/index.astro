@@ -1,4 +1,5 @@
 ---
+import PageHeader from "@components/PageHeader.astro";
 import {
   FOOTER_LINKS,
   PROFILE_PAGE_JSON_LD,
@@ -18,16 +19,13 @@ const articles = await getArticles();
   jsonLd={[PROFILE_PAGE_JSON_LD, WEBSITE_JSON_LD]}
 >
   <main class="flow container">
-    <header class="intro">
-      <h1>{SITE.name}</h1>
-      <p>
-        Backend engineer at{" "}
-        <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
-          Tengo
-        </a>{" "}
-        (HX23)
-      </p>
-    </header>
+    <PageHeader title={SITE.name}>
+      Backend engineer at{" "}
+      <a href="https://tengo.cc" target="_blank" rel="noopener noreferrer">
+        Tengo
+      </a>{" "}
+      (HX23)
+    </PageHeader>
 
     <h2>Writing</h2>
     <ul>

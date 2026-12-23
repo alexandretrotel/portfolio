@@ -36,7 +36,7 @@ export const PROFILE_PAGE_JSON_LD = {
     sameAs: SITE.sameAs,
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: [".intro p"],
+      cssSelector: ["main > header p"],
     },
   },
 };

@@ -1,4 +1,5 @@
 ---
+import PageHeader from "@components/PageHeader.astro";
 import { SITE } from "@data/site";
 import Document from "@layouts/Document.astro";
 ---
@@ -10,10 +11,9 @@ import Document from "@layouts/Document.astro";
   noindex
 >
   <main class="flow container">
-    <header class="intro">
-      <h1>Nothing here</h1>
-      <p>This page doesn't exist. It may have moved, or it never did.</p>
-    </header>
+    <PageHeader title="Nothing here">
+      This page doesn't exist. It may have moved, or it never did.
+    </PageHeader>
 
     <p>
       <a href="/">Go home</a>

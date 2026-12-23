@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  large?: boolean;
+}
+
+const { title, large = false } = Astro.props;
+---
+
+<header class:list={{ large }}>
+  <h1>{title}</h1>
+  {Astro.slots.has("default") && (
+    <p>
+      <slot />
+    </p>
+  )}
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .large {
+    margin-bottom: 1.5rem;
+
+    & h1 {
+      font-size: 1.25rem;
+      font-weight: var(--weight-strong);
+    }
+  }
+</style>

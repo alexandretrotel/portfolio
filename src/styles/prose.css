@@ -6,15 +6,6 @@ article > :is(p, ul, ol, blockquote) {
   line-height: 1.375rem;
 }
 
-article > .intro {
-  margin-bottom: 1.5rem;
-}
-
-article > .intro h1 {
-  font-size: 1.25rem;
-  font-weight: var(--weight-strong);
-}
-
 article h2 {
   margin-top: 2.25rem;
   font-weight: var(--weight-strong);
