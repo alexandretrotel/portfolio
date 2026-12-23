@@ -4,7 +4,7 @@
   --background: light-dark(#fdfdfc, #111110);
   --foreground: light-dark(#111, #ededec);
   --soft-foreground: light-dark(rgb(17 17 17 / 0.75), rgb(237 237 236 / 0.75));
-  --muted-foreground: light-dark(rgb(17 17 17 / 0.6), rgb(237 237 236 / 0.55));
+  --muted-foreground: light-dark(rgb(17 17 17 / 0.6), rgb(237 237 236 / 0.65));
   --muted: light-dark(#f4f4f3, #1b1b1a);
   --border: light-dark(#e6e6e5, #2e2e2d);
   --underline: light-dark(#8f8f8f, #666665);
