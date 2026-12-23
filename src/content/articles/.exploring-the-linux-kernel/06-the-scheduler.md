@@ -1,5 +1,0 @@
----
-title: The scheduler
----
-
-TODO
