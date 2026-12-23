@@ -36,13 +36,13 @@ html {
   background: var(--background);
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: var(--border) transparent;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }
 
 ::selection {
-  background: var(--selection);
+  background: var(--border);
   color: var(--foreground);
 }
 
@@ -177,7 +177,7 @@ a {
 
   @media (hover: hover) {
     &:hover {
-      text-decoration-color: var(--underline-hover);
+      text-decoration-color: var(--soft-foreground);
     }
   }
 }
