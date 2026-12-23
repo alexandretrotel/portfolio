@@ -2,13 +2,15 @@
 title: MVCC and transactions
 ---
 
-Hundreds of clients read and write the same tables at the same time. One of them is in the middle of a report, another updates the row the report is about to read.
+Hundreds of clients read and write the same tables at the same time.
+
+One of them is in the middle of a report, another updates the row the report is about to read.
 
 Postgres still has to give each of them a result that makes sense.
 
 The simple answer would be locks.
 
-Lock the row while someone writes it, and make readers wait. Postgres does something else.
+Lock the row while someone writes it, and make readers wait but Postgres does something else.
 
 It keeps several versions of the same row, and each transaction reads the version that fits it.
 
@@ -45,7 +47,9 @@ COMMIT;
 
 ## Row versions
 
-Remember the tuple header from the storage chapter, with its `xmin` and `xmax`. This is what they're for.
+Remember the tuple header from the storage chapter, with its `xmin` and `xmax`.
+
+This is what they're for.
 
 - An `INSERT` writes a new version with `xmin` set to its transaction ID.
 - A `DELETE` doesn't remove anything. It writes its transaction ID into the `xmax` of the version.
