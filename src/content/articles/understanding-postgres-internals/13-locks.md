@@ -97,7 +97,9 @@ When a transaction updates or deletes a row, it puts its transaction ID in the r
 
 Another transaction that wants to change the same row sees an `xmax` from a transaction that's still running, and waits.
 
-It doesn't wait on the row. Every transaction holds an exclusive lock on its own transaction ID until it ends, and the waiter asks for that lock.
+It doesn't wait on the row.
+
+Every transaction holds an exclusive lock on its own transaction ID until it ends, and the waiter asks for that lock.
 
 When the first transaction commits or rolls back, it releases it, and the waiter wakes up.
 
