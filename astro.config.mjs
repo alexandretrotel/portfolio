@@ -15,7 +15,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: { type: "shiki", excludeLangs: ["math"] },
     shikiConfig: {
-      themes: { light: "github-light", dark: "github-dark" },
+      themes: { light: "github-light-default", dark: "github-dark-default" },
       defaultColor: false,
     },
     processor: unified({
